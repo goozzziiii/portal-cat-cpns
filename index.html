@@ -36,7 +36,6 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
       <a href="#" class="flex items-center gap-3 group">
-        <!-- Custom Shield-Star-Book SVG Logo Utama Future Academy -->
         <svg class="w-11 h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M50 4L10 20V52C10 79.5 27.1 101.6 50 108C72.9 101.6 90 79.5 90 52V20L50 4Z" fill="#0B213F"/>
           <path d="M50 10L16 23.6V51.5C16 75.3 30.8 94.5 50 100.2C69.2 94.5 84 75.3 84 51.5V23.6L50 10Z" stroke="#D99B26" stroke-width="3.5"/>
@@ -77,7 +76,7 @@
           Portal evaluasi terukur di bawah naungan <strong class="text-white">Utama Future Academy</strong>. Kerjakan <strong class="text-white">Pretest</strong> sebelum pembahasan materi dimulai, pelajari slide trik cepat, lalu buka <strong class="text-white">Posttest</strong> setelah seluruh materi selesai.
         </p>
         <div class="flex flex-wrap gap-3 pt-1">
-          <a href="#modul-aktif" class="bg-gold hover:bg-gold-light text-navy font-extrabold px-6 py-3 rounded-xl shadow-lg text-sm transition">
+          <a href="#modul-otomatis" class="bg-gold hover:bg-gold-light text-navy font-extrabold px-6 py-3 rounded-xl shadow-lg text-sm transition">
             Mulai Evaluasi Sekarang
           </a>
           <a href="#materi-slide" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold px-6 py-3 rounded-xl text-sm transition">
@@ -117,167 +116,25 @@
   <!-- KONTEN UTAMA -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-1 w-full">
 
-    <!-- 1. MODUL AKTIF (PRETEST & POSTTEST) -->
-    <div id="modul-aktif" class="mb-14">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
-        <div>
-          <span class="text-xs font-extrabold uppercase tracking-widest text-gold-dark">Bab 01 • TIU Numerik Berhitung</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Modul Evaluasi Aktif</h2>
-        </div>
-        <span class="text-xs font-bold text-slate-500">Kesetaraan • Hitung Campuran • Taksiran</span>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-7">
-        <!-- PRETEST CARD -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-sm hover:shadow-md hover:border-navy/40 transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-lg bg-navy/10 text-navy text-xs font-extrabold uppercase">Tahap 01 • Diagnostik</span>
-              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Terbuka</span>
-            </div>
-            <h3 class="text-xl font-extrabold text-navy mt-4">Pretest TIU — Hitung Cepat</h3>
-            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
-              Mengukur kecepatan dan ketepatan berhitung awal sebelum penyampaian trik rasio, pasangan penghasil nol, satu bahasa, dan pembulatan kompensasi.
-            </p>
-            <div class="grid grid-cols-3 gap-3 mt-5 pt-4 border-t border-slate-100 text-center">
-              <div class="bg-slate-50 rounded-xl p-2.5">
-                <span class="block text-sm font-extrabold text-navy">15 Soal</span>
-                <span class="text-[11px] text-slate-500">Pilihan Ganda</span>
-              </div>
-              <div class="bg-slate-50 rounded-xl p-2.5">
-                <span class="block text-sm font-extrabold text-navy">12 Menit</span>
-                <span class="text-[11px] text-slate-500">48 dtk/soal</span>
-              </div>
-              <div class="bg-slate-50 rounded-xl p-2.5">
-                <span class="block text-sm font-extrabold text-navy">Auto Skor</span>
-                <span class="text-[11px] text-slate-500">+ Pembahasan</span>
-              </div>
-            </div>
-          </div>
-          <a href="pretest-hitung-cepat.html" class="mt-6 w-full py-3.5 rounded-xl bg-navy hover:bg-navy-light text-white text-sm font-extrabold text-center shadow-sm transition">
-            Mulai Pretest Hitung Cepat →
-          </a>
-        </div>
-
-        <!-- POSTTEST CARD (LOCKED WITH KEY) -->
-        <div class="bg-navy text-white rounded-2xl p-7 shadow-lg ring-2 ring-gold flex flex-col justify-between relative">
-          <div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-lg bg-gold text-navy text-xs font-extrabold uppercase">Tahap 02 • Evaluasi Akhir</span>
-              <span class="px-2.5 py-1 rounded-full bg-white/10 text-gold-light text-xs font-bold">🔒 Butuh Kunci</span>
-            </div>
-            <h3 class="text-xl font-extrabold mt-4">Posttest TIU — Hitung Cepat</h3>
-            <p class="text-slate-300 text-sm mt-2 leading-relaxed">
-              Uji penguasaan trik cepat standar CAT BKN (80 soal penuh). Hanya dapat dibuka setelah seluruh materi kelas selesai dan kata kunci diberikan oleh mentor.
-            </p>
-            <div class="grid grid-cols-3 gap-3 mt-5 pt-4 border-t border-white/15 text-center">
-              <div class="bg-white/10 rounded-xl p-2.5">
-                <span class="block text-sm font-extrabold text-gold-light">80 Soal</span>
-                <span class="text-[11px] text-slate-300">Full Materi</span>
-              </div>
-              <div class="bg-white/10 rounded-xl p-2.5">
-                <span class="block text-sm font-extrabold text-gold-light">60 Menit</span>
-                <span class="text-[11px] text-slate-300">45 dtk/soal</span>
-              </div>
-              <div class="bg-white/10 rounded-xl p-2.5">
-                <span class="block text-sm font-extrabold text-gold-light">Delta Skor</span>
-                <span class="text-[11px] text-slate-300">Banding Pretest</span>
-              </div>
-            </div>
-          </div>
-          <button type="button" onclick="openKeyModal()" class="mt-6 w-full py-3.5 rounded-xl bg-gold hover:bg-gold-light text-navy text-sm font-extrabold shadow-sm transition cursor-pointer">
-            🔒 Masukkan Kunci & Mulai Posttest
-          </button>
-        </div>
+    <!-- 1. MODUL EVALUASI OTOMATIS (DETEKSI PRETEST-* & POSTTEST-*) -->
+    <div id="modul-otomatis" class="mb-14 space-y-12">
+      <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+        Memuat daftar Pretest & Posttest dari arsip kelas...
       </div>
     </div>
 
-    <!-- 2. MATERI & SLIDE PEMBELAJARAN -->
+    <!-- 2. MATERI & SLIDE PEMBELAJARAN (OTOMATIS DARI GITHUB) -->
     <div id="materi-slide" class="mb-14">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
         <div>
           <span class="text-xs font-extrabold uppercase tracking-widest text-gold-dark">Bahan Bacaan & Ringkasan Trik</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-navy mt-1">Slide Materi TIU Hitung Cepat</h2>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-navy mt-1">Slide Materi Pembelajaran</h2>
         </div>
-        <span class="text-xs font-semibold text-slate-500">Klik untuk buka atau unduh PDF</span>
+        <span class="text-xs font-semibold text-slate-500">Otomatis diperbarui dari arsip kelas</span>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-5">
-        <a href="materi-kesetaraan.pdf" target="_blank" class="bg-white rounded-2xl border border-slate-200 p-6 hover:border-navy hover:shadow-md transition flex flex-col justify-between group">
-          <div>
-            <span class="text-xs font-extrabold text-gold-dark uppercase">Slide 01</span>
-            <h3 class="text-lg font-extrabold text-navy mt-1 group-hover:text-gold-dark transition">Hitung Cepat: Kesetaraan</h3>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">Rasio faktor, keluarga 2 & 5, pasangan penghasil nol, digit akhir, dan bagi bertahap.</p>
-          </div>
-          <span class="mt-5 inline-flex items-center text-xs font-extrabold text-navy">Buka Slide Materi →</span>
-        </a>
-
-        <a href="materi-hitung-campuran.pdf" target="_blank" class="bg-white rounded-2xl border border-slate-200 p-6 hover:border-navy hover:shadow-md transition flex flex-col justify-between group">
-          <div>
-            <span class="text-xs font-extrabold text-gold-dark uppercase">Slide 02</span>
-            <h3 class="text-lg font-extrabold text-navy mt-1 group-hover:text-gold-dark transition">Hitung Campuran</h3>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">Strategi satu bahasa, tabel konversi pecahan/desimal, coret silang, faktor sekutu & selisih kuadrat.</p>
-          </div>
-          <span class="mt-5 inline-flex items-center text-xs font-extrabold text-navy">Buka Slide Materi →</span>
-        </a>
-
-        <a href="materi-taksiran.pdf" target="_blank" class="bg-white rounded-2xl border border-slate-200 p-6 hover:border-navy hover:shadow-md transition flex flex-col justify-between group">
-          <div>
-            <span class="text-xs font-extrabold text-gold-dark uppercase">Slide 03</span>
-            <h3 class="text-lg font-extrabold text-navy mt-1 group-hover:text-gold-dark transition">Taksiran Cepat</h3>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">Kompensasi pembulatan, faktor istimewa, persen naik/diskon, dan metode apit akar kuadrat.</p>
-          </div>
-          <span class="mt-5 inline-flex items-center text-xs font-extrabold text-navy">Buka Slide Materi →</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- 3. ROADMAP MODUL BERIKUTNYA -->
-    <div id="roadmap">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
-        <div>
-          <span class="text-xs font-extrabold uppercase tracking-widest text-gold-dark">Kurikulum Berkelanjutan</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-navy mt-1">Modul SKD Berikutnya</h2>
-        </div>
-        <span class="text-xs font-semibold text-slate-500">Dibuka bertahap sesuai jadwal pertemuan</span>
-      </div>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 opacity-75">
-          <div class="flex items-center justify-between mb-3">
-            <span class="w-9 h-9 rounded-xl bg-slate-100 text-navy font-extrabold text-xs flex items-center justify-center">02</span>
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500">Segera Hadir</span>
-          </div>
-          <h3 class="font-extrabold text-navy text-base">Deret & Perbandingan</h3>
-          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Pola larik bertingkat, perbandingan senilai/berbalik nilai, dan aljabar praktis.</p>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 opacity-75">
-          <div class="flex items-center justify-between mb-3">
-            <span class="w-9 h-9 rounded-xl bg-slate-100 text-navy font-extrabold text-xs flex items-center justify-center">03</span>
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500">Segera Hadir</span>
-          </div>
-          <h3 class="font-extrabold text-navy text-base">Silogisme & Analitis</h3>
-          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Penarikan kesimpulan ekuivalensi, modus tollens, dan pemetaan urutan posisi.</p>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 opacity-75">
-          <div class="flex items-center justify-between mb-3">
-            <span class="w-9 h-9 rounded-xl bg-slate-100 text-navy font-extrabold text-xs flex items-center justify-center">04</span>
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500">Segera Hadir</span>
-          </div>
-          <h3 class="font-extrabold text-navy text-base">TWK Pilar Negara</h3>
-          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Implementasi Pancasila, UUD 1945, Bhinneka Tunggal Ika, dan Bela Negara.</p>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 opacity-75">
-          <div class="flex items-center justify-between mb-3">
-            <span class="w-9 h-9 rounded-xl bg-slate-100 text-navy font-extrabold text-xs flex items-center justify-center">05</span>
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500">Segera Hadir</span>
-          </div>
-          <h3 class="font-extrabold text-navy text-base">Tryout Akbar 110 Soal</h3>
-          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Simulasi penuh TWK, TIU, dan TKP dengan sistem passing grade BKN.</p>
-        </div>
+      <div id="auto-materi-grid" class="grid md:grid-cols-3 gap-5">
+        <p class="text-sm text-slate-500 col-span-full">Memuat daftar materi...</p>
       </div>
     </div>
 
@@ -303,9 +160,9 @@
         ✕
       </button>
       <span class="text-xs font-extrabold uppercase tracking-wider text-gold-dark">Verifikasi Sesi Belajar</span>
-      <h3 class="text-xl font-extrabold text-navy mt-1">🔒 Buka Akses Posttest</h3>
+      <h3 id="modal-posttest-title" class="text-xl font-extrabold text-navy mt-1">🔒 Buka Akses Posttest</h3>
       <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-        Masukkan kata kunci yang diberikan mentor setelah seluruh materi <strong>Hitung Cepat</strong> selesai dibahas.
+        Masukkan kata kunci yang diberikan mentor setelah seluruh materi selesai dibahas.
       </p>
 
       <div class="mt-5 space-y-3">
@@ -329,9 +186,165 @@
   </div>
 
   <script>
-    const POSTTEST_KEY = "sudahbelajar1";
+    const REPO_OWNER = "goozzziiii";
+    const REPO_NAME = "portal-cat-cpns";
 
-    function openKeyModal() {
+    // Menyimpan daftar target posttest yang terdeteksi otomatis
+    let detectedPosttests = {};
+    let activeTarget = null;
+
+    function formatTitle(slug) {
+      return slug
+        .replace(/[-_]+/g, " ")
+        .replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    async function loadPortalAutomatically() {
+      const modulContainer = document.getElementById("modul-otomatis");
+      const materiGrid = document.getElementById("auto-materi-grid");
+
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/`);
+        const files = await res.json();
+
+        // 1. KELOMPOKKAN FILE PRETEST-*.HTML & POSTTEST-*.HTML BERDASARKAN NAMA BAB
+        const babMap = {}; // { "hitung-cepat": { pretest: "pretest-hitung-cepat.html", posttest: "posttest-hitung-cepat.html" } }
+
+        files.forEach(file => {
+          if (file.type !== "file") return;
+          const lower = file.name.toLowerCase();
+
+          if (lower.startsWith("pretest-") && lower.endsWith(".html")) {
+            const slug = lower.slice(8, -5); // ambil nama setelah "pretest-" dan sebelum ".html"
+            if (!babMap[slug]) babMap[slug] = {};
+            babMap[slug].pretest = file.name;
+          } else if (lower.startsWith("posttest-") && lower.endsWith(".html")) {
+            const slug = lower.slice(9, -5); // ambil nama setelah "posttest-" dan sebelum ".html"
+            if (!babMap[slug]) babMap[slug] = {};
+            babMap[slug].posttest = file.name;
+          }
+        });
+
+        const babSlugs = Object.keys(babMap);
+
+        if (babSlugs.length === 0) {
+          modulContainer.innerHTML = `<p class="text-sm text-slate-500">Belum ada file pretest-*.html atau posttest-*.html di repository.</p>`;
+        } else {
+          modulContainer.innerHTML = babSlugs.map((slug, index) => {
+            const babNumber = String(index + 1).padStart(2, "0");
+            const title = formatTitle(slug);
+            const item = babMap[slug];
+
+            // Daftarkan kunci otomatis: Bab 01 -> sudahbelajar1, Bab 02 -> sudahbelajar2, dst.
+            const autoKey = `sudahbelajar${index + 1}`;
+            if (item.posttest) {
+              detectedPosttests[slug] = {
+                title: title,
+                file: item.posttest,
+                key: autoKey,
+                flag: index === 0 ? "syauqi_posttest_unlocked" : `syauqi_posttest_${slug}_unlocked`
+              };
+            }
+
+            const pretestCard = item.pretest ? `
+              <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-sm hover:shadow-md hover:border-navy/40 transition flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-3 py-1 rounded-lg bg-navy/10 text-navy text-xs font-extrabold uppercase">Tahap 01 • Diagnostik</span>
+                    <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Terbuka</span>
+                  </div>
+                  <h3 class="text-xl font-extrabold text-navy mt-4">Pretest TIU — ${title}</h3>
+                  <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                    Mengukur kecepatan dan ketepatan awal pada materi <strong>${title}</strong> sebelum sesi pembahasan dimulai.
+                  </p>
+                </div>
+                <a href="${item.pretest}" class="mt-6 w-full py-3.5 rounded-xl bg-navy hover:bg-navy-light text-white text-sm font-extrabold text-center shadow-sm transition">
+                  Mulai Pretest ${title} →
+                </a>
+              </div>
+            ` : `
+              <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-7 flex items-center justify-center text-sm text-slate-400">
+                Pretest untuk bab ${title} belum diunggah.
+              </div>
+            `;
+
+            const posttestCard = item.posttest ? `
+              <div class="bg-navy text-white rounded-2xl p-7 shadow-lg ring-2 ring-gold flex flex-col justify-between relative">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-3 py-1 rounded-lg bg-gold text-navy text-xs font-extrabold uppercase">Tahap 02 • Evaluasi Akhir</span>
+                    <span class="px-2.5 py-1 rounded-full bg-white/10 text-gold-light text-xs font-bold">🔒 Butuh Kunci</span>
+                  </div>
+                  <h3 class="text-xl font-extrabold mt-4">Posttest TIU — ${title}</h3>
+                  <p class="text-slate-300 text-sm mt-2 leading-relaxed">
+                    Evaluasi akhir penguasaan trik cepat <strong>${title}</strong> standar CAT BKN. Dibuka menggunakan kunci dari mentor.
+                  </p>
+                </div>
+                <button type="button" onclick="openKeyModal('${slug}')" class="mt-6 w-full py-3.5 rounded-xl bg-gold hover:bg-gold-light text-navy text-sm font-extrabold shadow-sm transition cursor-pointer">
+                  🔒 Masukkan Kunci & Mulai Posttest
+                </button>
+              </div>
+            ` : `
+              <div class="bg-slate-100 rounded-2xl border border-dashed border-slate-300 p-7 flex items-center justify-center text-sm text-slate-500">
+                Posttest untuk bab ${title} belum diunggah.
+              </div>
+            `;
+
+            return `
+              <div>
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+                  <div>
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-gold-dark">Bab ${babNumber} • Evaluasi Terukur</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">${title}</h2>
+                  </div>
+                  <span class="text-xs font-bold text-slate-500">Focus Lock CAT System</span>
+                </div>
+                <div class="grid md:grid-cols-2 gap-7">
+                  ${pretestCard}
+                  ${posttestCard}
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+
+        // 2. MUAT OTOMATIS SEMUA FILE .PDF DAN .PPTX
+        const materiFiles = files.filter(f =>
+          f.type === "file" && (f.name.toLowerCase().endsWith(".pdf") || f.name.toLowerCase().endsWith(".pptx"))
+        );
+
+        if (materiFiles.length === 0) {
+          materiGrid.innerHTML = `<p class="text-sm text-slate-500 col-span-full">Belum ada file materi (.pdf / .pptx) diunggah.</p>`;
+        } else {
+          materiGrid.innerHTML = materiFiles.map((file, idx) => {
+            const ext = file.name.split('.').pop().toUpperCase();
+            const cleanTitle = formatTitle(file.name.replace(/\.(pdf|pptx)$/i, ""));
+            return `
+              <a href="${file.name}" target="_blank" class="bg-white rounded-2xl border border-slate-200 p-6 hover:border-navy hover:shadow-md transition flex flex-col justify-between group">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-gold-dark uppercase">Slide ${String(idx + 1).padStart(2, '0')}</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-bold">${ext}</span>
+                  </div>
+                  <h3 class="text-lg font-extrabold text-navy mt-2 group-hover:text-gold-dark transition">${cleanTitle}</h3>
+                  <p class="text-xs text-slate-500 mt-1.5">Klik untuk membuka atau mengunduh dokumen materi.</p>
+                </div>
+                <span class="mt-5 inline-flex items-center text-xs font-extrabold text-navy">Buka Slide Materi →</span>
+              </a>
+            `;
+          }).join("");
+        }
+      } catch (err) {
+        modulContainer.innerHTML = `<p class="text-sm text-rose-600">Gagal memuat daftar modul otomatis dari GitHub.</p>`;
+        materiGrid.innerHTML = `<p class="text-sm text-rose-600 col-span-full">Gagal memuat daftar materi otomatis.</p>`;
+      }
+    }
+
+    function openKeyModal(slug) {
+      activeTarget = detectedPosttests[slug];
+      if (!activeTarget) return;
+
+      document.getElementById("modal-posttest-title").textContent = `🔒 Buka Posttest — ${activeTarget.title}`;
       const modal = document.getElementById("key-modal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
@@ -349,13 +362,15 @@
 
     function verifyKey() {
       const val = document.getElementById("access-key").value.trim();
-      if (val === POSTTEST_KEY) {
-        sessionStorage.setItem("syauqi_posttest_unlocked", "true");
-        window.location.href = "posttest-hitung-cepat.html";
+      if (activeTarget && val === activeTarget.key) {
+        sessionStorage.setItem(activeTarget.flag, "true");
+        window.location.href = activeTarget.file;
       } else {
         document.getElementById("key-error").classList.remove("hidden");
       }
     }
+
+    window.addEventListener("DOMContentLoaded", loadPortalAutomatically);
   </script>
 </body>
 </html>

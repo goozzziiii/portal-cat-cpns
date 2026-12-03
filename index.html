@@ -76,8 +76,8 @@
           Portal evaluasi terukur di bawah naungan <strong class="text-white">Utama Future Academy</strong>. Kerjakan <strong class="text-white">Pretest</strong> sebelum pembahasan materi dimulai, pelajari slide trik cepat & bank soal PDF, lalu buka <strong class="text-white">Posttest</strong> setelah seluruh materi selesai.
         </p>
         <div class="flex flex-wrap gap-3 pt-1">
-          <a href="#modul-otomatis" class="bg-gold hover:bg-gold-light text-navy font-extrabold px-6 py-3 rounded-xl shadow-lg text-sm transition">
-            Mulai Evaluasi CAT
+          <a href="#modul-aktif-wrapper" class="bg-gold hover:bg-gold-light text-navy font-extrabold px-6 py-3 rounded-xl shadow-lg text-sm transition">
+            Mulai Evaluasi Aktif
           </a>
           <a href="#materi-slide" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold px-6 py-3 rounded-xl text-sm transition">
             Slide Materi
@@ -119,14 +119,14 @@
   <!-- KONTEN UTAMA -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-1 w-full">
 
-    <!-- 1. MODUL EVALUASI OTOMATIS (DETEKSI PRETEST-* & POSTTEST-*) -->
-    <div id="modul-otomatis" class="mb-14 space-y-12">
+    <!-- 1. MODUL EVALUASI TERBARU (BESAR & UTAMA DI ATAS) -->
+    <div id="modul-aktif-wrapper" class="mb-14">
       <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
-        Memuat daftar Pretest & Posttest dari arsip kelas...
+        Memuat modul evaluasi aktif dari arsip kelas...
       </div>
     </div>
 
-    <!-- 2. MATERI & SLIDE PEMBELAJARAN (OTOMATIS DARI GITHUB) -->
+    <!-- 2. MATERI & SLIDE PEMBELAJARAN -->
     <div id="materi-slide" class="mb-14">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
         <div>
@@ -141,7 +141,7 @@
       </div>
     </div>
 
-    <!-- 3. KUMPULAN SOAL / BANK SOAL PDF (OTOMATIS DARI GITHUB: AWALAN SOAL-* ATAU LATIHAN-*) -->
+    <!-- 3. KUMPULAN SOAL / BANK SOAL PDF -->
     <div id="bank-soal-pdf" class="mb-14">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
         <div>
@@ -154,6 +154,19 @@
       <div id="auto-soal-pdf-grid" class="grid md:grid-cols-3 gap-5">
         <p class="text-sm text-slate-500 col-span-full">Memuat daftar kumpulan soal...</p>
       </div>
+    </div>
+
+    <!-- 4. ARSIP EVALUASI SEBELUMNYA (OTOMATIS KECIL DI BAWAH JIKA SUDAH ADA BAB BARU) -->
+    <div id="arsip-modul-wrapper" class="hidden mb-14 pt-10 border-t border-slate-200">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-slate-400">Riwayat Pertemuan</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-navy mt-1">Arsip Evaluasi Sebelumnya</h2>
+        </div>
+        <span class="text-xs font-semibold text-slate-500">Tetap dapat diakses untuk mengulang latihan</span>
+      </div>
+
+      <div id="arsip-modul-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </div>
 
   </main>
@@ -210,14 +223,24 @@
     let detectedPosttests = {};
     let activeTarget = null;
 
+    // Bersihkan awalan angka seperti "01-" atau "02-" saat menampilkan judul
     function formatTitle(slug) {
       return slug
+        .replace(/^\d+[-_]/, "")
         .replace(/[-_]+/g, " ")
         .replace(/\b\w/g, c => c.toUpperCase());
     }
 
+    // Ambil nomor urut bab dari slug (misal "02-deret-angka" -> 2; jika tanpa angka -> 1)
+    function extractOrder(slug) {
+      const match = slug.match(/^(\d+)[-_]/);
+      return match ? parseInt(match[1], 10) : 1;
+    }
+
     async function loadPortalAutomatically() {
-      const modulContainer = document.getElementById("modul-otomatis");
+      const aktifWrapper = document.getElementById("modul-aktif-wrapper");
+      const arsipWrapper = document.getElementById("arsip-modul-wrapper");
+      const arsipGrid = document.getElementById("arsip-modul-grid");
       const materiGrid = document.getElementById("auto-materi-grid");
       const soalPdfGrid = document.getElementById("auto-soal-pdf-grid");
 
@@ -225,7 +248,7 @@
         const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/`);
         const files = await res.json();
 
-        // 1. KELOMPOKKAN FILE PRETEST-*.HTML & POSTTEST-*.HTML BERDASARKAN NAMA BAB
+        // 1. KELOMPOKKAN PRETEST-*.HTML & POSTTEST-*.HTML
         const babMap = {};
 
         files.forEach(file => {
@@ -243,91 +266,132 @@
           }
         });
 
-        const babSlugs = Object.keys(babMap);
+        // Urutkan bab dari nomor paling BESAR (terbaru) ke paling KECIL (lama)
+        const sortedSlugs = Object.keys(babMap).sort((a, b) => {
+          const orderDiff = extractOrder(b) - extractOrder(a);
+          return orderDiff !== 0 ? orderDiff : b.localeCompare(a);
+        });
 
-        if (babSlugs.length === 0) {
-          modulContainer.innerHTML = `<p class="text-sm text-slate-500">Belum ada file pretest-*.html atau posttest-*.html di repository.</p>`;
+        if (sortedSlugs.length === 0) {
+          aktifWrapper.innerHTML = `<p class="text-sm text-slate-500">Belum ada file pretest-*.html atau posttest-*.html di repository.</p>`;
         } else {
-          modulContainer.innerHTML = babSlugs.map((slug, index) => {
-            const babNumber = String(index + 1).padStart(2, "0");
+          // Daftarkan semua posttest beserta kunci aksesnya (sudahbelajar1, sudahbelajar2, dst.)
+          sortedSlugs.forEach(slug => {
+            const orderNum = extractOrder(slug);
             const title = formatTitle(slug);
             const item = babMap[slug];
 
-            const autoKey = `sudahbelajar${index + 1}`;
             if (item.posttest) {
               detectedPosttests[slug] = {
                 title: title,
                 file: item.posttest,
-                key: autoKey,
-                flag: index === 0 ? "syauqi_posttest_unlocked" : `syauqi_posttest_${slug}_unlocked`
+                key: `sudahbelajar${orderNum}`,
+                flag: orderNum === 1 ? "syauqi_posttest_unlocked" : `syauqi_posttest_${slug}_unlocked`
               };
             }
+          });
 
-            const pretestCard = item.pretest ? `
-              <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-sm hover:shadow-md hover:border-navy/40 transition flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="px-3 py-1 rounded-lg bg-navy/10 text-navy text-xs font-extrabold uppercase">Tahap 01 • Diagnostik</span>
-                    <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Terbuka</span>
-                  </div>
-                  <h3 class="text-xl font-extrabold text-navy mt-4">Pretest TIU — ${title}</h3>
-                  <p class="text-slate-600 text-sm mt-2 leading-relaxed">
-                    Mengukur kecepatan dan ketepatan awal pada materi <strong>${title}</strong> sebelum sesi pembahasan dimulai.
-                  </p>
-                </div>
-                <a href="${item.pretest}" class="mt-6 w-full py-3.5 rounded-xl bg-navy hover:bg-navy-light text-white text-sm font-extrabold text-center shadow-sm transition">
-                  Mulai Pretest ${title} →
-                </a>
-              </div>
-            ` : `
-              <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-7 flex items-center justify-center text-sm text-slate-400">
-                Pretest untuk bab ${title} belum diunggah.
-              </div>
-            `;
+          // A. RENDER BAB TERBARU (INDEX 0) DENGAN KARTU BESAR DI ATAS
+          const latestSlug = sortedSlugs[0];
+          const latestOrder = String(extractOrder(latestSlug)).padStart(2, "0");
+          const latestTitle = formatTitle(latestSlug);
+          const latestItem = babMap[latestSlug];
 
-            const posttestCard = item.posttest ? `
-              <div class="bg-navy text-white rounded-2xl p-7 shadow-lg ring-2 ring-gold flex flex-col justify-between relative">
-                <div>
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="px-3 py-1 rounded-lg bg-gold text-navy text-xs font-extrabold uppercase">Tahap 02 • Evaluasi Akhir</span>
-                    <span class="px-2.5 py-1 rounded-full bg-white/10 text-gold-light text-xs font-bold">🔒 Butuh Kunci</span>
-                  </div>
-                  <h3 class="text-xl font-extrabold mt-4">Posttest TIU — ${title}</h3>
-                  <p class="text-slate-300 text-sm mt-2 leading-relaxed">
-                    Evaluasi akhir penguasaan trik cepat <strong>${title}</strong> standar CAT BKN. Dibuka menggunakan kunci dari mentor.
-                  </p>
-                </div>
-                <button type="button" onclick="openKeyModal('${slug}')" class="mt-6 w-full py-3.5 rounded-xl bg-gold hover:bg-gold-light text-navy text-sm font-extrabold shadow-sm transition cursor-pointer">
-                  🔒 Masukkan Kunci & Mulai Posttest
-                </button>
-              </div>
-            ` : `
-              <div class="bg-slate-100 rounded-2xl border border-dashed border-slate-300 p-7 flex items-center justify-center text-sm text-slate-500">
-                Posttest untuk bab ${title} belum diunggah.
-              </div>
-            `;
-
-            return `
+          const latestPretestCard = latestItem.pretest ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-sm hover:shadow-md hover:border-navy/40 transition flex flex-col justify-between">
               <div>
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
-                  <div>
-                    <span class="text-xs font-extrabold uppercase tracking-widest text-gold-dark">Bab ${babNumber} • Evaluasi Terukur</span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">${title}</h2>
-                  </div>
-                  <span class="text-xs font-bold text-slate-500">Focus Lock CAT System</span>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-lg bg-navy/10 text-navy text-xs font-extrabold uppercase">Tahap 01 • Diagnostik</span>
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Terbuka</span>
                 </div>
-                <div class="grid md:grid-cols-2 gap-7">
-                  ${pretestCard}
-                  ${posttestCard}
-                </div>
+                <h3 class="text-xl font-extrabold text-navy mt-4">Pretest — ${latestTitle}</h3>
+                <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                  Mengukur kecepatan dan ketepatan awal pada materi <strong>${latestTitle}</strong> sebelum sesi pembahasan dimulai.
+                </p>
               </div>
-            `;
-          }).join("");
+              <a href="${latestItem.pretest}" class="mt-6 w-full py-3.5 rounded-xl bg-navy hover:bg-navy-light text-white text-sm font-extrabold text-center shadow-sm transition">
+                Mulai Pretest ${latestTitle} →
+              </a>
+            </div>
+          ` : `
+            <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-7 flex items-center justify-center text-sm text-slate-400">
+              Pretest untuk bab ${latestTitle} belum diunggah.
+            </div>
+          `;
+
+          const latestPosttestCard = latestItem.posttest ? `
+            <div class="bg-navy text-white rounded-2xl p-7 shadow-lg ring-2 ring-gold flex flex-col justify-between relative">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-lg bg-gold text-navy text-xs font-extrabold uppercase">Tahap 02 • Evaluasi Akhir</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white/10 text-gold-light text-xs font-bold">🔒 Butuh Kunci</span>
+                </div>
+                <h3 class="text-xl font-extrabold mt-4">Posttest — ${latestTitle}</h3>
+                <p class="text-slate-300 text-sm mt-2 leading-relaxed">
+                  Evaluasi akhir penguasaan trik cepat <strong>${latestTitle}</strong> standar CAT BKN. Dibuka menggunakan kunci dari mentor.
+                </p>
+              </div>
+              <button type="button" onclick="openKeyModal('${latestSlug}')" class="mt-6 w-full py-3.5 rounded-xl bg-gold hover:bg-gold-light text-navy text-sm font-extrabold shadow-sm transition cursor-pointer">
+                🔒 Masukkan Kunci & Mulai Posttest
+              </button>
+            </div>
+          ` : `
+            <div class="bg-slate-100 rounded-2xl border border-dashed border-slate-300 p-7 flex items-center justify-center text-sm text-slate-500">
+              Posttest untuk bab ${latestTitle} belum diunggah.
+            </div>
+          `;
+
+          aktifWrapper.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-widest text-gold-dark">Bab ${latestOrder} • Modul Evaluasi Aktif</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">${latestTitle}</h2>
+              </div>
+              <span class="text-xs font-bold text-slate-500">Focus Lock CAT System</span>
+            </div>
+            <div class="grid md:grid-cols-2 gap-7">
+              ${latestPretestCard}
+              ${latestPosttestCard}
+            </div>
+          `;
+
+          // B. RENDER BAB LAMA (INDEX 1 DST.) SEBAGAI KARTU COMPACT / KECIL DI BAWAH
+          const olderSlugs = sortedSlugs.slice(1);
+          if (olderSlugs.length > 0) {
+            arsipWrapper.classList.remove("hidden");
+            arsipGrid.innerHTML = olderSlugs.map(slug => {
+              const ord = String(extractOrder(slug)).padStart(2, "0");
+              const title = formatTitle(slug);
+              const item = babMap[slug];
+
+              return `
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 hover:border-navy/40 transition flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-[11px] font-extrabold uppercase tracking-wider text-gold-dark">Bab ${ord} • Selesai</span>
+                      <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold">Arsip</span>
+                    </div>
+                    <h3 class="text-base font-extrabold text-navy">${title}</h3>
+                    <p class="text-xs text-slate-500 mt-1">Ulangi simulasi Pretest atau Posttest bab ini.</p>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-2.5 mt-4 pt-3.5 border-t border-slate-100">
+                    ${item.pretest
+                      ? `<a href="${item.pretest}" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-navy hover:text-white text-navy text-xs font-bold text-center transition">Pretest →</a>`
+                      : `<span class="py-2 px-3 rounded-xl bg-slate-50 text-slate-300 text-xs font-bold text-center">Pretest -</span>`
+                    }
+                    ${item.posttest
+                      ? `<button type="button" onclick="openKeyModal('${slug}')" class="py-2 px-3 rounded-xl bg-navy/10 hover:bg-gold hover:text-navy text-navy text-xs font-bold text-center transition cursor-pointer">🔒 Posttest</button>`
+                      : `<span class="py-2 px-3 rounded-xl bg-slate-50 text-slate-300 text-xs font-bold text-center">Posttest -</span>`
+                    }
+                  </div>
+                </div>
+              `;
+            }).join("");
+          }
         }
 
-        // 2. PISAHKAN FILE DOKUMEN MENJADI DUA RAK:
-        //    - RAK KUMPULAN SOAL PDF: file .pdf yang diawali "soal-" atau "latihan-"
-        //    - RAK SLIDE MATERI: file .pdf / .pptx lainnya
+        // 2. PISAHKAN DOKUMEN PDF/PPTX MENJADI SLIDE MATERI & BANK SOAL PDF
         const soalPdfFiles = [];
         const materiFiles = [];
 
@@ -343,7 +407,6 @@
           }
         });
 
-        // Render Rak Slide Materi
         if (materiFiles.length === 0) {
           materiGrid.innerHTML = `<p class="text-sm text-slate-500 col-span-full">Belum ada file slide materi diunggah.</p>`;
         } else {
@@ -366,7 +429,6 @@
           }).join("");
         }
 
-        // Render Rak Kumpulan Soal PDF
         if (soalPdfFiles.length === 0) {
           soalPdfGrid.innerHTML = `<p class="text-sm text-slate-500 col-span-full">Belum ada file kumpulan soal PDF diunggah (unggah file dengan awalan <strong>soal-</strong> atau <strong>latihan-</strong>).</p>`;
         } else {
@@ -393,7 +455,7 @@
         }
 
       } catch (err) {
-        modulContainer.innerHTML = `<p class="text-sm text-rose-600">Gagal memuat daftar modul otomatis dari GitHub.</p>`;
+        aktifWrapper.innerHTML = `<p class="text-sm text-rose-600">Gagal memuat daftar modul otomatis dari GitHub.</p>`;
         materiGrid.innerHTML = `<p class="text-sm text-rose-600 col-span-full">Gagal memuat daftar materi otomatis.</p>`;
         soalPdfGrid.innerHTML = `<p class="text-sm text-rose-600 col-span-full">Gagal memuat daftar kumpulan soal otomatis.</p>`;
       }

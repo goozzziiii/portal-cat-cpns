@@ -73,14 +73,17 @@
           Persiapan CPNS 2027 <span class="text-gold-light">Kak Syauqi</span>
         </h1>
         <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-          Portal evaluasi terukur di bawah naungan <strong class="text-white">Utama Future Academy</strong>. Kerjakan <strong class="text-white">Pretest</strong> sebelum pembahasan materi dimulai, pelajari slide trik cepat, lalu buka <strong class="text-white">Posttest</strong> setelah seluruh materi selesai.
+          Portal evaluasi terukur di bawah naungan <strong class="text-white">Utama Future Academy</strong>. Kerjakan <strong class="text-white">Pretest</strong> sebelum pembahasan materi dimulai, pelajari slide trik cepat & bank soal PDF, lalu buka <strong class="text-white">Posttest</strong> setelah seluruh materi selesai.
         </p>
         <div class="flex flex-wrap gap-3 pt-1">
           <a href="#modul-otomatis" class="bg-gold hover:bg-gold-light text-navy font-extrabold px-6 py-3 rounded-xl shadow-lg text-sm transition">
-            Mulai Evaluasi Sekarang
+            Mulai Evaluasi CAT
           </a>
           <a href="#materi-slide" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold px-6 py-3 rounded-xl text-sm transition">
-            Buka Slide Materi
+            Slide Materi
+          </a>
+          <a href="#bank-soal-pdf" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold px-6 py-3 rounded-xl text-sm transition">
+            Bank Soal PDF
           </a>
         </div>
       </div>
@@ -138,6 +141,21 @@
       </div>
     </div>
 
+    <!-- 3. KUMPULAN SOAL / BANK SOAL PDF (OTOMATIS DARI GITHUB: AWALAN SOAL-* ATAU LATIHAN-*) -->
+    <div id="bank-soal-pdf" class="mb-14">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-gold-dark">Drill Mandiri & Pembahasan</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-navy mt-1">Kumpulan Soal & Latihan (PDF)</h2>
+        </div>
+        <span class="text-xs font-semibold text-slate-500">Klik untuk buka atau unduh paket soal</span>
+      </div>
+
+      <div id="auto-soal-pdf-grid" class="grid md:grid-cols-3 gap-5">
+        <p class="text-sm text-slate-500 col-span-full">Memuat daftar kumpulan soal...</p>
+      </div>
+    </div>
+
   </main>
 
   <!-- FOOTER -->
@@ -189,7 +207,6 @@
     const REPO_OWNER = "goozzziiii";
     const REPO_NAME = "portal-cat-cpns";
 
-    // Menyimpan daftar target posttest yang terdeteksi otomatis
     let detectedPosttests = {};
     let activeTarget = null;
 
@@ -202,24 +219,25 @@
     async function loadPortalAutomatically() {
       const modulContainer = document.getElementById("modul-otomatis");
       const materiGrid = document.getElementById("auto-materi-grid");
+      const soalPdfGrid = document.getElementById("auto-soal-pdf-grid");
 
       try {
         const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/`);
         const files = await res.json();
 
         // 1. KELOMPOKKAN FILE PRETEST-*.HTML & POSTTEST-*.HTML BERDASARKAN NAMA BAB
-        const babMap = {}; // { "hitung-cepat": { pretest: "pretest-hitung-cepat.html", posttest: "posttest-hitung-cepat.html" } }
+        const babMap = {};
 
         files.forEach(file => {
           if (file.type !== "file") return;
           const lower = file.name.toLowerCase();
 
           if (lower.startsWith("pretest-") && lower.endsWith(".html")) {
-            const slug = lower.slice(8, -5); // ambil nama setelah "pretest-" dan sebelum ".html"
+            const slug = lower.slice(8, -5);
             if (!babMap[slug]) babMap[slug] = {};
             babMap[slug].pretest = file.name;
           } else if (lower.startsWith("posttest-") && lower.endsWith(".html")) {
-            const slug = lower.slice(9, -5); // ambil nama setelah "posttest-" dan sebelum ".html"
+            const slug = lower.slice(9, -5);
             if (!babMap[slug]) babMap[slug] = {};
             babMap[slug].posttest = file.name;
           }
@@ -235,7 +253,6 @@
             const title = formatTitle(slug);
             const item = babMap[slug];
 
-            // Daftarkan kunci otomatis: Bab 01 -> sudahbelajar1, Bab 02 -> sudahbelajar2, dst.
             const autoKey = `sudahbelajar${index + 1}`;
             if (item.posttest) {
               detectedPosttests[slug] = {
@@ -308,13 +325,27 @@
           }).join("");
         }
 
-        // 2. MUAT OTOMATIS SEMUA FILE .PDF DAN .PPTX
-        const materiFiles = files.filter(f =>
-          f.type === "file" && (f.name.toLowerCase().endsWith(".pdf") || f.name.toLowerCase().endsWith(".pptx"))
-        );
+        // 2. PISAHKAN FILE DOKUMEN MENJADI DUA RAK:
+        //    - RAK KUMPULAN SOAL PDF: file .pdf yang diawali "soal-" atau "latihan-"
+        //    - RAK SLIDE MATERI: file .pdf / .pptx lainnya
+        const soalPdfFiles = [];
+        const materiFiles = [];
 
+        files.forEach(f => {
+          if (f.type !== "file") return;
+          const lower = f.name.toLowerCase();
+          if (!lower.endsWith(".pdf") && !lower.endsWith(".pptx")) return;
+
+          if (lower.startsWith("soal-") || lower.startsWith("latihan-")) {
+            soalPdfFiles.push(f);
+          } else {
+            materiFiles.push(f);
+          }
+        });
+
+        // Render Rak Slide Materi
         if (materiFiles.length === 0) {
-          materiGrid.innerHTML = `<p class="text-sm text-slate-500 col-span-full">Belum ada file materi (.pdf / .pptx) diunggah.</p>`;
+          materiGrid.innerHTML = `<p class="text-sm text-slate-500 col-span-full">Belum ada file slide materi diunggah.</p>`;
         } else {
           materiGrid.innerHTML = materiFiles.map((file, idx) => {
             const ext = file.name.split('.').pop().toUpperCase();
@@ -327,16 +358,44 @@
                     <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-bold">${ext}</span>
                   </div>
                   <h3 class="text-lg font-extrabold text-navy mt-2 group-hover:text-gold-dark transition">${cleanTitle}</h3>
-                  <p class="text-xs text-slate-500 mt-1.5">Klik untuk membuka atau mengunduh dokumen materi.</p>
+                  <p class="text-xs text-slate-500 mt-1.5">Klik untuk membuka atau mengunduh slide materi.</p>
                 </div>
                 <span class="mt-5 inline-flex items-center text-xs font-extrabold text-navy">Buka Slide Materi →</span>
               </a>
             `;
           }).join("");
         }
+
+        // Render Rak Kumpulan Soal PDF
+        if (soalPdfFiles.length === 0) {
+          soalPdfGrid.innerHTML = `<p class="text-sm text-slate-500 col-span-full">Belum ada file kumpulan soal PDF diunggah (unggah file dengan awalan <strong>soal-</strong> atau <strong>latihan-</strong>).</p>`;
+        } else {
+          soalPdfGrid.innerHTML = soalPdfFiles.map((file, idx) => {
+            const cleanTitle = formatTitle(
+              file.name
+                .replace(/^(soal-|latihan-)/i, "")
+                .replace(/\.pdf$/i, "")
+            );
+            return `
+              <a href="${file.name}" target="_blank" class="bg-white rounded-2xl border border-slate-200 p-6 hover:border-gold hover:shadow-md transition flex flex-col justify-between group">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-navy uppercase">Paket Soal ${String(idx + 1).padStart(2, '0')}</span>
+                    <span class="px-2 py-0.5 rounded bg-gold/20 text-gold-dark text-[10px] font-extrabold">PDF DRILL</span>
+                  </div>
+                  <h3 class="text-lg font-extrabold text-navy mt-2 group-hover:text-gold-dark transition">${cleanTitle}</h3>
+                  <p class="text-xs text-slate-500 mt-1.5">Kumpulan latihan soal & pembahasan mandiri dalam format PDF.</p>
+                </div>
+                <span class="mt-5 inline-flex items-center text-xs font-extrabold text-gold-dark">Buka Paket Soal PDF →</span>
+              </a>
+            `;
+          }).join("");
+        }
+
       } catch (err) {
         modulContainer.innerHTML = `<p class="text-sm text-rose-600">Gagal memuat daftar modul otomatis dari GitHub.</p>`;
         materiGrid.innerHTML = `<p class="text-sm text-rose-600 col-span-full">Gagal memuat daftar materi otomatis.</p>`;
+        soalPdfGrid.innerHTML = `<p class="text-sm text-rose-600 col-span-full">Gagal memuat daftar kumpulan soal otomatis.</p>`;
       }
     }
 

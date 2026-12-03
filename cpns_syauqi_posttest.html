@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Posttest TIU SKD — Persiapan CPNS 2027 Kak Syauqi</title>
+  <style>
+    :root {
+      --bg: #090d16; --surface: #131c2e; --surface-light: #1e293b; --border: #334155;
+      --text: #f8fafc; --text-muted: #94a3b8; --primary: #10b981; --primary-hover: #059669;
+      --accent: #38bdf8; --danger: #ef4444; --warning: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; user-select: none; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+    header {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .badge { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; }
+    .violation-pill { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid #ef4444; padding: 0.25rem 0.65rem; border-radius: 6px; font-size: 0.8rem; font-weight: 700; }
+    .timer-box { background: var(--bg); border: 1px solid var(--border); padding: 0.4rem 1rem; border-radius: 8px; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 1.1rem; color: var(--warning); }
+    main { max-width: 1100px; width: 100%; margin: 2rem auto; padding: 0 1rem; flex: 1; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; }
+    .intro-box { max-width: 650px; margin: 1.5rem auto; text-align: center; }
+    .intro-box h1 { font-size: 1.65rem; margin-bottom: 0.5rem; }
+    .intro-box p { color: var(--text-muted); margin-bottom: 1.25rem; }
+    .rules-alert { background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 8px; padding: 0.9rem; text-align: left; font-size: 0.85rem; color: #fecaca; margin-bottom: 1.5rem; }
+    .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; text-align: center; }
+    .info-item { background: var(--bg); padding: 1rem; border-radius: 8px; border: 1px solid var(--border); }
+    .info-item strong { display: block; font-size: 1.25rem; color: #34d399; }
+    .info-item span { font-size: 0.8rem; color: var(--text-muted); }
+    .input-group { margin-bottom: 1.25rem; text-align: left; }
+    .input-group label { display: block; font-size: 0.875rem; margin-bottom: 0.4rem; color: var(--text-muted); }
+    .input-group input { width: 100%; padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 1rem; user-select: text; }
+    .quiz-grid { display: grid; grid-template-columns: 1fr 280px; gap: 1.5rem; }
+    @media (max-width: 820px) { .quiz-grid { grid-template-columns: 1fr; } }
+    .q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+    .q-topic { font-size: 0.8rem; color: #34d399; background: rgba(16, 185, 129, 0.15); padding: 0.25rem 0.75rem; border-radius: 99px; font-weight: 600; }
+    .q-text { font-size: 1.15rem; margin-bottom: 1.25rem; font-weight: 500; }
+    .math-expr { font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 1.25rem; background: var(--bg); padding: 0.75rem 1rem; border-radius: 8px; border-left: 3px solid var(--primary); margin: 0.5rem 0 1.25rem 0; display: inline-block; }
+    .options { display: flex; flex-direction: column; gap: 0.75rem; }
+    .option-btn { display: flex; align-items: center; gap: 1rem; width: 100%; text-align: left; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 0.9rem 1.1rem; border-radius: 8px; cursor: pointer; transition: 0.15s; font-size: 1rem; }
+    .option-btn:hover { border-color: var(--primary); background: rgba(16, 185, 129, 0.08); }
+    .option-btn.selected { border-color: var(--primary); background: rgba(16, 185, 129, 0.2); font-weight: 600; }
+    .opt-letter { width: 28px; height: 28px; border-radius: 6px; background: var(--surface); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0; }
+    .option-btn.selected .opt-letter { background: var(--primary); color: #022c22; }
+    .nav-controls { display: flex; justify-content: space-between; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+    .btn { padding: 0.65rem 1.25rem; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; font-size: 0.95rem; transition: 0.15s; }
+    .btn-primary { background: var(--primary); color: #022c22; }
+    .btn-secondary { background: var(--surface-light); color: var(--text); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .num-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; margin-top: 1rem; }
+    .num-btn { aspect-ratio: 1; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-weight: 600; cursor: pointer; font-size: 0.9rem; }
+    .num-btn.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.4); }
+    .num-btn.answered { background: var(--primary); color: #022c22; border-color: var(--primary); }
+    .score-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem; }
+    .score-big { font-size: 2.75rem; font-weight: 800; color: #34d399; line-height: 1; }
+    .delta-badge { display: inline-block; padding: 0.25rem 0.65rem; border-radius: 6px; font-size: 0.85rem; font-weight: 700; margin-top: 0.4rem; }
+    .topic-breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .topic-card { background: var(--bg); padding: 1rem; border-radius: 8px; border: 1px solid var(--border); }
+    .review-item { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; margin-bottom: 1rem; }
+    .review-item.correct { border-left: 4px solid var(--primary); }
+    .review-item.wrong { border-left: 4px solid var(--danger); }
+    .explanation { margin-top: 0.75rem; padding: 0.85rem; background: rgba(255,255,255,0.03); border-radius: 6px; font-size: 0.92rem; color: #cbd5e1; }
+    .audit-box { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem; font-size: 0.88rem; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="badge">POSTTEST</span>
+    <strong>CPNS 2027 Kak Syauqi — Evaluasi Akhir</strong>
+  </div>
+  <div style="display:flex;align-items:center;gap:0.75rem;">
+    <span id="violation-badge" class="violation-pill hidden">Pelanggaran: 0/3</span>
+    <div class="timer-box" id="timer">10:00</div>
+  </div>
+</header>
+
+<main>
+  <!-- LOCK SCREEN JIKA DIAKSES LANGSUNG TANPA KUNCI -->
+  <div id="gate-screen" class="card intro-box">
+    <div style="font-size:2.5rem;margin-bottom:0.5rem;">🔒</div>
+    <h1>Posttest Terkunci</h1>
+    <p>Masukkan kunci akses dari <strong>Kak Syauqi</strong> setelah materi selesai dibahas.</p>
+    <div class="input-group">
+      <label for="gate-key">Kata Kunci Akses</label>
+      <input type="password" id="gate-key" placeholder="Masukkan kunci..." onkeydown="if(event.key==='Enter') unlockDirect()" />
+    </div>
+    <p id="gate-error" style="color:#ef4444;font-size:0.85rem;margin-bottom:1rem;display:none;">Kunci tidak valid!</p>
+    <div style="display:flex;gap:0.75rem;">
+      <a href="index.html" class="btn btn-secondary" style="text-decoration:none;">← Beranda</a>
+      <button class="btn btn-primary" style="flex:1;" onclick="unlockDirect()">Buka Akses Posttest</button>
+    </div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="start-screen" class="card intro-box hidden">
+    <span class="badge" style="margin-bottom: 0.75rem; display: inline-block;">EVALUATION TEST</span>
+    <h1>Posttest Penguasaan Trik Cepat</h1>
+    <p>Uji kecepatan eksekusi menggunakan pola rasio, keluarga 2 & 5, satu bahasa, faktor sekutu, dan kompensasi.</p>
+    
+    <div class="rules-alert">
+      <strong>⚠️ Aturan Anti-Kecurangan (Focus Lock):</strong><br/>
+      1. Ujian berjalan dalam mode <strong>Layar Penuh (Fullscreen)</strong>.<br/>
+      2. Dilarang pindah tab, membuka kalkulator/aplikasi lain, atau keluar jendela.<br/>
+      3. <strong>3x pelanggaran = ujian otomatis berakhir dan tercatat!</strong>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-item"><strong>15 Soal</strong><span>Level Standar CAT</span></div>
+      <div class="info-item"><strong>10 Menit</strong><span>Target 40 dtk/soal</span></div>
+      <div class="info-item"><strong>Evaluasi</strong><span>Bandingkan Skor Pretest</span></div>
+    </div>
+
+    <div class="input-group">
+      <label for="student-name">Nama Lengkap Peserta</label>
+      <input type="text" id="student-name" placeholder="Ketik nama lengkap Anda..." />
+    </div>
+
+    <div class="input-group">
+      <label for="pretest-score">Skor Pretest Sebelumnya (Terisi otomatis jika sudah mengerjakan di perangkat ini)</label>
+      <input type="number" id="pretest-score" min="0" max="100" placeholder="Contoh: 60" />
+    </div>
+
+    <div style="display:flex;gap:0.75rem;">
+      <a href="index.html" class="btn btn-secondary" style="text-decoration:none;">← Beranda</a>
+      <button class="btn btn-primary" style="flex:1;padding:0.85rem;" onclick="startQuiz()">Mulai Posttest (Fullscreen)</button>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quiz-screen" class="quiz-grid hidden">
+    <div class="card">
+      <div class="q-header">
+        <span id="q-number" style="font-weight: 700; color: var(--text-muted);">Soal 1 dari 15</span>
+        <span id="q-topic" class="q-topic">Kesetaraan</span>
+      </div>
+      <div id="q-content"></div>
+      <div class="options" id="q-options"></div>
+      <div class="nav-controls">
+        <button class="btn btn-secondary" id="prev-btn" onclick="prevQuestion()">← Sebelumnya</button>
+        <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()">Selanjutnya →</button>
+      </div>
+    </div>
+
+    <div class="card" style="height: fit-content;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <strong style="font-size: 0.95rem;">Navigasi Soal</strong>
+        <span id="answered-count" style="font-size: 0.8rem; color: var(--text-muted);">0/15 Dijawab</span>
+      </div>
+      <div class="num-grid" id="num-grid"></div>
+      <button class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;" onclick="confirmSubmit()">Selesai & Lihat Evaluasi</button>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="result-screen" class="card hidden">
+    <div class="score-banner">
+      <div>
+        <span class="badge" style="margin-bottom: 0.5rem; display: inline-block;">HASIL POSTTEST — CPNS 2027 KAK SYAUQI</span>
+        <h2 id="res-name">Peserta</h2>
+        <p id="res-summary" style="color: var(--text-muted); margin-top: 0.25rem;"></p>
+        <div id="delta-container"></div>
+      </div>
+      <div style="text-align: right;">
+        <div class="score-big" id="res-score">0</div>
+        <span style="font-size: 0.85rem; color: var(--text-muted);">Skor Akhir (Skala 100)</span>
+      </div>
+    </div>
+
+    <div id="audit-report" class="audit-box"></div>
+
+    <h3 style="margin-bottom: 0.75rem; font-size: 1.05rem;">Evaluasi Per Topik Materi</h3>
+    <div class="topic-breakdown" id="topic-breakdown"></div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+      <h3 style="font-size: 1.05rem;">Pembahasan & Trik Cepat</h3>
+      <a href="index.html" class="btn btn-primary" style="text-decoration:none;">Kembali ke Portal Utama</a>
+    </div>
+    <div id="review-list"></div>
+  </div>
+</main>
+
+
+<!-- ANTI-CHEAT WARNING MODAL -->
+<div id="cheat-modal" class="modal-backdrop hidden" style="position:fixed;inset:0;background:rgba(127,29,29,0.92);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:999;padding:1rem;">
+  <div style="background:#1e1b1b;border:2px solid #ef4444;border-radius:14px;max-width:460px;width:100%;padding:2rem;text-align:center;color:white;">
+    <div style="font-size:2.5rem;margin-bottom:0.5rem;">🚨</div>
+    <h2 style="color:#f87171;margin-bottom:0.5rem;">TERDETEKSI KELUAR HALAMAN!</h2>
+    <p style="margin-bottom:0.75rem;font-size:0.95rem;">Aktivitas terdeteksi: <strong id="cheat-reason" style="color:#fca5a5;"></strong></p>
+    <p id="cheat-count-text" style="font-size:0.88rem;color:#cbd5e1;margin-bottom:1.5rem;"></p>
+    <button onclick="dismissCheatModal()" style="background:#ef4444;color:white;border:none;padding:0.75rem 1.5rem;border-radius:8px;font-weight:700;cursor:pointer;width:100%;">Kembali ke Ujian (Mode Layar Penuh)</button>
+  </div>
+</div>
+
+
+<script>
+const REQUIRED_KEY = "sudahbelajar1";
+
+window.addEventListener('DOMContentLoaded', () => {
+  const savedPre = localStorage.getItem('syauqi_last_pretest_score');
+  if (savedPre !== null) {
+    document.getElementById('pretest-score').value = savedPre;
+  }
+  if (sessionStorage.getItem('syauqi_posttest_unlocked') === 'true') {
+    showStartScreen();
+  }
+});
+
+function unlockDirect() {
+  const val = document.getElementById('gate-key').value.trim();
+  if (val === REQUIRED_KEY) {
+    sessionStorage.setItem('syauqi_posttest_unlocked', 'true');
+    showStartScreen();
+  } else {
+    document.getElementById('gate-error').style.display = 'block';
+  }
+}
+
+function showStartScreen() {
+  document.getElementById('gate-screen').classList.add('hidden');
+  document.getElementById('start-screen').classList.remove('hidden');
+}
+
+const questions = [
+  { topic: "Hitung Cepat: Kesetaraan", text: "Manakah perkalian yang nilainya setara dengan:", expr: "144 × 375 = ...", options: ["48 × 1.115", "48 × 1.125", "72 × 725", "288 × 190", "36 × 1.450"], answer: 1, explanation: "Faktor pertama 144 dibagi 3 menjadi 48. Maka faktor kedua harus dikali 3: 375 × 3 = 1.125." },
+  { topic: "Hitung Cepat: Kesetaraan", text: "Gunakan pola keluarga 2 dan 5 untuk menentukan hasil dari:", expr: "625 × 96 = ...", options: ["54.000", "56.000", "60.000", "62.500", "64.000"], answer: 2, explanation: "Pasangan penghasil nol: 16 × 625 = 10.000. Pecah 96 menjadi 16 × 6. Maka (625 × 16) × 6 = 10.000 × 6 = 60.000." },
+  { topic: "Hitung Cepat: Kesetaraan", text: "Perkalian berikut yang memiliki nilai sama dengan 192 × 875 adalah:", expr: "192 × 875 = ...", options: ["3 × 56.000", "7 × 24.000", "21 × 8.000", "14 × 12.000", "Semua opsi benar"], answer: 4, explanation: "192 = 3 × 64, dan 875 = 7 × 125. Gabungannya: (3 × 7) × (64 × 125) = 21 × 8.000 = 168.000. Semua opsi bernilai 168.000." },
+  { topic: "Hitung Cepat: Kesetaraan", text: "Hasil pembagian 2.162 ÷ 46 adalah:", expr: "2.162 ÷ 46 = ...", options: ["42", "44", "47", "49", "52"], answer: 2, explanation: "Pembagi berakhiran 6: kandidat digit satuan hasil bagi adalah 2 atau 7. Taksiran: 2.160 ÷ 45 ≈ 48 → jawabannya 47." },
+  { topic: "Hitung Cepat: Kesetaraan", text: "Manakah pembagian yang hasilnya setara dengan 1.147 ÷ 31?", expr: "1.147 ÷ 31 = ...", options: ["1.560 ÷ 40", "1.332 ÷ 36", "1.440 ÷ 36", "1.295 ÷ 37", "1.406 ÷ 38"], answer: 1, explanation: "1.147 ÷ 31 = 37. Cek 1.332 ÷ 36 lewat bagi bertahap (÷ 4 lalu ÷ 9): 1.332 ÷ 4 = 333; 333 ÷ 9 = 37." },
+  { topic: "Hitung Campuran", text: "Hitunglah hasil operasi campuran berikut:", expr: "3/4 + 12,5% × 3,2 = ...", options: ["0,95", "1,05", "1,15", "1,25", "1,35"], answer: 2, explanation: "3/4 = 0,75 dan 12,5% = 1/8. Maka 1/8 × 3,2 = 0,4. Total: 0,75 + 0,4 = 1,15." },
+  { topic: "Hitung Campuran", text: "Perhatikan urutan operasi dan tanda kurung berikut:", expr: "12 ÷ 3 × 2 + 10 − (6 − 2) = ...", options: ["4", "8", "10", "14", "16"], answer: 3, explanation: "12 ÷ 3 × 2 = 8 (kiri ke kanan), dan 10 − (6 − 2) = 10 − 4 = 6. Total: 8 + 6 = 14." },
+  { topic: "Hitung Campuran", text: "Gunakan sifat faktor sekutu untuk menyederhanakan:", expr: "7/9 × 5/11 + 7/9 × 6/11 = ...", options: ["5/9", "7/9", "7/11", "11/9", "1"], answer: 1, explanation: "Keluarkan 7/9: 7/9 × (5/11 + 6/11) = 7/9 × 1 = 7/9." },
+  { topic: "Hitung Campuran", text: "Hitung nilai dari perkalian bilangan yang mengapit 100 berikut:", expr: "99 × 101 − 98 × 102 = ...", options: ["1", "2", "3", "4", "5"], answer: 2, explanation: "(100² − 1²) − (100² − 2²) = 9.999 − 9.996 = 3." },
+  { topic: "Hitung Campuran", text: "Berapakah hasil dari operasi desimal berikut?", expr: "0,64 × 1,25 + 0,6 ÷ 0,03 = ...", options: ["2,8", "20,08", "20,8", "28", "208"], answer: 2, explanation: "0,64 × 1,25 = 0,8; dan 0,6 ÷ 0,03 = 60 ÷ 3 = 20. Total: 20,8." },
+  { topic: "Taksiran Cepat", text: "Gunakan aturan faktor istimewa untuk menaksir hasil:", expr: "84 × 25 + 360 × 40 ÷ 18 = ...", options: ["2.500", "2.700", "2.900", "3.100", "3.300"], answer: 2, explanation: "84 × 25 = 8.400 ÷ 4 = 2.100. Lalu (360 ÷ 18) × 40 = 20 × 40 = 800. Total: 2.900." },
+  { topic: "Taksiran Cepat", text: "Sebuah barang seharga Rp8.000.000 mendapat diskon 25%, lalu harga setelah diskon naik 30%. Harga akhirnya adalah:", expr: "Rp8.000.000 × (1 − 25%) × (1 + 30%) = ...", options: ["Rp7.400.000", "Rp7.600.000", "Rp7.800.000", "Rp8.200.000", "Rp8.400.000"], answer: 2, explanation: "Rp8.000.000 × 0,75 = Rp6.000.000. Naik 30%: Rp6.000.000 × 1,3 = Rp7.800.000." },
+  { topic: "Taksiran Cepat", text: "Taksiran yang paling mendekati nilai akar berikut adalah:", expr: "√1.024 + √441 ≈ ...", options: ["49", "51", "53", "55", "57"], answer: 2, explanation: "32² = 1.024 dan 21² = 441. Jadi 32 + 21 = 53." },
+  { topic: "Taksiran Cepat", text: "Manakah nilai yang paling mendekati hasil pembagian berikut?", expr: "1.742 ÷ 13 ≈ ...", options: ["115", "124", "134", "150", "174"], answer: 2, explanation: "Pecah pembilang: (1.300 + 390 + 52) ÷ 13 = 100 + 30 + 4 = 134." },
+  { topic: "Taksiran Cepat", text: "Taksiran terdekat untuk perkalian berikut adalah:", expr: "1.742 × 45 ≈ ...", options: ["65.000", "72.000", "78.400", "88.000", "100.000"], answer: 2, explanation: "Apit dengan 1.700 × 45 = 76.500 hingga 1.750 × 45 = 78.750. Opsi paling presisi: 78.400." }
+];
+
+let currentIdx = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let timeLeft = 10 * 60;
+let timerInterval;
+let pretestScore = null;
+
+
+// ================= ANTI-CHEAT / FOCUS LOCK SYSTEM =================
+let quizActive = false;
+let violationCount = 0;
+const maxViolations = 3;
+let violationLogs = [];
+
+function logViolation(reason) {
+  if (!quizActive) return;
+  violationCount++;
+  const now = new Date().toLocaleTimeString('id-ID');
+  violationLogs.push(`[${now}] Pelanggaran #${violationCount}: ${reason}`);
+  
+  document.getElementById('violation-badge').textContent = `Pelanggaran: ${violationCount}/${maxViolations}`;
+  document.getElementById('violation-badge').classList.remove('hidden');
+
+  if (violationCount >= maxViolations) {
+    alert(`PERINGATAN AKHIR (${violationCount}/${maxViolations}): Anda terdeteksi keluar dari halaman ujian (${reason}). Ujian otomatis dikumpulkan!`);
+    submitQuiz();
+  } else {
+    document.getElementById('cheat-reason').textContent = reason;
+    document.getElementById('cheat-count-text').textContent = `Peringatan ${violationCount} dari ${maxViolations}. Jika mencapai ${maxViolations}x, ujian otomatis berakhir dan tercatat di laporan hasil!`;
+    document.getElementById('cheat-modal').classList.remove('hidden');
+  }
+}
+
+function dismissCheatModal() {
+  document.getElementById('cheat-modal').classList.add('hidden');
+  requestFullScreenSafe();
+}
+
+function requestFullScreenSafe() {
+  const el = document.documentElement;
+  if (el.requestFullscreen) {
+    el.requestFullscreen().catch(() => {});
+  } else if (el.webkitRequestFullscreen) {
+    el.webkitRequestFullscreen();
+  }
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && quizActive) {
+    logViolation("Berpindah tab atau meminimalkan browser");
+  }
+});
+
+window.addEventListener('blur', () => {
+  if (quizActive) {
+    logViolation("Keluar dari jendela ujian / membuka aplikasi lain");
+  }
+});
+
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement && quizActive) {
+    logViolation("Keluar dari mode layar penuh (Fullscreen)");
+  }
+});
+
+window.addEventListener('beforeunload', (e) => {
+  if (quizActive) {
+    e.preventDefault();
+    e.returnValue = 'Ujian sedang berlangsung! Keluar akan membatalkan/mengumpulkan ujian.';
+  }
+});
+
+document.addEventListener('contextmenu', (e) => { if (quizActive) e.preventDefault(); });
+document.addEventListener('copy', (e) => { if (quizActive) e.preventDefault(); });
+
+
+function startQuiz() {
+  const name = document.getElementById('student-name').value.trim();
+  if (!name) { alert("Silakan masukkan nama peserta terlebih dahulu."); return; }
+  const preVal = document.getElementById('pretest-score').value;
+  if (preVal !== '') pretestScore = Number(preVal);
+
+  document.getElementById('res-name').textContent = name;
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  
+  requestFullScreenSafe();
+  setTimeout(() => { quizActive = true; }, 500);
+
+  renderNavGrid();
+  renderQuestion();
+  startTimer();
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+    const s = (timeLeft % 60).toString().padStart(2, '0');
+    const timerEl = document.getElementById('timer');
+    timerEl.textContent = `${m}:${s}`;
+    if (timeLeft <= 60) timerEl.style.color = 'var(--danger)';
+    if (timeLeft <= 0) { clearInterval(timerInterval); submitQuiz(); }
+  }, 1000);
+}
+
+function renderNavGrid() {
+  const grid = document.getElementById('num-grid');
+  grid.innerHTML = '';
+  questions.forEach((_, i) => {
+    const btn = document.createElement('button');
+    btn.className = `num-btn ${i === currentIdx ? 'active' : ''} ${userAnswers[i] !== null ? 'answered' : ''}`;
+    btn.textContent = i + 1;
+    btn.onclick = () => { currentIdx = i; renderQuestion(); };
+    grid.appendChild(btn);
+  });
+  const answered = userAnswers.filter(a => a !== null).length;
+  document.getElementById('answered-count').textContent = `${answered}/${questions.length} Dijawab`;
+}
+
+function renderQuestion() {
+  const q = questions[currentIdx];
+  document.getElementById('q-number').textContent = `Soal ${currentIdx + 1} dari ${questions.length}`;
+  document.getElementById('q-topic').textContent = q.topic;
+  document.getElementById('q-content').innerHTML = `<p class="q-text">${q.text}</p>${q.expr ? `<div class="math-expr">${q.expr}</div>` : ''}`;
+
+  const optsEl = document.getElementById('q-options');
+  optsEl.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+  q.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = `option-btn ${userAnswers[currentIdx] === idx ? 'selected' : ''}`;
+    btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${opt}</span>`;
+    btn.onclick = () => { userAnswers[currentIdx] = idx; renderQuestion(); renderNavGrid(); };
+    optsEl.appendChild(btn);
+  });
+
+  document.getElementById('prev-btn').disabled = currentIdx === 0;
+  document.getElementById('next-btn').textContent = currentIdx === questions.length - 1 ? 'Selesai →' : 'Selanjutnya →';
+  renderNavGrid();
+}
+
+function prevQuestion() { if (currentIdx > 0) { currentIdx--; renderQuestion(); } }
+function nextQuestion() { if (currentIdx < questions.length - 1) { currentIdx++; renderQuestion(); } else { confirmSubmit(); } }
+
+function confirmSubmit() {
+  const unanswered = userAnswers.filter(a => a === null).length;
+  if (unanswered > 0) {
+    if (!confirm(`Masih ada ${unanswered} soal belum dijawab. Yakin ingin mengumpulkan Posttest?`)) return;
+  }
+  submitQuiz();
+}
+
+function submitQuiz() {
+  quizActive = false;
+  clearInterval(timerInterval);
+  if (document.fullscreenElement && document.exitFullscreen) { document.exitFullscreen().catch(() => {}); }
+  document.getElementById('cheat-modal').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.add('hidden');
+  document.getElementById('result-screen').classList.remove('hidden');
+
+  let correctCount = 0;
+  const topicStats = {};
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+  const reviewList = document.getElementById('review-list');
+  reviewList.innerHTML = '';
+
+  questions.forEach((q, idx) => {
+    if (!topicStats[q.topic]) topicStats[q.topic] = { correct: 0, total: 0 };
+    topicStats[q.topic].total++;
+    const isCorrect = userAnswers[idx] === q.answer;
+    if (isCorrect) { correctCount++; topicStats[q.topic].correct++; }
+
+    const userText = userAnswers[idx] !== null ? `${letters[userAnswers[idx]]}. ${q.options[userAnswers[idx]]}` : 'Tidak dijawab';
+    const correctText = `${letters[q.answer]}. ${q.options[q.answer]}`;
+
+    const item = document.createElement('div');
+    item.className = `review-item ${isCorrect ? 'correct' : 'wrong'}`;
+    item.innerHTML = `
+      <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
+        <strong>Soal ${idx + 1} (${q.topic})</strong>
+        <span style="font-weight:700; color:${isCorrect ? 'var(--primary)' : 'var(--danger)'}">${isCorrect ? '✓ Benar' : '✗ Salah'}</span>
+      </div>
+      <p style="margin-bottom:0.4rem;">${q.text} <strong>${q.expr || ''}</strong></p>
+      <div style="font-size:0.9rem;">Jawaban Anda: <strong>${userText}</strong> | Kunci: <strong style="color:var(--primary)">${correctText}</strong></div>
+      <div class="explanation"><strong>Trik Cepat:</strong> ${q.explanation}</div>
+    `;
+    reviewList.appendChild(item);
+  });
+
+  const finalScore = Math.round((correctCount / questions.length) * 100);
+  document.getElementById('res-score').textContent = finalScore;
+  document.getElementById('res-summary').textContent = `Benar ${correctCount} dari ${questions.length} soal (${questions.length - correctCount} salah).`;
+
+  if (pretestScore !== null && !isNaN(pretestScore)) {
+    const diff = finalScore - pretestScore;
+    const sign = diff >= 0 ? '+' : '';
+    const bg = diff >= 0 ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.2)';
+    const col = diff >= 0 ? '#34d399' : '#f87171';
+    document.getElementById('delta-container').innerHTML = `
+      <span class="delta-badge" style="background:${bg}; color:${col};">
+        Perubahan dari Pretest (${pretestScore}): ${sign}${diff} poin
+      </span>
+    `;
+  }
+
+  const auditEl = document.getElementById('audit-report');
+  if (violationCount === 0) {
+    auditEl.style.background = 'rgba(16, 185, 129, 0.12)';
+    auditEl.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    auditEl.innerHTML = `<strong>✅ Laporan Integritas Ujian:</strong> Bersih (0 pelanggaran keluar layar).`;
+  } else {
+    auditEl.innerHTML = `<strong>🚨 Laporan Integritas Ujian (${violationCount} Pelanggaran Terdeteksi):</strong><br/>${violationLogs.join('<br/>')}`;
+  }
+
+  const breakdownEl = document.getElementById('topic-breakdown');
+  breakdownEl.innerHTML = '';
+  Object.entries(topicStats).forEach(([topic, stat]) => {
+    const pct = Math.round((stat.correct / stat.total) * 100);
+    breakdownEl.innerHTML += `
+      <div class="topic-card">
+        <div style="font-size:0.85rem; color:var(--text-muted);">${topic}</div>
+        <div style="font-size:1.35rem; font-weight:700; margin-top:0.25rem;">${stat.correct}/${stat.total} <span style="font-size:0.9rem; color:#34d399;">(${pct}%)</span></div>
+      </div>
+    `;
+  });
+}
+</script>
+</body>
+</html>

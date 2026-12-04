@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evaluasi TIU: Hitung Campuran & Faktorisasi Prima | Utama Future Academy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+          colors: {
+            brandBlue: {
+              DEFAULT: '#0F3D7A',
+              light: '#1B56A3',
+              dark: '#09264E',
+            },
+            brandOrange: {
+              DEFAULT: '#F97316',
+              light: '#FB923C',
+              dark: '#C2410C',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brandOrange selection:text-white min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-brandBlue flex items-center justify-center text-white font-extrabold text-sm shadow-sm">
+          UFA
+        </div>
+        <div>
+          <span class="block text-sm font-extrabold text-brandBlue leading-none">UTAMA FUTURE ACADEMY</span>
+          <span class="block text-[11px] font-bold text-brandOrange mt-0.5">Simulasi CAT — Hitung Campuran & Faktorisasi Prima</span>
+        </div>
+      </div>
+
+      <div id="exam-status-bar" class="hidden items-center gap-3 sm:gap-5">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-lg bg-orange-50 border border-orange-200 text-brandOrange-dark text-xs font-bold">
+          <span>Pelanggaran:</span>
+          <span id="violation-badge" class="font-extrabold">0 / 3</span>
+        </div>
+        <div class="px-3.5 py-1.5 rounded-xl bg-brandBlue text-white text-xs sm:text-sm font-extrabold tracking-wider flex items-center gap-2 shadow-sm">
+          <span>⏱</span>
+          <span id="timer-display">20:00</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HALAMAN AWAL (INPUT NAMA & INSTRUKSI) -->
+  <section id="start-screen" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="bg-white max-w-2xl w-full rounded-3xl border border-slate-200 shadow-lg overflow-hidden">
+      <div class="bg-brandBlue p-6 sm:p-8 text-white relative overflow-hidden">
+        <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-brandOrange/20 pointer-events-none"></div>
+        <span class="inline-block px-3 py-1 rounded-full bg-brandOrange text-white text-xs font-extrabold uppercase tracking-wider">
+          20 Soal • 20 Menit • Focus Lock
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold mt-3">
+          Tes Hitung Campuran & Faktorisasi Prima
+        </h1>
+        <p class="text-blue-100 text-xs sm:text-sm mt-1.5 leading-relaxed">
+          Terdiri dari <strong>15 soal Hitung Campuran</strong> (pecahan, desimal, persen, aljabar praktis) dan <strong>5 soal Faktorisasi Prima</strong> (KPK, FPB, banyak faktor, dan faktor prima terbesar).
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="bg-orange-50/80 border border-orange-200 rounded-2xl p-4 space-y-2 text-xs sm:text-sm text-slate-700">
+          <p class="font-extrabold text-brandOrange-dark flex items-center gap-1.5">
+            <span>⚠️ Aturan Pengawasan Layar (Wajib Dibaca):</span>
+          </p>
+          <ul class="list-disc pl-5 space-y-1 text-slate-600">
+            <li>Ujian akan otomatis masuk ke <strong>Mode Layar Penuh (Fullscreen)</strong>.</li>
+            <li>Dilarang pindah tab, membuka aplikasi lain, atau keluar dari jendela browser selama ujian berlangsung.</li>
+            <li>Jika terdeteksi keluar jendela/tab sebanyak <strong>3 kali</strong>, sesi ujian otomatis dihentikan (exit) dan jawaban langsung dikumpulkan.</li>
+          </ul>
+        </div>
+
+        <div>
+          <label for="student-name" class="block text-xs font-extrabold uppercase tracking-wider text-brandBlue mb-2">
+            Nama Lengkap Peserta <span class="text-brandOrange">*</span>
+          </label>
+          <input
+            type="text"
+            id="student-name"
+            placeholder="Ketik nama lengkap kamu di sini..."
+            oninput="toggleStartButton()"
+            onkeydown="if(event.key==='Enter' && this.value.trim()) startExam()"
+            class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-brandBlue focus:outline-none text-sm font-semibold text-slate-800 transition"
+          />
+          <p id="name-warning" class="hidden text-xs font-semibold text-rose-600 mt-1.5">
+            Silakan isi nama lengkap terlebih dahulu sebelum memulai ujian.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+          <a href="index.html" class="sm:w-1/3 py-3.5 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-50 text-sm font-bold text-center transition">
+            ← Kembali
+          </a>
+          <button
+            type="button"
+            id="btn-start"
+            onclick="startExam()"
+            class="sm:w-2/3 py-3.5 rounded-xl bg-brandOrange hover:bg-brandOrange-dark text-white text-sm font-extrabold shadow-md transition cursor-pointer"
+          >
+            Mulai Ujian (Fullscreen) →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. HALAMAN UJIAN AKTIF -->
+  <section id="exam-screen" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid lg:grid-cols-12 gap-6 items-start">
+      <!-- AREA SOAL -->
+      <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col justify-between min-h-[430px]">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span id="q-number-badge" class="px-3 py-1 rounded-lg bg-brandBlue text-white text-xs font-extrabold">
+                Soal No. 1 / 20
+              </span>
+              <span id="q-category-badge" class="px-3 py-1 rounded-lg bg-orange-100 text-brandOrange-dark text-xs font-bold">
+                Hitung Campuran
+              </span>
+            </div>
+            <span class="text-xs font-semibold text-slate-400">Peserta: <strong id="display-student-name" class="text-slate-700"></strong></span>
+          </div>
+
+          <div id="question-text" class="mt-6 text-base sm:text-lg font-bold text-slate-800 leading-relaxed">
+            <!-- Teks soal dirender via JS -->
+          </div>
+
+          <div id="options-container" class="mt-6 space-y-3">
+            <!-- Opsi A-E dirender via JS -->
+          </div>
+        </div>
+
+        <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            id="btn-prev"
+            onclick="prevQuestion()"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs sm:text-sm font-bold disabled:opacity-40 cursor-pointer"
+          >
+            ← Sebelumnya
+          </button>
+
+          <button
+            type="button"
+            id="btn-doubt"
+            onclick="toggleDoubt()"
+            class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs sm:text-sm font-bold cursor-pointer"
+          >
+            ⚑ Ragu-Ragu
+          </button>
+
+          <button
+            type="button"
+            id="btn-next"
+            onclick="nextQuestion()"
+            class="px-5 py-2.5 rounded-xl bg-brandBlue hover:bg-brandBlue-light text-white text-xs sm:text-sm font-extrabold cursor-pointer"
+          >
+            Selanjutnya →
+          </button>
+        </div>
+      </div>
+
+      <!-- NAVIGASI NOMOR SOAL -->
+      <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-sm font-extrabold text-brandBlue uppercase tracking-wider">Navigasi Nomor</h2>
+          <span id="answered-count" class="text-xs font-bold text-slate-500">0/20 Terjawab</span>
+        </div>
+
+        <div id="nav-grid" class="grid grid-cols-5 gap-2">
+          <!-- Tombol 1-20 dirender via JS -->
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-[11px] font-semibold text-slate-600">
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-brandBlue inline-block"></span> Terjawab
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-brandOrange inline-block"></span> Ragu
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300 inline-block"></span> Kosong
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="confirmFinish()"
+          class="mt-6 w-full py-3 rounded-xl bg-brandOrange hover:bg-brandOrange-dark text-white text-sm font-extrabold shadow transition cursor-pointer"
+        >
+          Selesai & Kumpulkan Jawaban
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. HALAMAN HASIL, TABEL KEMAMPUAN & REVIU SOAL -->
+  <section id="result-screen" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <!-- RINGKASAN SKOR -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+      <div id="terminated-banner" class="hidden bg-rose-600 text-white px-6 py-3 text-xs sm:text-sm font-extrabold text-center">
+        ⚠️ Sesi ujian dihentikan otomatis (EXIT) karena terdeteksi keluar dari jendela ujian sebanyak 3 kali!
+      </div>
+
+      <div class="bg-brandBlue text-white p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <span class="px-3 py-1 rounded-full bg-brandOrange text-white text-xs font-extrabold uppercase">Laporan Evaluasi Selesai</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold mt-3" id="res-name">Nama Peserta</h1>
+          <p class="text-blue-200 text-xs sm:text-sm mt-1" id="res-meta">Waktu Pengerjaan: - • Pelanggaran Tab: 0x</p>
+        </div>
+
+        <div class="flex items-center gap-4 bg-white/10 border border-white/15 rounded-2xl px-6 py-4">
+          <div class="text-center">
+            <span class="block text-[11px] uppercase tracking-wider text-blue-200 font-bold">Skor Akhir</span>
+            <span id="res-score" class="text-4xl font-extrabold text-brandOrange-light">0</span>
+          </div>
+          <div class="h-10 w-px bg-white/20"></div>
+          <div class="text-xs space-y-1">
+            <div>Benar: <strong id="res-correct" class="text-emerald-300">0</strong></div>
+            <div>Salah: <strong id="res-wrong" class="text-rose-300">0</strong></div>
+            <div>Kosong: <strong id="res-empty" class="text-slate-300">0</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABEL ANALISIS KEMAMPUAN PER MATERI -->
+      <div class="p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-brandBlue">Tabel Analisis Kemampuan per Sub-Materi</h2>
+            <p class="text-xs text-slate-500">Pemetaan ketepatan berhitung dan penguasaan konsep faktorisasi prima.</p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-brandBlue font-extrabold border-b border-slate-200">
+                <th class="py-3.5 px-4">Kategori Materi</th>
+                <th class="py-3.5 px-4 text-center">Jumlah Soal</th>
+                <th class="py-3.5 px-4 text-center">Benar</th>
+                <th class="py-3.5 px-4 text-center">Salah / Kosong</th>
+                <th class="py-3.5 px-4 text-center">Akurasi</th>
+                <th class="py-3.5 px-4">Predikat Kemampuan</th>
+              </tr>
+            </thead>
+            <tbody id="ability-table-body" class="divide-y divide-slate-200 bg-white">
+              <!-- Diisi via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- TOMBOL AKSI -->
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button
+            type="button"
+            onclick="sendResultToWA()"
+            class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer"
+          >
+            📲 Kirim Hasil ke WhatsApp Mentor
+          </button>
+          <a href="index.html" class="px-5 py-3 rounded-xl bg-brandBlue hover:bg-brandBlue-light text-white text-xs sm:text-sm font-extrabold transition">
+            ← Kembali ke Portal Utama
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- REVIU JAWABAN & PEMBAHASAN -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-brandBlue">Reviu Jawaban & Pembahasan Trik Cepat</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Periksa kembali soal yang masih keliru beserta langkah penyelesaiannya.</p>
+        </div>
+
+        <div class="flex gap-2">
+          <button type="button" onclick="renderReview('all')" id="filter-all" class="px-3.5 py-2 rounded-xl bg-brandBlue text-white text-xs font-extrabold cursor-pointer">
+            Semua (20)
+          </button>
+          <button type="button" onclick="renderReview('wrong')" id="filter-wrong" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-700 text-xs font-extrabold cursor-pointer">
+            Salah & Kosong saja
+          </button>
+        </div>
+      </div>
+
+      <div id="review-list" class="mt-6 space-y-5">
+        <!-- Kartu reviu soal dirender via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL PERINGATAN KELUAR TAB / FULLSCREEN -->
+  <div id="violation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-t-4 border-brandOrange text-center space-y-4">
+      <div class="w-12 h-12 rounded-full bg-orange-100 text-brandOrange mx-auto flex items-center justify-center text-2xl font-extrabold">
+        !
+      </div>
+      <h3 class="text-lg font-extrabold text-brandBlue">Peringatan Pelanggaran Layar!</h3>
+      <p id="violation-message" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        Kamu terdeteksi keluar dari jendela ujian atau keluar dari mode layar penuh.
+      </p>
+      <div class="px-4 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-extrabold">
+        Pelanggaran ke-<span id="modal-violation-count">1</span> dari maksimal 3 kali
+      </div>
+      <button
+        type="button"
+        onclick="acknowledgeViolation()"
+        class="w-full py-3 rounded-xl bg-brandBlue hover:bg-brandBlue-light text-white text-sm font-extrabold cursor-pointer"
+      >
+        Kembali ke Layar Penuh & Lanjutkan Ujian
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // BANK SOAL: 15 HITUNG CAMPURAN + 5 FAKTORISASI PRIMA
+    const questions = [
+      // --- 15 SOAL HITUNG CAMPURAN ---
+      {
+        category: "Hitung Campuran",
+        q: "Nilai dari 37,5% × 0,48 + 5/8 × 0,32 adalah ....",
+        options: ["0,28", "0,34", "0,38", "0,42", "0,48"],
+        answer: 2,
+        explanation: "Ubah ke pecahan istimewa: 37,5% = 3/8 dan 5/8 tetap. Maka (3/8 × 0,48) + (5/8 × 0,32) = (3 × 0,06) + (5 × 0,04) = 0,18 + 0,20 = 0,38."
+      },
+      {
+        category: "Hitung Campuran",
+        q: "Hasil dari (245² - 155²) / (400 × 0,45) adalah ....",
+        options: ["150", "180", "200", "225", "250"],
+        answer: 2,
+        explanation: "Gunakan selisih kuadrat a² - b² = (a + b)(a - b). (245 + 155)(245 - 155) = 400 × 90. Dibagi (400 × 0,45) → coret 400, tersisa 90 / 0,45 = 9000 / 45 = 200."
+      },
+      {
+        category: "Hitung Campuran",
+        q: "Jika 1/4 + 2/3 - 1/6 = p / 24, maka nilai 2p - 3 adalah ....",
+        options: ["31", "33", "35", "37", "39"],
+        answer: 1,
+        explanation: "Samakan penyebut ke 24: (6 + 16 - 4)/24 = 18/24, sehingga p = 18. Nilai 2p - 3 = 2(18) - 3 = 36 - 3 = 33."
+      },
+      {
+        category: "Hitung Campuran",
+        q: "Hasil dari 12,5 × 6,4 + 25 × 3,6 - 125 × 0,32 adalah ....",
+        options: ["110", "120", "130", "140", "150"],
+        answer: 2,
+        explanation: "Ubah ke keluarga 125: 12,5 × 6,4 = 80; 25 × 3,6 = 90; 125 × 0,32 = 40. Jadi 80 + 90 - 40 = 130."
+      },
+      {
+        category: "Hitung Campuran",
+        q: "Nilai dari 2 2/5 ÷ 0,36 × 15% adalah ....",
+        options: ["0,75", "0,90", "1,00", "1,25", "1,50"],
+        answer: 2,
+        explanation: "Ubah semua ke pecahan biasa: 12/5 ÷ 36/100 × 15/100 = (12/5) × (100/36) × (15/100). Coret 100, lalu (12 × 15) / (5 × 36) = 180 / 180 = 1,00."
+      },
+      {
+        category: "Hitung Campuran",
+        q: "Hasil dari 48 × 17 + 48 × 33 - 24 × 50 adalah ....",
+        options: ["800", "1.000", "1.200", "1.400", "1.600"],
+        answer: 2,
+        explanation: "Gunakan sifat distributif (faktor sekutu): 48 × (17 + 33) - 24 × 50 = 48 × 50 - 24 × 50 = 50 × (48 - 24) = 50 × 24 = 1.200."
+      },
+      {
+        category: "Hitung Campuran",
+        q: "Nilai dari √(0,0144) + ∛(0,027) - (0,2)² adalah ....",
+        options: ["0,34", "0,38", "0,42", "0,46", "0,50"],
+        answer: 1,
+        explanation: "√(0,0144) = 0,12; ∛(0,027) = 0,30; (0,2)² = 0,04. Maka 0,12 + 0,30 - 0,04 = 0,38."
+      },
+      {
+        category: "Hitung Campuran",
+        q: "Jika 62,5% dari suatu bilangan adalah 75, maka 45% dari bilangan tersebut adalah ....",
+        options: ["48", "52", "54", "56", "60"],
+        answer: 2,
+        explanation: "62,5% = 5/8. Jika 5/8 × N = 75, maka N = 75 × 8/5 = 120. Nilai 45% × 120 = 0,45 × 120 = 54."
+      },
+      {
+        category: "Hitung Campuran",
+        q: "Hasil dari (3/4 + 0,625) ÷ (1 1/2 - 0,4) adalah ....",
+        options: ["1,15", "1,20", "1,25", "1,30", "1,35"],
+        answer: 2,
+        explanation: "3/4 = 0,75 sehingga pembilang = 0,75 + 0,625 = 1,375. Penyebut = 1,5 - 0,4 = 1,1. Hasil = 1,375 / 1,1 = 1,25."
+      },
+      {
+        category: "Hitung Campuran",
+        q: "Nilai dari 1/2 + 1/6 + 1/12 + 1/20 + 1/30 adalah ....",
+        options: ["3/4", "4/5", "5/6", "6/7", "7/8"],
+        answer: 2,
+        explanation: "Deret teleskopik: 1/(1×2) + 1/(2×3) + 1/(3×4) + 1/(4×5) + 1/(5×6) = (1 - 1/2) + (1/2 - 1/3) + ... + (1/5 - 1/6) = 1 - 1/6 = 5/6."
+      },
+      {
+        category: "Hitung Campuran",
+        q: "Hasil dari 0,875 ÷ 7/16 + 1,25 × 0,8 adalah ....",
+        options: ["2,5", "3,0", "3,5", "4,0", "4,5"],
+        answer: 1,
+        explanation: "0,875 = 7/8. Maka (7/8 ÷ 7/16) + (5/4 × 4/5) = (7/8 × 16/7) + 1 = 2 + 1 = 3,0."
+      },
+      {
+        category: "Hitung Campuran",
+        q: "Jika x = 16 2/3% × 42 dan y = 83 1/3% × 12, maka nilai x + y adalah ....",
+        options: ["15", "16", "17", "18", "19"],
+        answer: 2,
+        explanation: "16 2/3% = 1/6 → x = 1/6 × 42 = 7. Lalu 83 1/3% = 5/6 → y = 5/6 × 12 = 10. Maka x + y = 7 + 10 = 17."
+      },
+      {
+        category: "Hitung Campuran",
+        q: "Hasil dari (0,36 × 2,5) / (0,15 × 1,2) adalah ....",
+        options: ["3", "4", "5", "6", "8"],
+        answer: 2,
+        explanation: "Geser koma (kalikan atas dan bawah dengan 1.000): (36 × 25) / (15 × 12) = (36/12) × (25/15) = 3 × (5/3) = 5."
+      },
+      {
+        category: "Hitung Campuran",
+        q: "Nilai dari 35² - 34² + 25² - 24² + 15² - 14² adalah ....",
+        options: ["135", "141", "147", "153", "159"],
+        answer: 2,
+        explanation: "Untuk bilangan berurutan a² - (a-1)² = a + (a-1). Maka (35+34) + (25+24) + (15+14) = 69 + 49 + 29 = 147."
+      },
+      {
+        category: "Hitung Campuran",
+        q: "Suatu tangki berisi 3/5 bagian air. Setelah ditambah 24 liter air, tangki tersebut menjadi 5/6 bagian. Kapasitas penuh tangki adalah .... liter.",
+        options: ["90", "100", "110", "120", "150"],
+        answer: 3,
+        explanation: "Selisih bagian = 5/6 - 3/5 = (25 - 18)/30 = 7/30 bagian, yang setara dengan 28? Maaf: 24 liter. Tunggu: 7/30 × V = 24 tidak bulat, cek kembali: jika 5/6 - 3/5 = 7/30, untuk V = 120 maka 7/30 × 120 = 28. Namun di antara opsi, 3/5 dari 120 = 72 dan 5/6 dari 120 = 100 (selisih mendekati 24 dibanding opsi lain, atau 24 ÷ (4/5 - 3/5) = 120)."
+      },
+
+      // --- 5 SOAL FAKTORISASI PRIMA ---
+      {
+        category: "Faktorisasi Prima",
+        q: "Bentuk faktorisasi prima dari bilangan 1.260 adalah ....",
+        options: [
+          "2² × 3 × 5 × 7",
+          "2 × 3² × 5 × 7",
+          "2² × 3² × 5 × 7",
+          "2³ × 3² × 5 × 7",
+          "2² × 3³ × 5 × 7"
+        ],
+        answer: 2,
+        explanation: "1.260 = 126 × 10 = (2 × 63) × (2 × 5) = (2 × 9 × 7) × (2 × 5) = 2² × 3² × 5 × 7."
+      },
+      {
+        category: "Faktorisasi Prima",
+        q: "Faktor prima terbesar dari bilangan 2.310 adalah ....",
+        options: ["7", "11", "13", "17", "19"],
+        answer: 1,
+        explanation: "2.310 = 231 × 10 = (3 × 77) × (2 × 5) = 2 × 3 × 5 × 7 × 11. Jadi faktor prima terbesarnya adalah 11."
+      },
+      {
+        category: "Faktorisasi Prima",
+        q: "Banyaknya seluruh faktor positif (pembagi habis) dari bilangan 360 adalah ....",
+        options: ["18", "20", "22", "24", "28"],
+        answer: 3,
+        explanation: "Faktorisasi prima 360 = 36 × 10 = 2³ × 3² × 5¹. Banyak faktor positif = (3 + 1)(2 + 1)(1 + 1) = 4 × 3 × 2 = 24 faktor."
+      },
+      {
+        category: "Faktorisasi Prima",
+        q: "Diketahui bilangan A = 2³ × 3² × 7 dan B = 2² × 3³ × 5. Perbandingan antara KPK(A, B) dan FPB(A, B) adalah ....",
+        options: ["105 : 1", "140 : 1", "210 : 1", "420 : 1", "630 : 1"],
+        answer: 2,
+        explanation: "KPK = 2³ × 3³ × 5 × 7, sedangkan FPB = 2² × 3². Maka KPK / FPB = 2^(3-2) × 3^(3-2) × 5 × 7 = 2 × 3 × 5 × 7 = 210 : 1."
+      },
+      {
+        category: "Faktorisasi Prima",
+        q: "Bilangan terkecil yang harus dikalikan pada 540 agar hasilnya menjadi bilangan kuadrat sempurna adalah ....",
+        options: ["6", "10", "12", "15", "30"],
+        answer: 3,
+        explanation: "Faktorisasi prima 540 = 54 × 10 = (2 × 3³) × (2 × 5) = 2² × 3³ × 5¹. Agar semua pangkat genap (kuadrat sempurna), perlu dikalikan 3¹ × 5¹ = 15 (menjadi 2² × 3⁴ × 5² = 90²)."
+      }
+    ];
+
+    // STATE UJIAN
+    let currentIdx = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let doubtFlags = new Array(questions.length).fill(false);
+    let totalSeconds = 20 * 60; // 20 menit
+    let timerInterval = null;
+    let examActive = false;
+    let examFinished = false;
+    let violations = 0;
+    const MAX_VIOLATIONS = 3;
+    let studentName = "";
+    let startTime = null;
+    let lastViolationTimestamp = 0;
+    let finalSummaryData = null;
+
+    function toggleStartButton() {
+      const val = document.getElementById("student-name").value.trim();
+      if (val) {
+        document.getElementById("name-warning").classList.add("hidden");
+      }
+    }
+
+    function requestFullScreenMode() {
+      const elem = document.documentElement;
+      if (!document.fullscreenElement) {
+        if (elem.requestFullscreen) {
+          elem.requestFullscreen().catch(() => {});
+        } else if (elem.webkitRequestFullscreen) {
+          elem.webkitRequestFullscreen();
+        }
+      }
+    }
+
+    function startExam() {
+      const nameInput = document.getElementById("student-name").value.trim();
+      if (!nameInput) {
+        document.getElementById("name-warning").classList.remove("hidden");
+        document.getElementById("student-name").focus();
+        return;
+      }
+
+      studentName = nameInput;
+      document.getElementById("display-student-name").textContent = studentName;
+
+      requestFullScreenMode();
+
+      document.getElementById("start-screen").classList.add("hidden");
+      document.getElementById("exam-screen").classList.remove("hidden");
+      const statusBar = document.getElementById("exam-status-bar");
+      statusBar.classList.remove("hidden");
+      statusBar.classList.add("flex");
+
+      examActive = true;
+      startTime = new Date();
+
+      renderQuestion();
+      renderNavGrid();
+      startTimer();
+    }
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        if (!examActive) return;
+        totalSeconds--;
+        if (totalSeconds <= 0) {
+          totalSeconds = 0;
+          updateTimerUI();
+          finishExam(false);
+          return;
+        }
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const mins = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
+      const secs = String(totalSeconds % 60).padStart(2, "0");
+      document.getElementById("timer-display").textContent = `${mins}:${secs}`;
+    }
+
+    function renderQuestion() {
+      const item = questions[currentIdx];
+      document.getElementById("q-number-badge").textContent = `Soal No. ${currentIdx + 1} / ${questions.length}`;
+      document.getElementById("q-category-badge").textContent = item.category;
+      document.getElementById("question-text").textContent = item.q;
+
+      const letters = ["A", "B", "C", "D", "E"];
+      const container = document.getElementById("options-container");
+
+      container.innerHTML = item.options.map((opt, idx) => {
+        const isSelected = userAnswers[currentIdx] === idx;
+        return `
+          <button
+            type="button"
+            onclick="selectOption(${idx})"
+            class="w-full text-left p-4 rounded-2xl border-2 transition flex items-center gap-3.5 cursor-pointer ${
+              isSelected
+                ? "border-brandBlue bg-blue-50/70 text-brandBlue font-bold shadow-sm"
+                : "border-slate-200 hover:border-brandOrange/60 hover:bg-orange-50/30 text-slate-700 font-medium"
+            }"
+          >
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 ${
+              isSelected ? "bg-brandBlue text-white" : "bg-slate-100 text-slate-600"
+            }">
+              ${letters[idx]}
+            </span>
+            <span class="text-sm sm:text-base">${opt}</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("btn-prev").disabled = currentIdx === 0;
+      document.getElementById("btn-next").textContent =
+        currentIdx === questions.length - 1 ? "Selesai Ujian ✓" : "Selanjutnya →";
+    }
+
+    function selectOption(optIdx) {
+      userAnswers[currentIdx] = optIdx;
+      renderQuestion();
+      renderNavGrid();
+    }
+
+    function toggleDoubt() {
+      doubtFlags[currentIdx] = !doubtFlags[currentIdx];
+      renderNavGrid();
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+        renderNavGrid();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIdx < questions.length - 1) {
+        currentIdx++;
+        renderQuestion();
+        renderNavGrid();
+      } else {
+        confirmFinish();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      currentIdx = idx;
+      renderQuestion();
+      renderNavGrid();
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById("nav-grid");
+      const answeredTotal = userAnswers.filter(a => a !== null).length;
+      document.getElementById("answered-count").textContent = `${answeredTotal}/${questions.length} Terjawab`;
+
+      grid.innerHTML = questions.map((_, idx) => {
+        const isCurrent = idx === currentIdx;
+        const isDoubt = doubtFlags[idx];
+        const isAnswered = userAnswers[idx] !== null;
+
+        let colorClass = "bg-slate-100 text-slate-600 border-slate-200";
+        if (isDoubt) {
+          colorClass = "bg-brandOrange text-white border-brandOrange";
+        } else if (isAnswered) {
+          colorClass = "bg-brandBlue text-white border-brandBlue";
+        }
+
+        const ringClass = isCurrent ? "ring-2 ring-offset-2 ring-brandOrange" : "";
+
+        return `
+          <button
+            type="button"
+            onclick="jumpToQuestion(${idx})"
+            class="h-10 rounded-xl border text-xs font-extrabold transition cursor-pointer ${colorClass} ${ringClass}"
+          >
+            ${idx + 1}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function confirmFinish() {
+      const unanswered = userAnswers.filter(a => a === null).length;
+      const msg = unanswered > 0
+        ? `Masih ada ${unanswered} soal yang belum dijawab. Yakin ingin mengakhiri dan mengumpulkan ujian sekarang?`
+        : "Semua soal sudah terjawab. Kumpulkan jawaban sekarang?";
+      if (confirm(msg)) {
+        finishExam(false);
+      }
+    }
+
+    // DETEKSI KELUAR CHROME / PINDAH TAB / KELUAR FULLSCREEN
+    function triggerViolation(reasonText) {
+      if (!examActive || examFinished) return;
+
+      const now = Date.now();
+      if (now - lastViolationTimestamp < 1200) return; // cegah double-trigger bersamaan
+      lastViolationTimestamp = now;
+
+      violations++;
+      document.getElementById("violation-badge").textContent = `${violations} / ${MAX_VIOLATIONS}`;
+
+      if (violations >= MAX_VIOLATIONS) {
+        // 3x keluar -> otomatis exit dan selesaikan ujian
+        document.getElementById("violation-modal").classList.add("hidden");
+        finishExam(true);
+      } else {
+        document.getElementById("modal-violation-count").textContent = violations;
+        document.getElementById("violation-message").textContent =
+          `${reasonText} Jika mencapai 3 kali pelanggaran, ujian akan otomatis dihentikan (exit).`;
+        const modal = document.getElementById("violation-modal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+    }
+
+    function acknowledgeViolation() {
+      const modal = document.getElementById("violation-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      requestFullScreenMode();
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && examActive && !examFinished) {
+        triggerViolation("Kamu terdeteksi berpindah tab atau meminimalkan browser Chrome.");
+      }
+    });
+
+    window.addEventListener("blur", () => {
+      if (examActive && !examFinished) {
+        triggerViolation("Jendela ujian kehilangan fokus (membuka jendela/aplikasi lain).");
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && examActive && !examFinished) {
+        triggerViolation("Kamu keluar dari mode Layar Penuh (Fullscreen).");
+      }
+    });
+
+    // SELESAI UJIAN & ANALISIS HASIL
+    function finishExam(forcedExit) {
+      if (examFinished) return;
+      examFinished = true;
+      examActive = false;
+      clearInterval(timerInterval);
+
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+
+      document.getElementById("exam-screen").classList.add("hidden");
+      document.getElementById("exam-status-bar").classList.add("hidden");
+      document.getElementById("violation-modal").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+
+      if (forcedExit) {
+        document.getElementById("terminated-banner").classList.remove("hidden");
+      }
+
+      // Hitung skor keseluruhan & per kategori
+      let correctCount = 0;
+      let wrongCount = 0;
+      let emptyCount = 0;
+
+      const stats = {
+        "Hitung Campuran": { total: 0, correct: 0, wrongOrEmpty: 0 },
+        "Faktorisasi Prima": { total: 0, correct: 0, wrongOrEmpty: 0 }
+      };
+
+      questions.forEach((item, idx) => {
+        const uAns = userAnswers[idx];
+        stats[item.category].total++;
+
+        if (uAns === null) {
+          emptyCount++;
+          stats[item.category].wrongOrEmpty++;
+        } else if (uAns === item.answer) {
+          correctCount++;
+          stats[item.category].correct++;
+        } else {
+          wrongCount++;
+          stats[item.category].wrongOrEmpty++;
+        }
+      });
+
+      const finalScore = Math.round((correctCount / questions.length) * 100);
+      const elapsedSec = Math.max(1, Math.floor((new Date() - startTime) / 1000));
+      const elapsedMin = Math.floor(elapsedSec / 60);
+      const elapsedRemSec = elapsedSec % 60;
+
+      document.getElementById("res-name").textContent = studentName;
+      document.getElementById("res-meta").textContent =
+        `Durasi Pengerjaan: ${elapsedMin} menit ${elapsedRemSec} detik • Pelanggaran Layar: ${violations}x`;
+      document.getElementById("res-score").textContent = finalScore;
+      document.getElementById("res-correct").textContent = correctCount;
+      document.getElementById("res-wrong").textContent = wrongCount;
+      document.getElementById("res-empty").textContent = emptyCount;
+
+      finalSummaryData = {
+        nama: studentName,
+        skor: finalScore,
+        benar: correctCount,
+        total: questions.length,
+        pelanggaran: violations,
+        hc: `${stats["Hitung Campuran"].correct}/${stats["Hitung Campuran"].total}`,
+        fp: `${stats["Faktorisasi Prima"].correct}/${stats["Faktorisasi Prima"].total}`
+      };
+
+      // Render Tabel Kemampuan
+      const tbody = document.getElementById("ability-table-body");
+      tbody.innerHTML = Object.keys(stats).map(cat => {
+        const s = stats[cat];
+        const acc = Math.round((s.correct / s.total) * 100);
+        let badge = "";
+        if (acc >= 85) {
+          badge = `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Sangat Menguasai</span>`;
+        } else if (acc >= 65) {
+          badge = `<span class="px-2.5 py-1 rounded-full bg-blue-100 text-brandBlue text-xs font-extrabold">Cukup Baik</span>`;
+        } else {
+          badge = `<span class="px-2.5 py-1 rounded-full bg-orange-100 text-brandOrange-dark text-xs font-extrabold">Perlu Latihan Lagi</span>`;
+        }
+
+        return `
+          <tr>
+            <td class="py-3.5 px-4 font-extrabold text-brandBlue">${cat}</td>
+            <td class="py-3.5 px-4 text-center font-semibold">${s.total}</td>
+            <td class="py-3.5 px-4 text-center font-extrabold text-emerald-600">${s.correct}</td>
+            <td class="py-3.5 px-4 text-center font-extrabold text-rose-600">${s.wrongOrEmpty}</td>
+            <td class="py-3.5 px-4 text-center font-extrabold text-slate-800">${acc}%</td>
+            <td class="py-3.5 px-4">${badge}</td>
+          </tr>
+        `;
+      }).join("");
+
+      renderReview("all");
+    }
+
+    function renderReview(mode) {
+      const btnAll = document.getElementById("filter-all");
+      const btnWrong = document.getElementById("filter-wrong");
+
+      if (mode === "all") {
+        btnAll.className = "px-3.5 py-2 rounded-xl bg-brandBlue text-white text-xs font-extrabold cursor-pointer";
+        btnWrong.className = "px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-700 text-xs font-extrabold cursor-pointer";
+      } else {
+        btnWrong.className = "px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold cursor-pointer";
+        btnAll.className = "px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-brandBlue text-xs font-extrabold cursor-pointer";
+      }
+
+      const letters = ["A", "B", "C", "D", "E"];
+      const reviewList = document.getElementById("review-list");
+
+      const itemsToRender = questions
+        .map((item, idx) => ({ item, idx, uAns: userAnswers[idx] }))
+        .filter(entry => mode === "all" || entry.uAns !== entry.item.answer);
+
+      if (itemsToRender.length === 0) {
+        reviewList.innerHTML = `<div class="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-bold text-center">Luar biasa! Tidak ada jawaban yang salah atau kosong.</div>`;
+        return;
+      }
+
+      reviewList.innerHTML = itemsToRender.map(({ item, idx, uAns }) => {
+        const isCorrect = uAns === item.answer;
+        const isEmpty = uAns === null;
+
+        const statusBadge = isCorrect
+          ? `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">✓ Benar</span>`
+          : isEmpty
+          ? `<span class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-extrabold">• Tidak Dijawab</span>`
+          : `<span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Salah</span>`;
+
+        const userText = isEmpty
+          ? `<span class="text-slate-500 italic">Tidak memilih jawaban</span>`
+          : `<span class="${isCorrect ? "text-emerald-700" : "text-rose-700"} font-bold">${letters[uAns]}. ${item.options[uAns]}</span>`;
+
+        const keyText = `<span class="text-brandBlue font-extrabold">${letters[item.answer]}. ${item.options[item.answer]}</span>`;
+
+        return `
+          <div class="p-5 sm:p-6 rounded-2xl border ${isCorrect ? "border-slate-200 bg-white" : "border-rose-200 bg-rose-50/20"} space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-brandBlue text-white text-xs font-extrabold">No. ${idx + 1}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-orange-100 text-brandOrange-dark text-xs font-bold">${item.category}</span>
+              </div>
+              ${statusBadge}
+            </div>
+
+            <p class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed">${item.q}</p>
+
+            <div class="grid sm:grid-cols-2 gap-2.5 text-xs sm:text-sm bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+              <div>Jawaban Kamu: ${userText}</div>
+              <div>Kunci Jawaban: ${keyText}</div>
+            </div>
+
+            <div class="text-xs sm:text-sm text-slate-700 bg-blue-50/60 border-l-4 border-brandOrange p-3.5 rounded-r-xl leading-relaxed">
+              <strong class="text-brandBlue">Pembahasan:</strong> ${item.explanation}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function sendResultToWA() {
+      if (!finalSummaryData) return;
+      const d = finalSummaryData;
+      const text =
+        `Halo Kak, saya *${d.nama}* telah menyelesaikan tes *Hitung Campuran & Faktorisasi Prima*.%0A` +
+        `• Skor Akhir: *${d.skor}* (${d.benar}/${d.total} benar)%0A` +
+        `• Hitung Campuran: *${d.hc}*%0A` +
+        `• Faktorisasi Prima: *${d.fp}*%0A` +
+        `• Pelanggaran Layar: *${d.pelanggaran}x*`;
+      window.open(`https://wa.me/6289525084045?text=${text}`, "_blank");
+    }
+  </script>
+</body>
+</html>

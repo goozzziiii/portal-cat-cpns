@@ -73,16 +73,19 @@
           Persiapan CPNS 2027 <span class="text-gold-light">Kak Syauqi</span>
         </h1>
         <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-          Portal evaluasi terukur di bawah naungan <strong class="text-white">Utama Future Academy</strong>. Kerjakan <strong class="text-white">Pretest</strong> sebelum pembahasan materi dimulai, pelajari slide trik cepat & bank soal PDF, lalu buka <strong class="text-white">Posttest</strong> setelah seluruh materi selesai.
+          Portal evaluasi terukur di bawah naungan <strong class="text-white">Utama Future Academy</strong>. Kerjakan <strong class="text-white">Pretest</strong> sebelum pembahasan, pelajari slide materi & bank soal PDF, kerjakan <strong class="text-white">Evaluasi Pembelajaran</strong>, lalu buka <strong class="text-white">Posttest</strong>.
         </p>
-        <div class="flex flex-wrap gap-3 pt-1">
-          <a href="#modul-aktif-wrapper" class="bg-gold hover:bg-gold-light text-navy font-extrabold px-6 py-3 rounded-xl shadow-lg text-sm transition">
-            Mulai Evaluasi Aktif
+        <div class="flex flex-wrap gap-2.5 pt-1">
+          <a href="#modul-aktif-wrapper" class="bg-gold hover:bg-gold-light text-navy font-extrabold px-5 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm transition">
+            Pretest & Posttest
           </a>
-          <a href="#materi-slide" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold px-6 py-3 rounded-xl text-sm transition">
+          <a href="#evaluasi-pembelajaran" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition">
+            Evaluasi Pembelajaran
+          </a>
+          <a href="#materi-slide" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition">
             Slide Materi
           </a>
-          <a href="#bank-soal-pdf" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold px-6 py-3 rounded-xl text-sm transition">
+          <a href="#bank-soal-pdf" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition">
             Bank Soal PDF
           </a>
         </div>
@@ -119,14 +122,29 @@
   <!-- KONTEN UTAMA -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-1 w-full">
 
-    <!-- 1. MODUL EVALUASI TERBARU (BESAR & UTAMA DI ATAS) -->
+    <!-- 1. MODUL EVALUASI UTAMA (PRETEST-* & POSTTEST-*) -->
     <div id="modul-aktif-wrapper" class="mb-14">
       <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
         Memuat modul evaluasi aktif dari arsip kelas...
       </div>
     </div>
 
-    <!-- 2. MATERI & SLIDE PEMBELAJARAN -->
+    <!-- 2. EVALUASI PEMBELAJARAN INTERAKTIF (EVALUASI-*.HTML / KUIS-*.HTML) -->
+    <div id="evaluasi-pembelajaran" class="mb-14">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-gold-dark">Simulasi & Uji Pemahaman Sub-Bab</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-navy mt-1">Evaluasi Pembelajaran (CAT Interaktif)</h2>
+        </div>
+        <span class="text-xs font-semibold text-slate-500">Dilengkapi tabel analisis kemampuan & reviu jawaban</span>
+      </div>
+
+      <div id="auto-evaluasi-grid" class="grid md:grid-cols-3 gap-5">
+        <p class="text-sm text-slate-500 col-span-full">Memuat daftar evaluasi pembelajaran...</p>
+      </div>
+    </div>
+
+    <!-- 3. MATERI & SLIDE PEMBELAJARAN (PDF / PPTX) -->
     <div id="materi-slide" class="mb-14">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
         <div>
@@ -141,7 +159,7 @@
       </div>
     </div>
 
-    <!-- 3. KUMPULAN SOAL / BANK SOAL PDF -->
+    <!-- 4. KUMPULAN SOAL / BANK SOAL PDF (SOAL-*.PDF / LATIHAN-*.PDF) -->
     <div id="bank-soal-pdf" class="mb-14">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
         <div>
@@ -156,7 +174,7 @@
       </div>
     </div>
 
-    <!-- 4. ARSIP EVALUASI SEBELUMNYA (OTOMATIS KECIL DI BAWAH JIKA SUDAH ADA BAB BARU) -->
+    <!-- 5. ARSIP EVALUASI SEBELUMNYA (BAB LAMA OTOMATIS KECIL DI BAWAH) -->
     <div id="arsip-modul-wrapper" class="hidden mb-14 pt-10 border-t border-slate-200">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
         <div>
@@ -223,7 +241,6 @@
     let detectedPosttests = {};
     let activeTarget = null;
 
-    // Bersihkan awalan angka seperti "01-" atau "02-" saat menampilkan judul
     function formatTitle(slug) {
       return slug
         .replace(/^\d+[-_]/, "")
@@ -231,7 +248,6 @@
         .replace(/\b\w/g, c => c.toUpperCase());
     }
 
-    // Ambil nomor urut bab dari slug (misal "02-deret-angka" -> 2; jika tanpa angka -> 1)
     function extractOrder(slug) {
       const match = slug.match(/^(\d+)[-_]/);
       return match ? parseInt(match[1], 10) : 1;
@@ -241,6 +257,7 @@
       const aktifWrapper = document.getElementById("modul-aktif-wrapper");
       const arsipWrapper = document.getElementById("arsip-modul-wrapper");
       const arsipGrid = document.getElementById("arsip-modul-grid");
+      const evaluasiGrid = document.getElementById("auto-evaluasi-grid");
       const materiGrid = document.getElementById("auto-materi-grid");
       const soalPdfGrid = document.getElementById("auto-soal-pdf-grid");
 
@@ -250,6 +267,7 @@
 
         // 1. KELOMPOKKAN PRETEST-*.HTML & POSTTEST-*.HTML
         const babMap = {};
+        const evaluasiHtmlFiles = [];
 
         files.forEach(file => {
           if (file.type !== "file") return;
@@ -263,10 +281,11 @@
             const slug = lower.slice(9, -5);
             if (!babMap[slug]) babMap[slug] = {};
             babMap[slug].posttest = file.name;
+          } else if ((lower.startsWith("evaluasi-") || lower.startsWith("kuis-")) && lower.endsWith(".html")) {
+            evaluasiHtmlFiles.push(file);
           }
         });
 
-        // Urutkan bab dari nomor paling BESAR (terbaru) ke paling KECIL (lama)
         const sortedSlugs = Object.keys(babMap).sort((a, b) => {
           const orderDiff = extractOrder(b) - extractOrder(a);
           return orderDiff !== 0 ? orderDiff : b.localeCompare(a);
@@ -275,7 +294,6 @@
         if (sortedSlugs.length === 0) {
           aktifWrapper.innerHTML = `<p class="text-sm text-slate-500">Belum ada file pretest-*.html atau posttest-*.html di repository.</p>`;
         } else {
-          // Daftarkan semua posttest beserta kunci aksesnya (sudahbelajar1, sudahbelajar2, dst.)
           sortedSlugs.forEach(slug => {
             const orderNum = extractOrder(slug);
             const title = formatTitle(slug);
@@ -291,7 +309,6 @@
             }
           });
 
-          // A. RENDER BAB TERBARU (INDEX 0) DENGAN KARTU BESAR DI ATAS
           const latestSlug = sortedSlugs[0];
           const latestOrder = String(extractOrder(latestSlug)).padStart(2, "0");
           const latestTitle = formatTitle(latestSlug);
@@ -355,7 +372,6 @@
             </div>
           `;
 
-          // B. RENDER BAB LAMA (INDEX 1 DST.) SEBAGAI KARTU COMPACT / KECIL DI BAWAH
           const olderSlugs = sortedSlugs.slice(1);
           if (olderSlugs.length > 0) {
             arsipWrapper.classList.remove("hidden");
@@ -391,7 +407,33 @@
           }
         }
 
-        // 2. PISAHKAN DOKUMEN PDF/PPTX MENJADI SLIDE MATERI & BANK SOAL PDF
+        // 2. RENDER EVALUASI PEMBELAJARAN HTML (EVALUASI-*.HTML / KUIS-*.HTML)
+        if (evaluasiHtmlFiles.length === 0) {
+          evaluasiGrid.innerHTML = `<p class="text-sm text-slate-500 col-span-full">Belum ada file evaluasi pembelajaran (unggah file HTML dengan awalan <strong>evaluasi-</strong> atau <strong>kuis-</strong>).</p>`;
+        } else {
+          evaluasiGrid.innerHTML = evaluasiHtmlFiles.map((file, idx) => {
+            const cleanTitle = formatTitle(
+              file.name
+                .replace(/^(evaluasi-|kuis-)/i, "")
+                .replace(/\.html$/i, "")
+            );
+            return `
+              <a href="${file.name}" class="bg-white rounded-2xl border-2 border-navy/15 p-6 hover:border-gold hover:shadow-md transition flex flex-col justify-between group">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-navy uppercase">Evaluasi ${String(idx + 1).padStart(2, '0')}</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">CAT HTML • TERBUKA</span>
+                  </div>
+                  <h3 class="text-lg font-extrabold text-navy mt-2.5 group-hover:text-gold-dark transition">${cleanTitle}</h3>
+                  <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Simulasi latihan interaktif dengan tabel analisis kemampuan & reviu jawaban.</p>
+                </div>
+                <span class="mt-5 inline-flex items-center text-xs font-extrabold text-navy group-hover:text-gold-dark transition">Kerjakan Evaluasi →</span>
+              </a>
+            `;
+          }).join("");
+        }
+
+        // 3. PISAHKAN DOKUMEN PDF/PPTX MENJADI SLIDE MATERI & BANK SOAL PDF
         const soalPdfFiles = [];
         const materiFiles = [];
 
@@ -456,6 +498,7 @@
 
       } catch (err) {
         aktifWrapper.innerHTML = `<p class="text-sm text-rose-600">Gagal memuat daftar modul otomatis dari GitHub.</p>`;
+        evaluasiGrid.innerHTML = `<p class="text-sm text-rose-600 col-span-full">Gagal memuat daftar evaluasi pembelajaran otomatis.</p>`;
         materiGrid.innerHTML = `<p class="text-sm text-rose-600 col-span-full">Gagal memuat daftar materi otomatis.</p>`;
         soalPdfGrid.innerHTML = `<p class="text-sm text-rose-600 col-span-full">Gagal memuat daftar kumpulan soal otomatis.</p>`;
       }

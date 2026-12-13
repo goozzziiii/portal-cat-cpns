@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Evaluasi 02 — TKD (TWK, TIU, TKP) | Utama Future Academy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+          colors: {
+            brandBlue: {
+              DEFAULT: '#0F3D7A',
+              light: '#1B56A3',
+              dark: '#09264E',
+            },
+            brandOrange: {
+              DEFAULT: '#F97316',
+              light: '#FB923C',
+              dark: '#C2410C',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brandOrange selection:text-white min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-brandBlue flex items-center justify-center text-white font-extrabold text-sm shadow-sm">
+          UFA
+        </div>
+        <div>
+          <span class="block text-sm font-extrabold text-brandBlue leading-none">UTAMA FUTURE ACADEMY</span>
+          <span class="block text-[11px] font-bold text-brandOrange mt-0.5">Simulasi CAT — Evaluasi 02 — TKD (TWK, TIU, TKP)</span>
+        </div>
+      </div>
+
+      <div id="exam-status-bar" class="hidden items-center gap-3 sm:gap-5">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-lg bg-orange-50 border border-orange-200 text-brandOrange-dark text-xs font-bold">
+          <span>Pelanggaran:</span>
+          <span id="violation-badge" class="font-extrabold">0 / 3</span>
+        </div>
+        <div class="px-3.5 py-1.5 rounded-xl bg-brandBlue text-white text-xs sm:text-sm font-extrabold tracking-wider flex items-center gap-2 shadow-sm">
+          <span>⏱</span>
+          <span id="timer-display">110:00</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HALAMAN AWAL (INPUT NAMA & INSTRUKSI) -->
+  <section id="start-screen" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="bg-white max-w-2xl w-full rounded-3xl border border-slate-200 shadow-lg overflow-hidden">
+      <div class="bg-brandBlue p-6 sm:p-8 text-white relative overflow-hidden">
+        <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-brandOrange/20 pointer-events-none"></div>
+        <span class="inline-block px-3 py-1 rounded-full bg-brandOrange text-white text-xs font-extrabold uppercase tracking-wider">
+          120 Soal • 110 Menit • Focus Lock
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold mt-3">
+          Tes Evaluasi 02 — TKD (TWK, TIU, TKP)
+        </h1>
+        <p class="text-blue-100 text-xs sm:text-sm mt-1.5 leading-relaxed">
+          35 soal TWK, 40 soal TIU, 45 soal TKP. TWK/TIU: benar 5, salah/kosong 0. TKP: bobot 1–5, kosong 0. Bobot simulasi pedagogis, bukan kunci resmi BKN.
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="bg-orange-50/80 border border-orange-200 rounded-2xl p-4 space-y-2 text-xs sm:text-sm text-slate-700">
+          <p class="font-extrabold text-brandOrange-dark flex items-center gap-1.5">
+            <span>⚠️ Aturan Pengawasan Layar (Wajib Dibaca):</span>
+          </p>
+          <ul class="list-disc pl-5 space-y-1 text-slate-600">
+            <li>Ujian akan otomatis masuk ke <strong>Mode Layar Penuh (Fullscreen)</strong>.</li>
+            <li>Dilarang pindah tab, membuka aplikasi lain, atau keluar dari jendela browser selama ujian berlangsung.</li>
+            <li>Jika terdeteksi keluar jendela/tab sebanyak <strong>3 kali</strong>, sesi ujian otomatis dihentikan (exit) dan jawaban langsung dikumpulkan.</li>
+          </ul>
+        </div>
+
+        <div>
+          <label for="student-name" class="block text-xs font-extrabold uppercase tracking-wider text-brandBlue mb-2">
+            Nama Lengkap Peserta <span class="text-brandOrange">*</span>
+          </label>
+          <input
+            type="text"
+            id="student-name"
+            placeholder="Ketik nama lengkap kamu di sini..."
+            oninput="toggleStartButton()"
+            onkeydown="if(event.key==='Enter' && this.value.trim()) startExam()"
+            class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-brandBlue focus:outline-none text-sm font-semibold text-slate-800 transition"
+          />
+          <p id="name-warning" class="hidden text-xs font-semibold text-rose-600 mt-1.5">
+            Silakan isi nama lengkap terlebih dahulu sebelum memulai ujian.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+          <a href="index.html" class="sm:w-1/3 py-3.5 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-50 text-sm font-bold text-center transition">
+            ← Kembali
+          </a>
+          <button
+            type="button"
+            id="btn-start"
+            onclick="startExam()"
+            class="sm:w-2/3 py-3.5 rounded-xl bg-brandOrange hover:bg-brandOrange-dark text-white text-sm font-extrabold shadow-md transition cursor-pointer"
+          >
+            Mulai Ujian (Fullscreen) →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. HALAMAN UJIAN AKTIF -->
+  <section id="exam-screen" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid lg:grid-cols-12 gap-6 items-start">
+      <!-- AREA SOAL -->
+      <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col justify-between min-h-[430px]">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span id="q-number-badge" class="px-3 py-1 rounded-lg bg-brandBlue text-white text-xs font-extrabold">
+                Soal No. 1 / 120
+              </span>
+              <span id="q-category-badge" class="px-3 py-1 rounded-lg bg-orange-100 text-brandOrange-dark text-xs font-bold">
+                Hitung Campuran
+              </span>
+            </div>
+            <span class="text-xs font-semibold text-slate-400">Peserta: <strong id="display-student-name" class="text-slate-700"></strong></span>
+          </div>
+
+          <div id="question-text" class="mt-6 text-base sm:text-lg font-bold text-slate-800 leading-relaxed">
+            <!-- Teks soal dirender via JS -->
+          </div>
+
+          <div id="options-container" class="mt-6 space-y-3">
+            <!-- Opsi A-E dirender via JS -->
+          </div>
+        </div>
+
+        <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            id="btn-prev"
+            onclick="prevQuestion()"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs sm:text-sm font-bold disabled:opacity-40 cursor-pointer"
+          >
+            ← Sebelumnya
+          </button>
+
+          <button
+            type="button"
+            id="btn-doubt"
+            onclick="toggleDoubt()"
+            class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs sm:text-sm font-bold cursor-pointer"
+          >
+            ⚑ Ragu-Ragu
+          </button>
+
+          <button
+            type="button"
+            id="btn-next"
+            onclick="nextQuestion()"
+            class="px-5 py-2.5 rounded-xl bg-brandBlue hover:bg-brandBlue-light text-white text-xs sm:text-sm font-extrabold cursor-pointer"
+          >
+            Selanjutnya →
+          </button>
+        </div>
+      </div>
+
+      <!-- NAVIGASI NOMOR SOAL -->
+      <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-sm font-extrabold text-brandBlue uppercase tracking-wider">Navigasi Nomor</h2>
+          <span id="answered-count" class="text-xs font-bold text-slate-500">0/120 Terjawab</span>
+        </div>
+
+        <div id="nav-grid" class="grid grid-cols-5 gap-2">
+          <!-- Tombol 1-20 dirender via JS -->
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-[11px] font-semibold text-slate-600">
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-brandBlue inline-block"></span> Terjawab
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-brandOrange inline-block"></span> Ragu
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300 inline-block"></span> Kosong
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="confirmFinish()"
+          class="mt-6 w-full py-3 rounded-xl bg-brandOrange hover:bg-brandOrange-dark text-white text-sm font-extrabold shadow transition cursor-pointer"
+        >
+          Selesai & Kumpulkan Jawaban
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. HALAMAN HASIL, TABEL KEMAMPUAN & REVIU SOAL -->
+  <section id="result-screen" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <!-- RINGKASAN SKOR -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+      <div id="terminated-banner" class="hidden bg-rose-600 text-white px-6 py-3 text-xs sm:text-sm font-extrabold text-center">
+        ⚠️ Sesi ujian dihentikan otomatis (EXIT) karena terdeteksi keluar dari jendela ujian sebanyak 3 kali!
+      </div>
+
+      <div class="bg-brandBlue text-white p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <span class="px-3 py-1 rounded-full bg-brandOrange text-white text-xs font-extrabold uppercase">Laporan Evaluasi Selesai</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold mt-3" id="res-name">Nama Peserta</h1>
+          <p class="text-blue-200 text-xs sm:text-sm mt-1" id="res-meta">Waktu Pengerjaan: - • Pelanggaran Tab: 0x</p>
+        </div>
+
+        <div class="flex items-center gap-4 bg-white/10 border border-white/15 rounded-2xl px-6 py-4">
+          <div class="text-center">
+            <span class="block text-[11px] uppercase tracking-wider text-blue-200 font-bold">Skor / 600</span>
+            <span id="res-score" class="text-4xl font-extrabold text-brandOrange-light">0</span>
+          </div>
+          <div class="h-10 w-px bg-white/20"></div>
+          <div class="text-xs space-y-1">
+            <div>Optimal: <strong id="res-correct" class="text-emerald-300">0</strong></div>
+            <div>Belum optimal: <strong id="res-wrong" class="text-rose-300">0</strong></div>
+            <div>Kosong: <strong id="res-empty" class="text-slate-300">0</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABEL ANALISIS KEMAMPUAN PER MATERI -->
+      <div class="p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-brandBlue">Tabel Analisis Kemampuan per Sub-Materi</h2>
+            <p class="text-xs text-slate-500">Pemetaan penguasaan setiap submateri berdasarkan poin yang diperoleh.</p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-brandBlue font-extrabold border-b border-slate-200">
+                <th class="py-3.5 px-4">Kategori Materi</th>
+                <th class="py-3.5 px-4 text-center">Jumlah Soal</th>
+                <th class="py-3.5 px-4 text-center">Optimal</th>
+                <th class="py-3.5 px-4 text-center">Belum optimal / Kosong</th>
+                <th class="py-3.5 px-4 text-center">Poin (%)</th>
+                <th class="py-3.5 px-4">Predikat Kemampuan</th>
+              </tr>
+            </thead>
+            <tbody id="ability-table-body" class="divide-y divide-slate-200 bg-white">
+              <!-- Diisi via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- TOMBOL AKSI -->
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button
+            type="button"
+            onclick="sendResultToWA()"
+            class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer"
+          >
+            📲 Kirim Hasil ke WhatsApp Mentor
+          </button>
+          <a href="index.html" class="px-5 py-3 rounded-xl bg-brandBlue hover:bg-brandBlue-light text-white text-xs sm:text-sm font-extrabold transition">
+            ← Kembali ke Portal Utama
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- REVIU JAWABAN & PEMBAHASAN -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-brandBlue">Reviu Jawaban & Pembahasan Trik Cepat</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Periksa kembali soal yang masih keliru beserta langkah penyelesaiannya.</p>
+        </div>
+
+        <div class="flex gap-2">
+          <button type="button" onclick="renderReview('all')" id="filter-all" class="px-3.5 py-2 rounded-xl bg-brandBlue text-white text-xs font-extrabold cursor-pointer">
+            Semua (120)
+          </button>
+          <button type="button" onclick="renderReview('wrong')" id="filter-wrong" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-700 text-xs font-extrabold cursor-pointer">
+            Belum optimal & kosong
+          </button>
+        </div>
+      </div>
+
+      <div id="review-list" class="mt-6 space-y-5">
+        <!-- Kartu reviu soal dirender via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL PERINGATAN KELUAR TAB / FULLSCREEN -->
+  <div id="violation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-t-4 border-brandOrange text-center space-y-4">
+      <div class="w-12 h-12 rounded-full bg-orange-100 text-brandOrange mx-auto flex items-center justify-center text-2xl font-extrabold">
+        !
+      </div>
+      <h3 class="text-lg font-extrabold text-brandBlue">Peringatan Pelanggaran Layar!</h3>
+      <p id="violation-message" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        Kamu terdeteksi keluar dari jendela ujian atau keluar dari mode layar penuh.
+      </p>
+      <div class="px-4 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-extrabold">
+        Pelanggaran ke-<span id="modal-violation-count">1</span> dari maksimal 3 kali
+      </div>
+      <button
+        type="button"
+        onclick="acknowledgeViolation()"
+        class="w-full py-3 rounded-xl bg-brandBlue hover:bg-brandBlue-light text-white text-sm font-extrabold cursor-pointer"
+      >
+        Kembali ke Layar Penuh & Lanjutkan Ujian
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // BANK SOAL: TKD ASLI
+    const questions = [{"category": "TWK — Pilar Negara", "section": "TWK", "q": "Dalam pengelolaan fasilitas olahraga, keputusan mengenai pengguna berbagai kelompok perlu dibuat, tetapi kepentingan pihak-pihak berbeda. Penerapan nilai Pancasila yang paling tepat adalah ...", "options": ["Memberikan seluruh keputusan kepada satu pihak yang paling berpengaruh.", "Mengutamakan kepentingan pribadi pengurus.", "Bermusyawarah, mendengar semua pihak, dan memilih keputusan adil sesuai aturan.", "Mewajibkan semua pihak menerima usulan pertama tanpa pembahasan.", "Menghindari musyawarah agar proses selalu cepat."], "answer": 2, "explanation": "Prinsip yang diuji adalah mengamalkan Pancasila, UUD NRI 1945, NKRI, dan Bhinneka Tunggal Ika. Dalam konteks pengelolaan fasilitas olahraga, tindakan tepat ialah memusyawarahkan kebijakan yang adil, menghormati perbedaan, dan sesuai aturan. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Bela Negara", "section": "TWK", "q": "Saat perayaan hari nasional, tersebar informasi palsu yang dapat memicu kepanikan di kalangan masyarakat multikultural. Sikap bela negara yang tepat adalah ...", "options": ["Meneruskan pesan agar semua orang segera waspada tanpa memeriksa kebenarannya.", "Mengabaikan semua informasi, termasuk pengumuman resmi.", "Memaksa orang yang berbeda pendapat untuk diam.", "Membuat berita tandingan yang lebih menghebohkan.", "Memeriksa informasi ke sumber tepercaya dan membantu menyebarkan klarifikasi yang benar."], "answer": 4, "explanation": "Prinsip yang diuji adalah berkontribusi sesuai kemampuan terhadap keamanan dan kepentingan umum. Dalam konteks perayaan hari nasional, tindakan tepat ialah mengikuti langkah pencegahan yang sah dan membantu masyarakat secara terukur. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Bahasa Negara", "section": "TWK", "q": "Petugas program kebersihan lingkungan akan menerbitkan pengumuman resmi untuk warga dari latar sosial berbeda. Pilihan yang tepat terkait kedudukan bahasa Indonesia sebagai bahasa negara ialah ...", "options": ["Menggunakan kalimat berbelit untuk terkesan formal.", "Memakai singkatan tidak umum agar naskah lebih pendek.", "Menggunakan bahasa Indonesia baku yang jelas dan santun dalam pengumuman resmi.", "Mencampurkan istilah asing yang tidak perlu pada seluruh kalimat.", "Memakai hanya bahasa daerah tanpa versi bahasa Indonesia pada dokumen resmi."], "answer": 2, "explanation": "Prinsip yang diuji adalah memakai bahasa Indonesia yang jelas, efektif, dan santun dalam komunikasi resmi. Dalam konteks program kebersihan lingkungan, tindakan tepat ialah menyusun informasi resmi berbahasa Indonesia yang mudah dipahami tanpa merendahkan bahasa daerah. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Bela Negara", "section": "TWK", "q": "Saat penanganan bencana, tersebar informasi palsu yang dapat memicu kepanikan di kalangan korban dari beragam komunitas. Sikap bela negara yang tepat adalah ...", "options": ["Membuat berita tandingan yang lebih menghebohkan.", "Memeriksa informasi ke sumber tepercaya dan membantu menyebarkan klarifikasi yang benar.", "Mengabaikan semua informasi, termasuk pengumuman resmi.", "Memaksa orang yang berbeda pendapat untuk diam.", "Meneruskan pesan agar semua orang segera waspada tanpa memeriksa kebenarannya."], "answer": 1, "explanation": "Prinsip yang diuji adalah berkontribusi sesuai kemampuan terhadap keamanan dan kepentingan umum. Dalam konteks penanganan bencana, tindakan tepat ialah mengikuti langkah pencegahan yang sah dan membantu masyarakat secara terukur. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Pilar Negara", "section": "TWK", "q": "Dalam program pemberdayaan perempuan, keputusan mengenai peserta lintas komunitas perlu dibuat, tetapi kepentingan pihak-pihak berbeda. Penerapan nilai Pancasila yang paling tepat adalah ...", "options": ["Mengutamakan kepentingan pribadi pengurus.", "Mewajibkan semua pihak menerima usulan pertama tanpa pembahasan.", "Menghindari musyawarah agar proses selalu cepat.", "Memberikan seluruh keputusan kepada satu pihak yang paling berpengaruh.", "Bermusyawarah, mendengar semua pihak, dan memilih keputusan adil sesuai aturan."], "answer": 4, "explanation": "Prinsip yang diuji adalah mengamalkan Pancasila, UUD NRI 1945, NKRI, dan Bhinneka Tunggal Ika. Dalam konteks program pemberdayaan perempuan, tindakan tepat ialah memusyawarahkan kebijakan yang adil, menghormati perbedaan, dan sesuai aturan. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Nasionalisme", "section": "TWK", "q": "Dalam pelatihan aparatur, terdapat pegawai dari berbagai daerah. Muncul usulan yang hanya mengutamakan kelompok mayoritas. Keputusan yang paling mencerminkan nasionalisme Indonesia adalah ...", "options": ["Mengajak semua pihak menyusun keputusan bersama yang melindungi hak setiap kelompok.", "Menunda keputusan sampai semua kelompok memiliki pendapat yang sama persis.", "Mengikuti keinginan kelompok terbanyak tanpa mendengar kelompok lain.", "Meniadakan perbedaan identitas dengan melarang semua tradisi lokal.", "Memberi hak berpendapat hanya kepada warga asli setempat."], "answer": 0, "explanation": "Prinsip yang diuji adalah mengutamakan persatuan dan kesetaraan hak sebagai warga negara. Dalam konteks pelatihan aparatur, tindakan tepat ialah menyusun keputusan yang inklusif berdasarkan kepentingan bersama. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Bela Negara", "section": "TWK", "q": "Saat pengelolaan fasilitas olahraga, tersebar informasi palsu yang dapat memicu kepanikan di kalangan pengguna berbagai kelompok. Sikap bela negara yang tepat adalah ...", "options": ["Meneruskan pesan agar semua orang segera waspada tanpa memeriksa kebenarannya.", "Memeriksa informasi ke sumber tepercaya dan membantu menyebarkan klarifikasi yang benar.", "Memaksa orang yang berbeda pendapat untuk diam.", "Membuat berita tandingan yang lebih menghebohkan.", "Mengabaikan semua informasi, termasuk pengumuman resmi."], "answer": 1, "explanation": "Prinsip yang diuji adalah berkontribusi sesuai kemampuan terhadap keamanan dan kepentingan umum. Dalam konteks pengelolaan fasilitas olahraga, tindakan tepat ialah mengikuti langkah pencegahan yang sah dan membantu masyarakat secara terukur. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Integritas", "section": "TWK", "q": "Pada pelayanan kantor pajak, seorang panitia menemukan data kegiatan yang tidak sesuai fakta. Data itu memengaruhi hak wajib pajak lintas profesi. Apa tindakan paling berintegritas?", "options": ["Memeriksa bukti, melaporkan ketidaksesuaian, dan mengusulkan koreksi sesuai prosedur.", "Mengubah angka secara diam-diam tanpa catatan perbaikan.", "Menghapus seluruh dokumen agar tidak menimbulkan pertanyaan.", "Membiarkan data karena sudah ditandatangani atasan.", "Menuduh rekan lain di media sosial sebelum verifikasi."], "answer": 0, "explanation": "Prinsip yang diuji adalah bertindak jujur, transparan, dan bertanggung jawab. Dalam konteks pelayanan kantor pajak, tindakan tepat ialah mendokumentasikan masalah secara benar dan melaporkannya melalui prosedur. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Integritas", "section": "TWK", "q": "Pada pelatihan aparatur, seorang panitia menemukan data kegiatan yang tidak sesuai fakta. Data itu memengaruhi hak pegawai dari berbagai daerah. Apa tindakan paling berintegritas?", "options": ["Membiarkan data karena sudah ditandatangani atasan.", "Menghapus seluruh dokumen agar tidak menimbulkan pertanyaan.", "Menuduh rekan lain di media sosial sebelum verifikasi.", "Mengubah angka secara diam-diam tanpa catatan perbaikan.", "Memeriksa bukti, melaporkan ketidaksesuaian, dan mengusulkan koreksi sesuai prosedur."], "answer": 4, "explanation": "Prinsip yang diuji adalah bertindak jujur, transparan, dan bertanggung jawab. Dalam konteks pelatihan aparatur, tindakan tepat ialah mendokumentasikan masalah secara benar dan melaporkannya melalui prosedur. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Nasionalisme", "section": "TWK", "q": "Dalam kegiatan kampus, terdapat mahasiswa lintas provinsi. Muncul usulan yang hanya mengutamakan kelompok mayoritas. Keputusan yang paling mencerminkan nasionalisme Indonesia adalah ...", "options": ["Memberi hak berpendapat hanya kepada warga asli setempat.", "Meniadakan perbedaan identitas dengan melarang semua tradisi lokal.", "Menunda keputusan sampai semua kelompok memiliki pendapat yang sama persis.", "Mengajak semua pihak menyusun keputusan bersama yang melindungi hak setiap kelompok.", "Mengikuti keinginan kelompok terbanyak tanpa mendengar kelompok lain."], "answer": 3, "explanation": "Prinsip yang diuji adalah mengutamakan persatuan dan kesetaraan hak sebagai warga negara. Dalam konteks kegiatan kampus, tindakan tepat ialah menyusun keputusan yang inklusif berdasarkan kepentingan bersama. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Bahasa Negara", "section": "TWK", "q": "Petugas pengelolaan informasi publik akan menerbitkan pengumuman resmi untuk pembaca dari daerah berbeda. Pilihan yang tepat terkait kedudukan bahasa Indonesia sebagai bahasa negara ialah ...", "options": ["Memakai hanya bahasa daerah tanpa versi bahasa Indonesia pada dokumen resmi.", "Mencampurkan istilah asing yang tidak perlu pada seluruh kalimat.", "Menggunakan bahasa Indonesia baku yang jelas dan santun dalam pengumuman resmi.", "Menggunakan kalimat berbelit untuk terkesan formal.", "Memakai singkatan tidak umum agar naskah lebih pendek."], "answer": 2, "explanation": "Prinsip yang diuji adalah memakai bahasa Indonesia yang jelas, efektif, dan santun dalam komunikasi resmi. Dalam konteks pengelolaan informasi publik, tindakan tepat ialah menyusun informasi resmi berbahasa Indonesia yang mudah dipahami tanpa merendahkan bahasa daerah. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Bela Negara", "section": "TWK", "q": "Saat perencanaan pembangunan desa, tersebar informasi palsu yang dapat memicu kepanikan di kalangan kelompok masyarakat yang berbeda kebutuhan. Sikap bela negara yang tepat adalah ...", "options": ["Memeriksa informasi ke sumber tepercaya dan membantu menyebarkan klarifikasi yang benar.", "Membuat berita tandingan yang lebih menghebohkan.", "Memaksa orang yang berbeda pendapat untuk diam.", "Mengabaikan semua informasi, termasuk pengumuman resmi.", "Meneruskan pesan agar semua orang segera waspada tanpa memeriksa kebenarannya."], "answer": 0, "explanation": "Prinsip yang diuji adalah berkontribusi sesuai kemampuan terhadap keamanan dan kepentingan umum. Dalam konteks perencanaan pembangunan desa, tindakan tepat ialah mengikuti langkah pencegahan yang sah dan membantu masyarakat secara terukur. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Nasionalisme", "section": "TWK", "q": "Dalam kegiatan sekolah, terdapat siswa dengan bahasa ibu berbeda. Muncul usulan yang hanya mengutamakan kelompok mayoritas. Keputusan yang paling mencerminkan nasionalisme Indonesia adalah ...", "options": ["Mengikuti keinginan kelompok terbanyak tanpa mendengar kelompok lain.", "Memberi hak berpendapat hanya kepada warga asli setempat.", "Meniadakan perbedaan identitas dengan melarang semua tradisi lokal.", "Menunda keputusan sampai semua kelompok memiliki pendapat yang sama persis.", "Mengajak semua pihak menyusun keputusan bersama yang melindungi hak setiap kelompok."], "answer": 4, "explanation": "Prinsip yang diuji adalah mengutamakan persatuan dan kesetaraan hak sebagai warga negara. Dalam konteks kegiatan sekolah, tindakan tepat ialah menyusun keputusan yang inklusif berdasarkan kepentingan bersama. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Bela Negara", "section": "TWK", "q": "Saat pelayanan transportasi, tersebar informasi palsu yang dapat memicu kepanikan di kalangan penumpang berkebutuhan berbeda. Sikap bela negara yang tepat adalah ...", "options": ["Memaksa orang yang berbeda pendapat untuk diam.", "Membuat berita tandingan yang lebih menghebohkan.", "Meneruskan pesan agar semua orang segera waspada tanpa memeriksa kebenarannya.", "Memeriksa informasi ke sumber tepercaya dan membantu menyebarkan klarifikasi yang benar.", "Mengabaikan semua informasi, termasuk pengumuman resmi."], "answer": 3, "explanation": "Prinsip yang diuji adalah berkontribusi sesuai kemampuan terhadap keamanan dan kepentingan umum. Dalam konteks pelayanan transportasi, tindakan tepat ialah mengikuti langkah pencegahan yang sah dan membantu masyarakat secara terukur. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Nasionalisme", "section": "TWK", "q": "Dalam forum musyawarah RT, terdapat penduduk lama dan pendatang. Muncul usulan yang hanya mengutamakan kelompok mayoritas. Keputusan yang paling mencerminkan nasionalisme Indonesia adalah ...", "options": ["Meniadakan perbedaan identitas dengan melarang semua tradisi lokal.", "Mengajak semua pihak menyusun keputusan bersama yang melindungi hak setiap kelompok.", "Memberi hak berpendapat hanya kepada warga asli setempat.", "Mengikuti keinginan kelompok terbanyak tanpa mendengar kelompok lain.", "Menunda keputusan sampai semua kelompok memiliki pendapat yang sama persis."], "answer": 1, "explanation": "Prinsip yang diuji adalah mengutamakan persatuan dan kesetaraan hak sebagai warga negara. Dalam konteks forum musyawarah RT, tindakan tepat ialah menyusun keputusan yang inklusif berdasarkan kepentingan bersama. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Integritas", "section": "TWK", "q": "Pada perayaan hari nasional, seorang panitia menemukan data kegiatan yang tidak sesuai fakta. Data itu memengaruhi hak masyarakat multikultural. Apa tindakan paling berintegritas?", "options": ["Menuduh rekan lain di media sosial sebelum verifikasi.", "Memeriksa bukti, melaporkan ketidaksesuaian, dan mengusulkan koreksi sesuai prosedur.", "Membiarkan data karena sudah ditandatangani atasan.", "Mengubah angka secara diam-diam tanpa catatan perbaikan.", "Menghapus seluruh dokumen agar tidak menimbulkan pertanyaan."], "answer": 1, "explanation": "Prinsip yang diuji adalah bertindak jujur, transparan, dan bertanggung jawab. Dalam konteks perayaan hari nasional, tindakan tepat ialah mendokumentasikan masalah secara benar dan melaporkannya melalui prosedur. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Pilar Negara", "section": "TWK", "q": "Dalam perayaan hari nasional, keputusan mengenai masyarakat multikultural perlu dibuat, tetapi kepentingan pihak-pihak berbeda. Penerapan nilai Pancasila yang paling tepat adalah ...", "options": ["Bermusyawarah, mendengar semua pihak, dan memilih keputusan adil sesuai aturan.", "Mengutamakan kepentingan pribadi pengurus.", "Menghindari musyawarah agar proses selalu cepat.", "Mewajibkan semua pihak menerima usulan pertama tanpa pembahasan.", "Memberikan seluruh keputusan kepada satu pihak yang paling berpengaruh."], "answer": 0, "explanation": "Prinsip yang diuji adalah mengamalkan Pancasila, UUD NRI 1945, NKRI, dan Bhinneka Tunggal Ika. Dalam konteks perayaan hari nasional, tindakan tepat ialah memusyawarahkan kebijakan yang adil, menghormati perbedaan, dan sesuai aturan. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Pilar Negara", "section": "TWK", "q": "Dalam rapat organisasi pemuda, keputusan mengenai anggota dari berbagai suku perlu dibuat, tetapi kepentingan pihak-pihak berbeda. Penerapan nilai Pancasila yang paling tepat adalah ...", "options": ["Bermusyawarah, mendengar semua pihak, dan memilih keputusan adil sesuai aturan.", "Mengutamakan kepentingan pribadi pengurus.", "Menghindari musyawarah agar proses selalu cepat.", "Mewajibkan semua pihak menerima usulan pertama tanpa pembahasan.", "Memberikan seluruh keputusan kepada satu pihak yang paling berpengaruh."], "answer": 0, "explanation": "Prinsip yang diuji adalah mengamalkan Pancasila, UUD NRI 1945, NKRI, dan Bhinneka Tunggal Ika. Dalam konteks rapat organisasi pemuda, tindakan tepat ialah memusyawarahkan kebijakan yang adil, menghormati perbedaan, dan sesuai aturan. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Pilar Negara", "section": "TWK", "q": "Dalam pelayanan kantor pajak, keputusan mengenai wajib pajak lintas profesi perlu dibuat, tetapi kepentingan pihak-pihak berbeda. Penerapan nilai Pancasila yang paling tepat adalah ...", "options": ["Memberikan seluruh keputusan kepada satu pihak yang paling berpengaruh.", "Bermusyawarah, mendengar semua pihak, dan memilih keputusan adil sesuai aturan.", "Menghindari musyawarah agar proses selalu cepat.", "Mengutamakan kepentingan pribadi pengurus.", "Mewajibkan semua pihak menerima usulan pertama tanpa pembahasan."], "answer": 1, "explanation": "Prinsip yang diuji adalah mengamalkan Pancasila, UUD NRI 1945, NKRI, dan Bhinneka Tunggal Ika. Dalam konteks pelayanan kantor pajak, tindakan tepat ialah memusyawarahkan kebijakan yang adil, menghormati perbedaan, dan sesuai aturan. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Bahasa Negara", "section": "TWK", "q": "Petugas pelayanan transportasi akan menerbitkan pengumuman resmi untuk penumpang berkebutuhan berbeda. Pilihan yang tepat terkait kedudukan bahasa Indonesia sebagai bahasa negara ialah ...", "options": ["Memakai hanya bahasa daerah tanpa versi bahasa Indonesia pada dokumen resmi.", "Mencampurkan istilah asing yang tidak perlu pada seluruh kalimat.", "Menggunakan bahasa Indonesia baku yang jelas dan santun dalam pengumuman resmi.", "Menggunakan kalimat berbelit untuk terkesan formal.", "Memakai singkatan tidak umum agar naskah lebih pendek."], "answer": 2, "explanation": "Prinsip yang diuji adalah memakai bahasa Indonesia yang jelas, efektif, dan santun dalam komunikasi resmi. Dalam konteks pelayanan transportasi, tindakan tepat ialah menyusun informasi resmi berbahasa Indonesia yang mudah dipahami tanpa merendahkan bahasa daerah. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Bahasa Negara", "section": "TWK", "q": "Petugas penyaluran bantuan sosial akan menerbitkan pengumuman resmi untuk penerima dari berbagai agama. Pilihan yang tepat terkait kedudukan bahasa Indonesia sebagai bahasa negara ialah ...", "options": ["Menggunakan bahasa Indonesia baku yang jelas dan santun dalam pengumuman resmi.", "Menggunakan kalimat berbelit untuk terkesan formal.", "Memakai singkatan tidak umum agar naskah lebih pendek.", "Mencampurkan istilah asing yang tidak perlu pada seluruh kalimat.", "Memakai hanya bahasa daerah tanpa versi bahasa Indonesia pada dokumen resmi."], "answer": 0, "explanation": "Prinsip yang diuji adalah memakai bahasa Indonesia yang jelas, efektif, dan santun dalam komunikasi resmi. Dalam konteks penyaluran bantuan sosial, tindakan tepat ialah menyusun informasi resmi berbahasa Indonesia yang mudah dipahami tanpa merendahkan bahasa daerah. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Pilar Negara", "section": "TWK", "q": "Dalam penyaluran bantuan sosial, keputusan mengenai penerima dari berbagai agama perlu dibuat, tetapi kepentingan pihak-pihak berbeda. Penerapan nilai Pancasila yang paling tepat adalah ...", "options": ["Mewajibkan semua pihak menerima usulan pertama tanpa pembahasan.", "Menghindari musyawarah agar proses selalu cepat.", "Memberikan seluruh keputusan kepada satu pihak yang paling berpengaruh.", "Mengutamakan kepentingan pribadi pengurus.", "Bermusyawarah, mendengar semua pihak, dan memilih keputusan adil sesuai aturan."], "answer": 4, "explanation": "Prinsip yang diuji adalah mengamalkan Pancasila, UUD NRI 1945, NKRI, dan Bhinneka Tunggal Ika. Dalam konteks penyaluran bantuan sosial, tindakan tepat ialah memusyawarahkan kebijakan yang adil, menghormati perbedaan, dan sesuai aturan. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Bela Negara", "section": "TWK", "q": "Saat pengelolaan perpustakaan, tersebar informasi palsu yang dapat memicu kepanikan di kalangan pengunjung lintas generasi. Sikap bela negara yang tepat adalah ...", "options": ["Memeriksa informasi ke sumber tepercaya dan membantu menyebarkan klarifikasi yang benar.", "Membuat berita tandingan yang lebih menghebohkan.", "Memaksa orang yang berbeda pendapat untuk diam.", "Mengabaikan semua informasi, termasuk pengumuman resmi.", "Meneruskan pesan agar semua orang segera waspada tanpa memeriksa kebenarannya."], "answer": 0, "explanation": "Prinsip yang diuji adalah berkontribusi sesuai kemampuan terhadap keamanan dan kepentingan umum. Dalam konteks pengelolaan perpustakaan, tindakan tepat ialah mengikuti langkah pencegahan yang sah dan membantu masyarakat secara terukur. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Bahasa Negara", "section": "TWK", "q": "Petugas kegiatan kampus akan menerbitkan pengumuman resmi untuk mahasiswa lintas provinsi. Pilihan yang tepat terkait kedudukan bahasa Indonesia sebagai bahasa negara ialah ...", "options": ["Menggunakan bahasa Indonesia baku yang jelas dan santun dalam pengumuman resmi.", "Menggunakan kalimat berbelit untuk terkesan formal.", "Memakai singkatan tidak umum agar naskah lebih pendek.", "Mencampurkan istilah asing yang tidak perlu pada seluruh kalimat.", "Memakai hanya bahasa daerah tanpa versi bahasa Indonesia pada dokumen resmi."], "answer": 0, "explanation": "Prinsip yang diuji adalah memakai bahasa Indonesia yang jelas, efektif, dan santun dalam komunikasi resmi. Dalam konteks kegiatan kampus, tindakan tepat ialah menyusun informasi resmi berbahasa Indonesia yang mudah dipahami tanpa merendahkan bahasa daerah. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Nasionalisme", "section": "TWK", "q": "Dalam pelayanan puskesmas, terdapat pasien dari berbagai daerah. Muncul usulan yang hanya mengutamakan kelompok mayoritas. Keputusan yang paling mencerminkan nasionalisme Indonesia adalah ...", "options": ["Mengikuti keinginan kelompok terbanyak tanpa mendengar kelompok lain.", "Mengajak semua pihak menyusun keputusan bersama yang melindungi hak setiap kelompok.", "Memberi hak berpendapat hanya kepada warga asli setempat.", "Meniadakan perbedaan identitas dengan melarang semua tradisi lokal.", "Menunda keputusan sampai semua kelompok memiliki pendapat yang sama persis."], "answer": 1, "explanation": "Prinsip yang diuji adalah mengutamakan persatuan dan kesetaraan hak sebagai warga negara. Dalam konteks pelayanan puskesmas, tindakan tepat ialah menyusun keputusan yang inklusif berdasarkan kepentingan bersama. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Bahasa Negara", "section": "TWK", "q": "Petugas pelayanan administrasi kependudukan akan menerbitkan pengumuman resmi untuk warga yang berbeda latar budaya. Pilihan yang tepat terkait kedudukan bahasa Indonesia sebagai bahasa negara ialah ...", "options": ["Mencampurkan istilah asing yang tidak perlu pada seluruh kalimat.", "Memakai hanya bahasa daerah tanpa versi bahasa Indonesia pada dokumen resmi.", "Memakai singkatan tidak umum agar naskah lebih pendek.", "Menggunakan bahasa Indonesia baku yang jelas dan santun dalam pengumuman resmi.", "Menggunakan kalimat berbelit untuk terkesan formal."], "answer": 3, "explanation": "Prinsip yang diuji adalah memakai bahasa Indonesia yang jelas, efektif, dan santun dalam komunikasi resmi. Dalam konteks pelayanan administrasi kependudukan, tindakan tepat ialah menyusun informasi resmi berbahasa Indonesia yang mudah dipahami tanpa merendahkan bahasa daerah. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Integritas", "section": "TWK", "q": "Pada forum musyawarah RT, seorang panitia menemukan data kegiatan yang tidak sesuai fakta. Data itu memengaruhi hak penduduk lama dan pendatang. Apa tindakan paling berintegritas?", "options": ["Membiarkan data karena sudah ditandatangani atasan.", "Menghapus seluruh dokumen agar tidak menimbulkan pertanyaan.", "Memeriksa bukti, melaporkan ketidaksesuaian, dan mengusulkan koreksi sesuai prosedur.", "Mengubah angka secara diam-diam tanpa catatan perbaikan.", "Menuduh rekan lain di media sosial sebelum verifikasi."], "answer": 2, "explanation": "Prinsip yang diuji adalah bertindak jujur, transparan, dan bertanggung jawab. Dalam konteks forum musyawarah RT, tindakan tepat ialah mendokumentasikan masalah secara benar dan melaporkannya melalui prosedur. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Bela Negara", "section": "TWK", "q": "Saat penyaluran bantuan sosial, tersebar informasi palsu yang dapat memicu kepanikan di kalangan penerima dari berbagai agama. Sikap bela negara yang tepat adalah ...", "options": ["Memaksa orang yang berbeda pendapat untuk diam.", "Memeriksa informasi ke sumber tepercaya dan membantu menyebarkan klarifikasi yang benar.", "Membuat berita tandingan yang lebih menghebohkan.", "Mengabaikan semua informasi, termasuk pengumuman resmi.", "Meneruskan pesan agar semua orang segera waspada tanpa memeriksa kebenarannya."], "answer": 1, "explanation": "Prinsip yang diuji adalah berkontribusi sesuai kemampuan terhadap keamanan dan kepentingan umum. Dalam konteks penyaluran bantuan sosial, tindakan tepat ialah mengikuti langkah pencegahan yang sah dan membantu masyarakat secara terukur. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Integritas", "section": "TWK", "q": "Pada kegiatan bakti sosial, seorang panitia menemukan data kegiatan yang tidak sesuai fakta. Data itu memengaruhi hak relawan dan penerima manfaat beragam. Apa tindakan paling berintegritas?", "options": ["Mengubah angka secara diam-diam tanpa catatan perbaikan.", "Menghapus seluruh dokumen agar tidak menimbulkan pertanyaan.", "Memeriksa bukti, melaporkan ketidaksesuaian, dan mengusulkan koreksi sesuai prosedur.", "Membiarkan data karena sudah ditandatangani atasan.", "Menuduh rekan lain di media sosial sebelum verifikasi."], "answer": 2, "explanation": "Prinsip yang diuji adalah bertindak jujur, transparan, dan bertanggung jawab. Dalam konteks kegiatan bakti sosial, tindakan tepat ialah mendokumentasikan masalah secara benar dan melaporkannya melalui prosedur. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Integritas", "section": "TWK", "q": "Pada pelayanan kelurahan, seorang panitia menemukan data kegiatan yang tidak sesuai fakta. Data itu memengaruhi hak warga yang baru pindah. Apa tindakan paling berintegritas?", "options": ["Memeriksa bukti, melaporkan ketidaksesuaian, dan mengusulkan koreksi sesuai prosedur.", "Menghapus seluruh dokumen agar tidak menimbulkan pertanyaan.", "Mengubah angka secara diam-diam tanpa catatan perbaikan.", "Menuduh rekan lain di media sosial sebelum verifikasi.", "Membiarkan data karena sudah ditandatangani atasan."], "answer": 0, "explanation": "Prinsip yang diuji adalah bertindak jujur, transparan, dan bertanggung jawab. Dalam konteks pelayanan kelurahan, tindakan tepat ialah mendokumentasikan masalah secara benar dan melaporkannya melalui prosedur. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Pilar Negara", "section": "TWK", "q": "Dalam program kebersihan lingkungan, keputusan mengenai warga dari latar sosial berbeda perlu dibuat, tetapi kepentingan pihak-pihak berbeda. Penerapan nilai Pancasila yang paling tepat adalah ...", "options": ["Mewajibkan semua pihak menerima usulan pertama tanpa pembahasan.", "Menghindari musyawarah agar proses selalu cepat.", "Mengutamakan kepentingan pribadi pengurus.", "Memberikan seluruh keputusan kepada satu pihak yang paling berpengaruh.", "Bermusyawarah, mendengar semua pihak, dan memilih keputusan adil sesuai aturan."], "answer": 4, "explanation": "Prinsip yang diuji adalah mengamalkan Pancasila, UUD NRI 1945, NKRI, dan Bhinneka Tunggal Ika. Dalam konteks program kebersihan lingkungan, tindakan tepat ialah memusyawarahkan kebijakan yang adil, menghormati perbedaan, dan sesuai aturan. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Integritas", "section": "TWK", "q": "Pada rapat organisasi pemuda, seorang panitia menemukan data kegiatan yang tidak sesuai fakta. Data itu memengaruhi hak anggota dari berbagai suku. Apa tindakan paling berintegritas?", "options": ["Memeriksa bukti, melaporkan ketidaksesuaian, dan mengusulkan koreksi sesuai prosedur.", "Membiarkan data karena sudah ditandatangani atasan.", "Mengubah angka secara diam-diam tanpa catatan perbaikan.", "Menuduh rekan lain di media sosial sebelum verifikasi.", "Menghapus seluruh dokumen agar tidak menimbulkan pertanyaan."], "answer": 0, "explanation": "Prinsip yang diuji adalah bertindak jujur, transparan, dan bertanggung jawab. Dalam konteks rapat organisasi pemuda, tindakan tepat ialah mendokumentasikan masalah secara benar dan melaporkannya melalui prosedur. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Nasionalisme", "section": "TWK", "q": "Dalam penyaluran bantuan sosial, terdapat penerima dari berbagai agama. Muncul usulan yang hanya mengutamakan kelompok mayoritas. Keputusan yang paling mencerminkan nasionalisme Indonesia adalah ...", "options": ["Memberi hak berpendapat hanya kepada warga asli setempat.", "Menunda keputusan sampai semua kelompok memiliki pendapat yang sama persis.", "Meniadakan perbedaan identitas dengan melarang semua tradisi lokal.", "Mengajak semua pihak menyusun keputusan bersama yang melindungi hak setiap kelompok.", "Mengikuti keinginan kelompok terbanyak tanpa mendengar kelompok lain."], "answer": 3, "explanation": "Prinsip yang diuji adalah mengutamakan persatuan dan kesetaraan hak sebagai warga negara. Dalam konteks penyaluran bantuan sosial, tindakan tepat ialah menyusun keputusan yang inklusif berdasarkan kepentingan bersama. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Nasionalisme", "section": "TWK", "q": "Dalam pelayanan transportasi, terdapat penumpang berkebutuhan berbeda. Muncul usulan yang hanya mengutamakan kelompok mayoritas. Keputusan yang paling mencerminkan nasionalisme Indonesia adalah ...", "options": ["Meniadakan perbedaan identitas dengan melarang semua tradisi lokal.", "Menunda keputusan sampai semua kelompok memiliki pendapat yang sama persis.", "Mengajak semua pihak menyusun keputusan bersama yang melindungi hak setiap kelompok.", "Memberi hak berpendapat hanya kepada warga asli setempat.", "Mengikuti keinginan kelompok terbanyak tanpa mendengar kelompok lain."], "answer": 2, "explanation": "Prinsip yang diuji adalah mengutamakan persatuan dan kesetaraan hak sebagai warga negara. Dalam konteks pelayanan transportasi, tindakan tepat ialah menyusun keputusan yang inklusif berdasarkan kepentingan bersama. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TWK — Bahasa Negara", "section": "TWK", "q": "Petugas kegiatan bakti sosial akan menerbitkan pengumuman resmi untuk relawan dan penerima manfaat beragam. Pilihan yang tepat terkait kedudukan bahasa Indonesia sebagai bahasa negara ialah ...", "options": ["Memakai hanya bahasa daerah tanpa versi bahasa Indonesia pada dokumen resmi.", "Menggunakan kalimat berbelit untuk terkesan formal.", "Memakai singkatan tidak umum agar naskah lebih pendek.", "Mencampurkan istilah asing yang tidak perlu pada seluruh kalimat.", "Menggunakan bahasa Indonesia baku yang jelas dan santun dalam pengumuman resmi."], "answer": 4, "explanation": "Prinsip yang diuji adalah memakai bahasa Indonesia yang jelas, efektif, dan santun dalam komunikasi resmi. Dalam konteks kegiatan bakti sosial, tindakan tepat ialah menyusun informasi resmi berbahasa Indonesia yang mudah dipahami tanpa merendahkan bahasa daerah. Pilihan lain mengabaikan verifikasi, kesetaraan, kejelasan informasi, atau prosedur yang wajar.", "weights": null}, {"category": "TIU — Numerik - Soal Cerita", "section": "TIU", "q": "Toko mempunyai 180 buku. Sebanyak 28 buku terjual. Berapa buku yang masih tersedia?", "options": ["142 buku", "208 buku", "180 buku", "152 buku", "162 buku"], "answer": 3, "explanation": "Sisa persediaan = stok awal - terjual = 180 - 28 = 152 buku.", "weights": null}, {"category": "TIU — Numerik - Berhitung", "section": "TIU", "q": "Harga sebuah perlengkapan Rp280 ribu naik 25%. Berapa harga barunya (dalam ribu rupiah)?", "options": ["280", "378", "350", "364", "322"], "answer": 2, "explanation": "Kenaikan = 25% x 280 = 70 ribu. Harga baru = 280 + 70 = 350 ribu rupiah.", "weights": null}, {"category": "TIU — Numerik - Berhitung", "section": "TIU", "q": "Sebanyak 240 lembar dokumen dibagi rata kepada 5 petugas. Setiap petugas menerima berapa lembar?", "options": ["53", "43", "58", "96", "48"], "answer": 4, "explanation": "Pembagian rata berarti total dokumen dibagi jumlah petugas: 240 : 5 = 48 lembar per petugas.", "weights": null}, {"category": "TIU — Numerik - Perbandingan", "section": "TIU", "q": "Diketahui P = 30 dan Q = 30. Pernyataan perbandingan yang benar adalah ...", "options": ["Kuantitas P lebih besar daripada Q.", "Kuantitas P lebih kecil daripada Q.", "Kuantitas P sama dengan Q.", "Hubungan tidak dapat ditentukan dari informasi.", "P dan Q selalu bernilai negatif."], "answer": 2, "explanation": "Hitung langsung P = 30 dan Q = 30. Karena 30 = 30, hubungan yang benar adalah opsi tersebut.", "weights": null}, {"category": "TIU — Numerik - Deret", "section": "TIU", "q": "Tentukan angka berikutnya pada deret: 17, 19, 36, 55, 91, ...", "options": ["146", "151", "144", "148", "92"], "answer": 0, "explanation": "Mulai suku ketiga, setiap suku adalah jumlah dua suku sebelumnya. Berikutnya = 55 + 91 = 146.", "weights": null}, {"category": "TIU — Numerik - Perbandingan", "section": "TIU", "q": "Diketahui P = 88 dan Q = 66. Pernyataan perbandingan yang benar adalah ...", "options": ["Kuantitas P lebih besar daripada Q.", "Kuantitas P lebih kecil daripada Q.", "Kuantitas P sama dengan Q.", "Hubungan tidak dapat ditentukan dari informasi.", "P dan Q selalu bernilai negatif."], "answer": 0, "explanation": "Hitung langsung P = 88 dan Q = 66. Karena 88 > 66, hubungan yang benar adalah opsi tersebut.", "weights": null}, {"category": "TIU — Verbal - Analitis", "section": "TIU", "q": "Dalam antrean lima orang, Putri berada pada urutan ke-1, Tono tepat setelah Putri, dan Citra tepat setelah Tono. Citra berada pada urutan ke berapa?", "options": ["2", "4", "3", "1", "5"], "answer": 2, "explanation": "Urutan Putri = 1, maka Tono = 1+1 = 2 dan Citra = 2+1 = 3. Hubungan tepat setelah menambahkan satu posisi setiap langkah.", "weights": null}, {"category": "TIU — Numerik - Soal Cerita", "section": "TIU", "q": "Sebuah pekerjaan dapat selesai oleh 4 pekerja selama 6 hari. Dengan produktivitas sama, berapa hari diperlukan 6 pekerja?", "options": ["6 hari", "12 hari", "8 hari", "4 hari", "56 hari"], "answer": 3, "explanation": "Beban kerja tetap = 4 x 6 = 24 orang-hari. Waktu baru = 24 : 6 = 4 hari.", "weights": null}, {"category": "TIU — Verbal - Analitis", "section": "TIU", "q": "Dalam antrean lima orang, Vina berada pada urutan ke-2, Citra tepat setelah Vina, dan Gilang tepat setelah Citra. Gilang berada pada urutan ke berapa?", "options": ["4", "5", "1", "3", "2"], "answer": 0, "explanation": "Urutan Vina = 2, maka Citra = 2+1 = 3 dan Gilang = 3+1 = 4. Hubungan tepat setelah menambahkan satu posisi setiap langkah.", "weights": null}, {"category": "TIU — Figural - Pola Simbol", "section": "TIU", "q": "Perhatikan urutan simbol: ★ ⬟ ▼ ○ □ ... . Simbol apa yang tepat pada posisi berikutnya?", "options": ["◆", "●", "◇", "■", "▲"], "answer": 2, "explanation": "Pola berputar satu langkah pada siklus ▲ → ● → ■ → ◆ → ★ → ⬟ → ▼ → ○ → □ → ◇ lalu kembali ke awal. Setelah □, simbol berikutnya adalah ◇.", "weights": null}, {"category": "TIU — Verbal - Silogisme", "section": "TIU", "q": "Semua burung elang adalah burung. Sebagian burung elang mengikuti pelatihan. Simpulan yang pasti benar adalah ...", "options": ["Tidak ada burung elang yang mengikuti pelatihan.", "Semua burung mengikuti pelatihan.", "Semua burung adalah burung elang.", "Sebagian burung mengikuti pelatihan.", "Semua burung elang tidak termasuk burung."], "answer": 3, "explanation": "Karena setiap burung elang termasuk himpunan burung, anggota burung elang yang mengikuti pelatihan pasti juga anggota burung yang mengikuti pelatihan. Pernyataan lain melampaui informasi premis.", "weights": null}, {"category": "TIU — Figural - Pola Simbol", "section": "TIU", "q": "Perhatikan urutan simbol: ○ □ ◇ ▲ ● ... . Simbol apa yang tepat pada posisi berikutnya?", "options": ["◆", "★", "■", "▲", "●"], "answer": 2, "explanation": "Pola berputar satu langkah pada siklus ▲ → ● → ■ → ◆ → ★ → ⬟ → ▼ → ○ → □ → ◇ lalu kembali ke awal. Setelah ●, simbol berikutnya adalah ■.", "weights": null}, {"category": "TIU — Numerik - Deret", "section": "TIU", "q": "Tentukan angka berikutnya pada deret: 14, 18, 22, 26, 30, ...", "options": ["32", "36", "39", "31", "34"], "answer": 4, "explanation": "Setiap suku bertambah 4. Suku berikutnya = 30 + 4 = 34.", "weights": null}, {"category": "TIU — Numerik - Deret", "section": "TIU", "q": "Tentukan angka berikutnya pada deret: 50, 57, 64, 71, 78, ...", "options": ["79", "90", "83", "87", "85"], "answer": 4, "explanation": "Setiap suku bertambah 7. Suku berikutnya = 78 + 7 = 85.", "weights": null}, {"category": "TIU — Numerik - Perbandingan", "section": "TIU", "q": "Diketahui P = 84 dan Q = 84. Pernyataan perbandingan yang benar adalah ...", "options": ["Kuantitas P lebih besar daripada Q.", "Kuantitas P lebih kecil daripada Q.", "Kuantitas P sama dengan Q.", "Hubungan tidak dapat ditentukan dari informasi.", "P dan Q selalu bernilai negatif."], "answer": 2, "explanation": "Hitung langsung P = 84 dan Q = 84. Karena 84 = 84, hubungan yang benar adalah opsi tersebut.", "weights": null}, {"category": "TIU — Verbal - Silogisme", "section": "TIU", "q": "Semua panitia inti termasuk panitia. Tidak satu pun panitia boleh masuk ruang X. Simpulan yang valid adalah ...", "options": ["Tidak ada panitia di luar kelompok panitia inti.", "Tidak satu pun panitia inti boleh masuk ruang X.", "Hanya panitia inti yang dilarang masuk ruang X.", "Sebagian panitia inti boleh masuk ruang X.", "Semua panitia merupakan panitia inti."], "answer": 1, "explanation": "Himpunan panitia inti berada di dalam panitia. Larangan yang berlaku untuk seluruh panitia juga berlaku untuk seluruh panitia inti. Premis tidak menyatakan kebalikannya.", "weights": null}, {"category": "TIU — Verbal - Analitis", "section": "TIU", "q": "Dalam antrean lima orang, Sinta berada pada urutan ke-3, Ayu tepat setelah Sinta, dan Eka tepat setelah Ayu. Eka berada pada urutan ke berapa?", "options": ["3", "5", "2", "4", "1"], "answer": 1, "explanation": "Urutan Sinta = 3, maka Ayu = 3+1 = 4 dan Eka = 4+1 = 5. Hubungan tepat setelah menambahkan satu posisi setiap langkah.", "weights": null}, {"category": "TIU — Verbal - Analogi", "section": "TIU", "q": "Hubungan OKSIGEN : PERNAPASAN paling setara dengan hubungan ...", "options": ["Bahan bakar : lampu", "Bahan bakar : meja", "Bahan bakar : jadwal", "Bahan bakar : cuaca", "BAHAN BAKAR : PEMBAKARAN"], "answer": 4, "explanation": "Hubungan pada pasangan awal adalah unsur pendukung proses. Pasangan bahan bakar : pembakaran mempertahankan jenis hubungan yang sama, sedangkan opsi lainnya tidak.", "weights": null}, {"category": "TIU — Numerik - Deret", "section": "TIU", "q": "Tentukan angka berikutnya pada deret: 29, 116, 464, 1856, 7424, ...", "options": ["7425", "29696", "29698", "29701", "29694"], "answer": 1, "explanation": "Setiap suku dikalikan 4. Berikutnya = 7424 x 4 = 29696.", "weights": null}, {"category": "TIU — Numerik - Berhitung", "section": "TIU", "q": "Sebanyak 360 lembar dokumen dibagi rata kepada 5 petugas. Setiap petugas menerima berapa lembar?", "options": ["67", "144", "72", "77", "82"], "answer": 2, "explanation": "Pembagian rata berarti total dokumen dibagi jumlah petugas: 360 : 5 = 72 lembar per petugas.", "weights": null}, {"category": "TIU — Figural - Pola Simbol", "section": "TIU", "q": "Simbol berikut disusun dengan aturan perubahan tetap: ◆ ⬟ ○ ◇ ● ... . Pilih simbol kelanjutannya.", "options": ["◆", "■", "●", "▲", "★"], "answer": 0, "explanation": "Indeks simbol melompat dua langkah pada siklus bentuk ▲ → ● → ■ → ◆ → ★ → ⬟ → ▼ → ○ → □ → ◇. Kelanjutan sesudah ● ialah ◆.", "weights": null}, {"category": "TIU — Verbal - Analogi", "section": "TIU", "q": "Hubungan LENSA : KAMERA paling setara dengan hubungan ...", "options": ["MIKROFON : PEREKAM SUARA", "Mikrofon : cuaca", "Mikrofon : jadwal", "Mikrofon : lampu", "Mikrofon : meja"], "answer": 0, "explanation": "Hubungan pada pasangan awal adalah komponen alat dan perangkat. Pasangan mikrofon : perekam suara mempertahankan jenis hubungan yang sama, sedangkan opsi lainnya tidak.", "weights": null}, {"category": "TIU — Numerik - Perbandingan", "section": "TIU", "q": "Diketahui P = 52 dan Q = 39. Pernyataan perbandingan yang benar adalah ...", "options": ["Kuantitas P lebih besar daripada Q.", "Kuantitas P lebih kecil daripada Q.", "Kuantitas P sama dengan Q.", "Hubungan tidak dapat ditentukan dari informasi.", "P dan Q selalu bernilai negatif."], "answer": 0, "explanation": "Hitung langsung P = 52 dan Q = 39. Karena 52 > 39, hubungan yang benar adalah opsi tersebut.", "weights": null}, {"category": "TIU — Figural - Pola Simbol", "section": "TIU", "q": "Urutan gambar sederhana: ○ ○ □ □ ◇ ... . Simbol apa yang melengkapi pola?", "options": ["◇", "◆", "▲", "●", "■"], "answer": 0, "explanation": "Setiap simbol muncul dua kali sebelum berpindah ke bentuk berikutnya. Karena ◇ baru muncul sekali, simbol selanjutnya tetap ◇.", "weights": null}, {"category": "TIU — Numerik - Perbandingan", "section": "TIU", "q": "Diketahui P = 50 dan Q = 125. Pernyataan perbandingan yang benar adalah ...", "options": ["Kuantitas P lebih besar daripada Q.", "Kuantitas P lebih kecil daripada Q.", "Kuantitas P sama dengan Q.", "Hubungan tidak dapat ditentukan dari informasi.", "P dan Q selalu bernilai negatif."], "answer": 1, "explanation": "Hitung langsung P = 50 dan Q = 125. Karena 50 < 125, hubungan yang benar adalah opsi tersebut.", "weights": null}, {"category": "TIU — Numerik - Berhitung", "section": "TIU", "q": "Sebuah lahan persegi panjang panjangnya 42 m dan lebarnya 23 m. Berapa kelilingnya?", "options": ["65", "107", "130", "966", "176"], "answer": 2, "explanation": "Keliling persegi panjang = 2 x (panjang + lebar) = 2 x (42 + 23) = 130 meter.", "weights": null}, {"category": "TIU — Numerik - Soal Cerita", "section": "TIU", "q": "Kendaraan menempuh perjalanan dengan kecepatan tetap 90 km/jam selama 4 jam. Berapa jarak tempuhnya?", "options": ["270 km", "94 km", "450 km", "540 km", "360 km"], "answer": 4, "explanation": "Jarak = kecepatan x waktu = 90 x 4 = 360 km.", "weights": null}, {"category": "TIU — Numerik - Berhitung", "section": "TIU", "q": "Sebuah lahan persegi panjang panjangnya 26 m dan lebarnya 15 m. Berapa kelilingnya?", "options": ["390", "67", "82", "112", "41"], "answer": 2, "explanation": "Keliling persegi panjang = 2 x (panjang + lebar) = 2 x (26 + 15) = 82 meter.", "weights": null}, {"category": "TIU — Verbal - Silogisme", "section": "TIU", "q": "Semua peserta pelatihan adalah peserta. Sebagian peserta pelatihan mengikuti pelatihan. Simpulan yang pasti benar adalah ...", "options": ["Semua peserta pelatihan tidak termasuk peserta.", "Semua peserta adalah peserta pelatihan.", "Tidak ada peserta pelatihan yang mengikuti pelatihan.", "Semua peserta mengikuti pelatihan.", "Sebagian peserta mengikuti pelatihan."], "answer": 4, "explanation": "Karena setiap peserta pelatihan termasuk himpunan peserta, anggota peserta pelatihan yang mengikuti pelatihan pasti juga anggota peserta yang mengikuti pelatihan. Pernyataan lain melampaui informasi premis.", "weights": null}, {"category": "TIU — Figural - Pola Simbol", "section": "TIU", "q": "Urutan gambar sederhana: ▲ ▲ ● ● ■ ... . Simbol apa yang melengkapi pola?", "options": ["▲", "◆", "■", "★", "●"], "answer": 2, "explanation": "Setiap simbol muncul dua kali sebelum berpindah ke bentuk berikutnya. Karena ■ baru muncul sekali, simbol selanjutnya tetap ■.", "weights": null}, {"category": "TIU — Verbal - Analitis", "section": "TIU", "q": "Dalam antrean lima orang, Hana berada pada urutan ke-2, Karin tepat setelah Hana, dan Oki tepat setelah Karin. Oki berada pada urutan ke berapa?", "options": ["2", "5", "4", "3", "1"], "answer": 2, "explanation": "Urutan Hana = 2, maka Karin = 2+1 = 3 dan Oki = 3+1 = 4. Hubungan tepat setelah menambahkan satu posisi setiap langkah.", "weights": null}, {"category": "TIU — Verbal - Analogi", "section": "TIU", "q": "Hubungan BIBLIOGRAFI : BUKU paling setara dengan hubungan ...", "options": ["Daftar pustaka : meja", "Daftar pustaka : jadwal", "DAFTAR PUSTAKA : KARYA ILMIAH", "Daftar pustaka : lampu", "Daftar pustaka : cuaca"], "answer": 2, "explanation": "Hubungan pada pasangan awal adalah bagian dokumen yang menyebut rujukan. Pasangan daftar pustaka : karya ilmiah mempertahankan jenis hubungan yang sama, sedangkan opsi lainnya tidak.", "weights": null}, {"category": "TIU — Numerik - Deret", "section": "TIU", "q": "Tentukan angka berikutnya pada deret: 21, 23, 44, 67, 111, ...", "options": ["180", "183", "112", "176", "178"], "answer": 4, "explanation": "Mulai suku ketiga, setiap suku adalah jumlah dua suku sebelumnya. Berikutnya = 67 + 111 = 178.", "weights": null}, {"category": "TIU — Verbal - Analogi", "section": "TIU", "q": "Hubungan REM : KENDARAAN paling setara dengan hubungan ...", "options": ["Jangkar : cuaca", "JANGKAR : KAPAL", "Jangkar : jadwal", "Jangkar : meja", "Jangkar : lampu"], "answer": 1, "explanation": "Hubungan pada pasangan awal adalah alat untuk menahan laju/gerak. Pasangan jangkar : kapal mempertahankan jenis hubungan yang sama, sedangkan opsi lainnya tidak.", "weights": null}, {"category": "TIU — Numerik - Soal Cerita", "section": "TIU", "q": "Sebuah pekerjaan dapat selesai oleh 16 pekerja selama 18 hari. Dengan produktivitas sama, berapa hari diperlukan 18 pekerja?", "options": ["16 hari", "20 hari", "56 hari", "18 hari", "36 hari"], "answer": 0, "explanation": "Beban kerja tetap = 16 x 18 = 288 orang-hari. Waktu baru = 288 : 18 = 16 hari.", "weights": null}, {"category": "TIU — Verbal - Silogisme", "section": "TIU", "q": "Semua buku elektronik termasuk buku. Tidak satu pun buku boleh masuk ruang X. Simpulan yang valid adalah ...", "options": ["Tidak satu pun buku elektronik boleh masuk ruang X.", "Tidak ada buku di luar kelompok buku elektronik.", "Sebagian buku elektronik boleh masuk ruang X.", "Hanya buku elektronik yang dilarang masuk ruang X.", "Semua buku merupakan buku elektronik."], "answer": 0, "explanation": "Himpunan buku elektronik berada di dalam buku. Larangan yang berlaku untuk seluruh buku juga berlaku untuk seluruh buku elektronik. Premis tidak menyatakan kebalikannya.", "weights": null}, {"category": "TIU — Verbal - Analogi", "section": "TIU", "q": "Hubungan PETA : WILAYAH paling setara dengan hubungan ...", "options": ["Diagram : cuaca", "Diagram : lampu", "Diagram : jadwal", "Diagram : meja", "DIAGRAM : DATA"], "answer": 4, "explanation": "Hubungan pada pasangan awal adalah representasi visual objek. Pasangan diagram : data mempertahankan jenis hubungan yang sama, sedangkan opsi lainnya tidak.", "weights": null}, {"category": "TIU — Verbal - Analitis", "section": "TIU", "q": "Dalam antrean lima orang, Tono berada pada urutan ke-1, Bima tepat setelah Tono, dan Farah tepat setelah Bima. Farah berada pada urutan ke berapa?", "options": ["3", "2", "4", "5", "1"], "answer": 0, "explanation": "Urutan Tono = 1, maka Bima = 1+1 = 2 dan Farah = 2+1 = 3. Hubungan tepat setelah menambahkan satu posisi setiap langkah.", "weights": null}, {"category": "TIU — Verbal - Silogisme", "section": "TIU", "q": "Semua mawar termasuk tanaman. Tidak satu pun tanaman boleh masuk ruang X. Simpulan yang valid adalah ...", "options": ["Tidak satu pun mawar boleh masuk ruang X.", "Semua tanaman merupakan mawar.", "Hanya mawar yang dilarang masuk ruang X.", "Sebagian mawar boleh masuk ruang X.", "Tidak ada tanaman di luar kelompok mawar."], "answer": 0, "explanation": "Himpunan mawar berada di dalam tanaman. Larangan yang berlaku untuk seluruh tanaman juga berlaku untuk seluruh mawar. Premis tidak menyatakan kebalikannya.", "weights": null}, {"category": "TIU — Numerik - Soal Cerita", "section": "TIU", "q": "Kendaraan menempuh perjalanan dengan kecepatan tetap 45 km/jam selama 3 jam. Berapa jarak tempuhnya?", "options": ["135 km", "180 km", "90 km", "225 km", "48 km"], "answer": 0, "explanation": "Jarak = kecepatan x waktu = 45 x 3 = 135 km.", "weights": null}, {"category": "TKP — Antiradikalisme", "section": "TKP", "q": "Anda bertugas di kantor desa. Saat evaluasi mingguan Rekan mengajak menyebarkan konten yang membenarkan kekerasan terhadap warga. Apa tindakan Anda yang PALING tepat?", "options": ["Membalas dengan ancaman kekerasan", "Membagikan konten tanpa komentar", "Menyimpan untuk memamerkan kepada orang lain", "Mengajak orang lain mengikuti tindakan tersebut", "Menolak penyebaran, mengingatkan prinsip nonkekerasan, dan menggunakan mekanisme pelaporan yang tepat"], "answer": 4, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi antiradikalisme: menolak penyebaran, mengingatkan prinsip nonkekerasan, dan menggunakan mekanisme pelaporan yang tepat. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [2, 4, 3, 1, 5]}, {"category": "TKP — Profesionalisme", "section": "TKP", "q": "Anda bertugas di pusat layanan kesehatan. Pada awal jam kerja Seorang rekan meminta Anda menandatangani dokumen yang belum Anda periksa. Apa tindakan Anda yang PALING tepat?", "options": ["Memeriksa dasar dan kelengkapan dokumen sebelum menandatangani sesuai kewenangan", "Meminta orang lain memalsukan tanda tangan", "Menandatangani lalu membaca dokumennya nanti", "Mengabaikan prosedur karena sedang terburu-buru", "Menandatangani karena percaya sepenuhnya pada rekan"], "answer": 0, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi profesionalisme: memeriksa dasar dan kelengkapan dokumen sebelum menandatangani sesuai kewenangan. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [5, 3, 2, 1, 4]}, {"category": "TKP — Pelayanan publik", "section": "TKP", "q": "Anda bertugas di posko kesehatan. Ketika kegiatan sedang berlangsung Pengunjung lanjut usia kesulitan memahami formulir layanan. Apa tindakan Anda yang PALING tepat?", "options": ["Menunjukkan tempat duduk lalu meninggalkannya", "Membantu menjelaskan tiap bagian dengan sopan tanpa mengambil alih keputusan pribadi", "Mengisi jawaban asal agar cepat selesai", "Memintanya kembali bersama keluarga tanpa mengecek bantuan yang tersedia", "Menolak karena formulir adalah tanggung jawab pengunjung"], "answer": 1, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi pelayanan publik: membantu menjelaskan tiap bagian dengan sopan tanpa mengambil alih keputusan pribadi. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [4, 5, 2, 3, 1]}, {"category": "TKP — Teknologi informasi", "section": "TKP", "q": "Anda bertugas di kantor desa. Saat evaluasi mingguan Ditemukan tautan mencurigakan yang mengatasnamakan sistem kantor. Apa tindakan Anda yang PALING tepat?", "options": ["Mengabaikan peringatan setelah akun berhasil diakses", "Mengunggah tautan dan data akun ke media sosial", "Tidak membuka tautan, memverifikasi melalui kanal resmi, dan melaporkan indikasi phishing", "Memasukkan sandi untuk mengecek keaslian", "Meneruskan tautan agar rekan menilai sendiri"], "answer": 2, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi teknologi informasi: tidak membuka tautan, memverifikasi melalui kanal resmi, dan melaporkan indikasi phishing. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [1, 2, 5, 3, 4]}, {"category": "TKP — Jejaring kerja", "section": "TKP", "q": "Anda bertugas di tim pelayanan pajak. Saat evaluasi mingguan Dua unit memiliki jadwal yang bertabrakan untuk proyek bersama. Apa tindakan Anda yang PALING tepat?", "options": ["Melanjutkan jadwal sendiri tanpa koordinasi", "Menunggu salah satu unit membatalkan kegiatan", "Menyalahkan unit lain dalam grup bersama", "Menghubungi kedua unit, menyepakati prioritas, dan mendokumentasikan jadwal bersama", "Mengirim pengumuman sepihak setelah jadwal dipilih"], "answer": 3, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi jejaring kerja: menghubungi kedua unit, menyepakati prioritas, dan mendokumentasikan jadwal bersama. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [2, 3, 1, 5, 4]}, {"category": "TKP — Pelayanan publik", "section": "TKP", "q": "Anda bertugas di kantor pelayanan terpadu. Ketika jumlah pengunjung meningkat Pengunjung lanjut usia kesulitan memahami formulir layanan. Apa tindakan Anda yang PALING tepat?", "options": ["Memintanya kembali bersama keluarga tanpa mengecek bantuan yang tersedia", "Menunjukkan tempat duduk lalu meninggalkannya", "Membantu menjelaskan tiap bagian dengan sopan tanpa mengambil alih keputusan pribadi", "Menolak karena formulir adalah tanggung jawab pengunjung", "Mengisi jawaban asal agar cepat selesai"], "answer": 2, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi pelayanan publik: membantu menjelaskan tiap bagian dengan sopan tanpa mengambil alih keputusan pribadi. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [3, 4, 5, 1, 2]}, {"category": "TKP — Profesionalisme", "section": "TKP", "q": "Anda bertugas di unit perpustakaan digital. Ketika kegiatan sedang berlangsung Tenggat pekerjaan mendekat sementara ditemukan kekeliruan pada data laporan. Apa tindakan Anda yang PALING tepat?", "options": ["Menyembunyikan kesalahan dan berharap tidak diperiksa", "Mengumpulkan laporan salah agar tampak tepat waktu", "Memverifikasi kesalahan, mengomunikasikan risiko, dan memperbaiki dengan prioritas jelas", "Menyalahkan anggota lain tanpa bukti", "Mengubah sumber data tanpa catatan"], "answer": 2, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi profesionalisme: memverifikasi kesalahan, mengomunikasikan risiko, dan memperbaiki dengan prioritas jelas. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [3, 4, 5, 1, 2]}, {"category": "TKP — Antiradikalisme", "section": "TKP", "q": "Anda bertugas di pusat pengaduan warga. Menjelang pergantian sif Beredar ajakan membenci kelompok masyarakat karena identitasnya. Apa tindakan Anda yang PALING tepat?", "options": ["Meneruskan ajakan agar banyak orang mengetahui", "Membenarkan diskriminasi karena berbeda pandangan", "Menolak ujaran kebencian, mengedepankan dialog damai, dan melapor jika ada ancaman nyata melalui saluran resmi", "Ikut mengejek kelompok tersebut untuk diterima teman", "Melakukan pembalasan kepada penyebar tanpa prosedur"], "answer": 2, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi antiradikalisme: menolak ujaran kebencian, mengedepankan dialog damai, dan melapor jika ada ancaman nyata melalui saluran resmi. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [4, 1, 5, 3, 2]}, {"category": "TKP — Teknologi informasi", "section": "TKP", "q": "Anda bertugas di kantor pelayanan terpadu. Ketika jumlah pengunjung meningkat File berisi data pribadi pengguna harus dikirim kepada mitra resmi. Apa tindakan Anda yang PALING tepat?", "options": ["Mengunggah dokumen ke tautan publik tanpa izin", "Memeriksa dasar akses, menggunakan kanal aman, dan membatasi data seperlunya", "Mengirim seluruh basis data lewat grup terbuka", "Menyertakan data sensitif yang tidak relevan", "Meminjam akun publik untuk mempercepat pengiriman"], "answer": 1, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi teknologi informasi: memeriksa dasar akses, menggunakan kanal aman, dan membatasi data seperlunya. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [2, 5, 4, 3, 1]}, {"category": "TKP — Antiradikalisme", "section": "TKP", "q": "Anda bertugas di unit administrasi kampus. Menjelang pergantian sif Rekan mengajak menyebarkan konten yang membenarkan kekerasan terhadap warga. Apa tindakan Anda yang PALING tepat?", "options": ["Menolak penyebaran, mengingatkan prinsip nonkekerasan, dan menggunakan mekanisme pelaporan yang tepat", "Membalas dengan ancaman kekerasan", "Membagikan konten tanpa komentar", "Menyimpan untuk memamerkan kepada orang lain", "Mengajak orang lain mengikuti tindakan tersebut"], "answer": 0, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi antiradikalisme: menolak penyebaran, mengingatkan prinsip nonkekerasan, dan menggunakan mekanisme pelaporan yang tepat. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [5, 2, 4, 3, 1]}, {"category": "TKP — Jejaring kerja", "section": "TKP", "q": "Anda bertugas di pusat layanan kesehatan. Pada awal jam kerja Informasi penting tidak sampai kepada salah satu anggota tim lintas unit. Apa tindakan Anda yang PALING tepat?", "options": ["Menganggap anggota itu kurang aktif tanpa bertanya", "Menyampaikan informasi hanya saat diminta", "Menyerahkan seluruh komunikasi kepada satu orang tanpa cadangan", "Mengevaluasi kanal komunikasi dan menetapkan pembaruan rutin yang dapat diakses semua anggota", "Mengeluarkan anggota tersebut dari tim"], "answer": 3, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi jejaring kerja: mengevaluasi kanal komunikasi dan menetapkan pembaruan rutin yang dapat diakses semua anggota. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [2, 4, 3, 5, 1]}, {"category": "TKP — Sosial budaya", "section": "TKP", "q": "Anda bertugas di forum kerja lintas budaya. Saat evaluasi mingguan Peserta kegiatan memiliki kebiasaan bahasa dan adat yang berbeda. Apa tindakan Anda yang PALING tepat?", "options": ["Menghindari interaksi dengan peserta yang berbeda", "Memilih kebiasaan kelompok mayoritas untuk semua", "Meminta kelompok minoritas tidak menunjukkan identitas budaya", "Menyediakan komunikasi inklusif, mendengar kebutuhan peserta, dan menyepakati aturan saling menghormati", "Menggunakan stereotip untuk mengatur pembagian peran"], "answer": 3, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi sosial budaya: menyediakan komunikasi inklusif, mendengar kebutuhan peserta, dan menyepakati aturan saling menghormati. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [2, 4, 3, 5, 1]}, {"category": "TKP — Antiradikalisme", "section": "TKP", "q": "Anda bertugas di unit bantuan sosial. Ketika jumlah pengunjung meningkat Beredar ajakan membenci kelompok masyarakat karena identitasnya. Apa tindakan Anda yang PALING tepat?", "options": ["Menolak ujaran kebencian, mengedepankan dialog damai, dan melapor jika ada ancaman nyata melalui saluran resmi", "Ikut mengejek kelompok tersebut untuk diterima teman", "Meneruskan ajakan agar banyak orang mengetahui", "Melakukan pembalasan kepada penyebar tanpa prosedur", "Membenarkan diskriminasi karena berbeda pandangan"], "answer": 0, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi antiradikalisme: menolak ujaran kebencian, mengedepankan dialog damai, dan melapor jika ada ancaman nyata melalui saluran resmi. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [5, 3, 4, 2, 1]}, {"category": "TKP — Pelayanan publik", "section": "TKP", "q": "Anda bertugas di forum diskusi warga. Pada periode pelaporan Seorang pengguna layanan menyampaikan keluhan karena informasi persyaratan tidak jelas. Apa tindakan Anda yang PALING tepat?", "options": ["Memberi tanggapan singkat tanpa memeriksa masalah", "Mengabaikan keluhan hingga jam pelayanan berakhir", "Mengalihkan ke unit lain tanpa penjelasan", "Meminta pengguna mencari sendiri di internet", "Menjelaskan syarat dengan bahasa sederhana, mengecek kebutuhan, dan membantu melalui alur resmi"], "answer": 4, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi pelayanan publik: menjelaskan syarat dengan bahasa sederhana, mengecek kebutuhan, dan membantu melalui alur resmi. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [4, 1, 2, 3, 5]}, {"category": "TKP — Pelayanan publik", "section": "TKP", "q": "Anda bertugas di layanan sertifikasi. Pada awal jam kerja Pengunjung lanjut usia kesulitan memahami formulir layanan. Apa tindakan Anda yang PALING tepat?", "options": ["Menolak karena formulir adalah tanggung jawab pengunjung", "Mengisi jawaban asal agar cepat selesai", "Membantu menjelaskan tiap bagian dengan sopan tanpa mengambil alih keputusan pribadi", "Menunjukkan tempat duduk lalu meninggalkannya", "Memintanya kembali bersama keluarga tanpa mengecek bantuan yang tersedia"], "answer": 2, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi pelayanan publik: membantu menjelaskan tiap bagian dengan sopan tanpa mengambil alih keputusan pribadi. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [1, 2, 5, 4, 3]}, {"category": "TKP — Teknologi informasi", "section": "TKP", "q": "Anda bertugas di layanan bantuan daring. Saat layanan dilakukan secara daring Ditemukan tautan mencurigakan yang mengatasnamakan sistem kantor. Apa tindakan Anda yang PALING tepat?", "options": ["Tidak membuka tautan, memverifikasi melalui kanal resmi, dan melaporkan indikasi phishing", "Memasukkan sandi untuk mengecek keaslian", "Mengunggah tautan dan data akun ke media sosial", "Mengabaikan peringatan setelah akun berhasil diakses", "Meneruskan tautan agar rekan menilai sendiri"], "answer": 0, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi teknologi informasi: tidak membuka tautan, memverifikasi melalui kanal resmi, dan melaporkan indikasi phishing. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [5, 3, 2, 1, 4]}, {"category": "TKP — Jejaring kerja", "section": "TKP", "q": "Anda bertugas di kantor program UMKM. Pada awal jam kerja Rekan dari instansi lain menawarkan kolaborasi tetapi tujuannya belum jelas. Apa tindakan Anda yang PALING tepat?", "options": ["Menggali tujuan, membahas manfaat dan peran, kemudian menyepakati tindak lanjut tertulis", "Menyetujui kolaborasi tanpa memahami konsekuensinya", "Membagikan seluruh data internal sebagai tanda percaya", "Menolak karena bukan rekan satu kantor", "Membiarkan pesan tanpa balasan sama sekali"], "answer": 0, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi jejaring kerja: menggali tujuan, membahas manfaat dan peran, kemudian menyepakati tindak lanjut tertulis. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [5, 4, 3, 2, 1]}, {"category": "TKP — Sosial budaya", "section": "TKP", "q": "Anda bertugas di pelayanan rumah sakit. Ketika jumlah pengunjung meningkat Muncul kesalahpahaman karena ungkapan yang dianggap kurang sopan oleh sebagian peserta. Apa tindakan Anda yang PALING tepat?", "options": ["Membiarkan perselisihan terus meningkat", "Mengumumkan konflik di media sosial", "Meminta satu kelompok selalu mengalah tanpa diskusi", "Langsung memutuskan siapa yang salah tanpa mendengar kedua pihak", "Mengklarifikasi maksud dengan tenang dan memfasilitasi dialog yang menghormati perbedaan"], "answer": 4, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi sosial budaya: mengklarifikasi maksud dengan tenang dan memfasilitasi dialog yang menghormati perbedaan. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [1, 3, 2, 4, 5]}, {"category": "TKP — Jejaring kerja", "section": "TKP", "q": "Anda bertugas di kantor layanan lingkungan. Saat evaluasi mingguan Rekan dari instansi lain menawarkan kolaborasi tetapi tujuannya belum jelas. Apa tindakan Anda yang PALING tepat?", "options": ["Menyetujui kolaborasi tanpa memahami konsekuensinya", "Menggali tujuan, membahas manfaat dan peran, kemudian menyepakati tindak lanjut tertulis", "Membiarkan pesan tanpa balasan sama sekali", "Membagikan seluruh data internal sebagai tanda percaya", "Menolak karena bukan rekan satu kantor"], "answer": 1, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi jejaring kerja: menggali tujuan, membahas manfaat dan peran, kemudian menyepakati tindak lanjut tertulis. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [4, 5, 1, 3, 2]}, {"category": "TKP — Pelayanan publik", "section": "TKP", "q": "Anda bertugas di layanan bantuan daring. Saat layanan dilakukan secara daring Antrean bertambah karena salah satu sistem layanan melambat. Apa tindakan Anda yang PALING tepat?", "options": ["Menutup loket tanpa pemberitahuan", "Mendahulukan orang yang dikenal", "Menyalahkan pengguna di depan antrean", "Memberi informasi waktu secara jujur, mengatur antrean adil, dan menghubungi petugas teknis", "Menyampaikan bahwa semua harus sabar tanpa langkah lain"], "answer": 3, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi pelayanan publik: memberi informasi waktu secara jujur, mengatur antrean adil, dan menghubungi petugas teknis. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [2, 3, 1, 5, 4]}, {"category": "TKP — Profesionalisme", "section": "TKP", "q": "Anda bertugas di kantor desa. Saat evaluasi mingguan Atasan memberikan tugas baru ketika pekerjaan lama belum selesai. Apa tindakan Anda yang PALING tepat?", "options": ["Mengorbankan mutu pekerjaan lama tanpa komunikasi", "Menjelaskan beban kerja, meminta prioritas, dan mengatur rencana penyelesaian yang realistis", "Menerima semua tugas tanpa memeriksa kapasitas", "Meminta rekan menanggung seluruh pekerjaan tanpa diskusi", "Menolak tugas baru tanpa alasan"], "answer": 1, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi profesionalisme: menjelaskan beban kerja, meminta prioritas, dan mengatur rencana penyelesaian yang realistis. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [2, 5, 4, 1, 3]}, {"category": "TKP — Pelayanan publik", "section": "TKP", "q": "Anda bertugas di unit pengelola data. Setelah rapat koordinasi Seorang pengguna layanan menyampaikan keluhan karena informasi persyaratan tidak jelas. Apa tindakan Anda yang PALING tepat?", "options": ["Menjelaskan syarat dengan bahasa sederhana, mengecek kebutuhan, dan membantu melalui alur resmi", "Mengalihkan ke unit lain tanpa penjelasan", "Mengabaikan keluhan hingga jam pelayanan berakhir", "Memberi tanggapan singkat tanpa memeriksa masalah", "Meminta pengguna mencari sendiri di internet"], "answer": 0, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi pelayanan publik: menjelaskan syarat dengan bahasa sederhana, mengecek kebutuhan, dan membantu melalui alur resmi. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [5, 2, 1, 4, 3]}, {"category": "TKP — Antiradikalisme", "section": "TKP", "q": "Anda bertugas di kantor pelayanan terpadu. Ketika jumlah pengunjung meningkat Diskusi kelompok memanas setelah muncul pendapat yang tidak toleran. Apa tindakan Anda yang PALING tepat?", "options": ["Mengarahkan diskusi pada fakta, penghormatan hak, dan penyelesaian damai", "Mengeluarkan semua peserta yang berbeda pandangan tanpa dialog", "Menertawakan identitas pihak yang diserang", "Membiarkan ancaman verbal berlanjut", "Mengancam peserta yang memicu perdebatan"], "answer": 0, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi antiradikalisme: mengarahkan diskusi pada fakta, penghormatan hak, dan penyelesaian damai. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [5, 2, 3, 4, 1]}, {"category": "TKP — Teknologi informasi", "section": "TKP", "q": "Anda bertugas di pusat layanan kesehatan. Pada awal jam kerja File berisi data pribadi pengguna harus dikirim kepada mitra resmi. Apa tindakan Anda yang PALING tepat?", "options": ["Menyertakan data sensitif yang tidak relevan", "Mengirim seluruh basis data lewat grup terbuka", "Meminjam akun publik untuk mempercepat pengiriman", "Mengunggah dokumen ke tautan publik tanpa izin", "Memeriksa dasar akses, menggunakan kanal aman, dan membatasi data seperlunya"], "answer": 4, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi teknologi informasi: memeriksa dasar akses, menggunakan kanal aman, dan membatasi data seperlunya. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [3, 4, 1, 2, 5]}, {"category": "TKP — Jejaring kerja", "section": "TKP", "q": "Anda bertugas di tim kegiatan relawan. Setelah rapat koordinasi Rekan dari instansi lain menawarkan kolaborasi tetapi tujuannya belum jelas. Apa tindakan Anda yang PALING tepat?", "options": ["Menggali tujuan, membahas manfaat dan peran, kemudian menyepakati tindak lanjut tertulis", "Menyetujui kolaborasi tanpa memahami konsekuensinya", "Menolak karena bukan rekan satu kantor", "Membagikan seluruh data internal sebagai tanda percaya", "Membiarkan pesan tanpa balasan sama sekali"], "answer": 0, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi jejaring kerja: menggali tujuan, membahas manfaat dan peran, kemudian menyepakati tindak lanjut tertulis. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [5, 4, 2, 3, 1]}, {"category": "TKP — Jejaring kerja", "section": "TKP", "q": "Anda bertugas di loket perizinan. Pada awal jam kerja Dua unit memiliki jadwal yang bertabrakan untuk proyek bersama. Apa tindakan Anda yang PALING tepat?", "options": ["Menghubungi kedua unit, menyepakati prioritas, dan mendokumentasikan jadwal bersama", "Menunggu salah satu unit membatalkan kegiatan", "Melanjutkan jadwal sendiri tanpa koordinasi", "Menyalahkan unit lain dalam grup bersama", "Mengirim pengumuman sepihak setelah jadwal dipilih"], "answer": 0, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi jejaring kerja: menghubungi kedua unit, menyepakati prioritas, dan mendokumentasikan jadwal bersama. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [5, 3, 2, 1, 4]}, {"category": "TKP — Antiradikalisme", "section": "TKP", "q": "Anda bertugas di pelayanan kependudukan. Pada periode pelaporan Rekan mengajak menyebarkan konten yang membenarkan kekerasan terhadap warga. Apa tindakan Anda yang PALING tepat?", "options": ["Membagikan konten tanpa komentar", "Mengajak orang lain mengikuti tindakan tersebut", "Menyimpan untuk memamerkan kepada orang lain", "Membalas dengan ancaman kekerasan", "Menolak penyebaran, mengingatkan prinsip nonkekerasan, dan menggunakan mekanisme pelaporan yang tepat"], "answer": 4, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi antiradikalisme: menolak penyebaran, mengingatkan prinsip nonkekerasan, dan menggunakan mekanisme pelaporan yang tepat. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [4, 1, 3, 2, 5]}, {"category": "TKP — Sosial budaya", "section": "TKP", "q": "Anda bertugas di tim publikasi kegiatan. Pada awal jam kerja Peserta kegiatan memiliki kebiasaan bahasa dan adat yang berbeda. Apa tindakan Anda yang PALING tepat?", "options": ["Memilih kebiasaan kelompok mayoritas untuk semua", "Meminta kelompok minoritas tidak menunjukkan identitas budaya", "Menyediakan komunikasi inklusif, mendengar kebutuhan peserta, dan menyepakati aturan saling menghormati", "Menggunakan stereotip untuk mengatur pembagian peran", "Menghindari interaksi dengan peserta yang berbeda"], "answer": 2, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi sosial budaya: menyediakan komunikasi inklusif, mendengar kebutuhan peserta, dan menyepakati aturan saling menghormati. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [4, 3, 5, 1, 2]}, {"category": "TKP — Teknologi informasi", "section": "TKP", "q": "Anda bertugas di tim pelayanan pajak. Saat evaluasi mingguan Seorang rekan meminta kata sandi akun kerja agar dapat menyelesaikan tugas cepat. Apa tindakan Anda yang PALING tepat?", "options": ["Meminjamkan akun tanpa mencatat aktivitas", "Meminta rekan memakai akun orang lain", "Menempelkan kata sandi di meja bersama", "Mengirim kata sandi lewat pesan pribadi", "Menolak berbagi kata sandi dan menawarkan akses resmi sesuai kewenangan"], "answer": 4, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi teknologi informasi: menolak berbagi kata sandi dan menawarkan akses resmi sesuai kewenangan. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [2, 1, 3, 4, 5]}, {"category": "TKP — Teknologi informasi", "section": "TKP", "q": "Anda bertugas di unit informasi sekolah. Pada awal jam kerja Ditemukan tautan mencurigakan yang mengatasnamakan sistem kantor. Apa tindakan Anda yang PALING tepat?", "options": ["Mengabaikan peringatan setelah akun berhasil diakses", "Tidak membuka tautan, memverifikasi melalui kanal resmi, dan melaporkan indikasi phishing", "Meneruskan tautan agar rekan menilai sendiri", "Mengunggah tautan dan data akun ke media sosial", "Memasukkan sandi untuk mengecek keaslian"], "answer": 1, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi teknologi informasi: tidak membuka tautan, memverifikasi melalui kanal resmi, dan melaporkan indikasi phishing. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [1, 5, 4, 2, 3]}, {"category": "TKP — Profesionalisme", "section": "TKP", "q": "Anda bertugas di pelayanan kependudukan. Pada periode pelaporan Atasan memberikan tugas baru ketika pekerjaan lama belum selesai. Apa tindakan Anda yang PALING tepat?", "options": ["Meminta rekan menanggung seluruh pekerjaan tanpa diskusi", "Menjelaskan beban kerja, meminta prioritas, dan mengatur rencana penyelesaian yang realistis", "Menolak tugas baru tanpa alasan", "Mengorbankan mutu pekerjaan lama tanpa komunikasi", "Menerima semua tugas tanpa memeriksa kapasitas"], "answer": 1, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi profesionalisme: menjelaskan beban kerja, meminta prioritas, dan mengatur rencana penyelesaian yang realistis. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [1, 5, 3, 2, 4]}, {"category": "TKP — Sosial budaya", "section": "TKP", "q": "Anda bertugas di tim kegiatan relawan. Setelah rapat koordinasi Muncul kesalahpahaman karena ungkapan yang dianggap kurang sopan oleh sebagian peserta. Apa tindakan Anda yang PALING tepat?", "options": ["Mengklarifikasi maksud dengan tenang dan memfasilitasi dialog yang menghormati perbedaan", "Langsung memutuskan siapa yang salah tanpa mendengar kedua pihak", "Mengumumkan konflik di media sosial", "Meminta satu kelompok selalu mengalah tanpa diskusi", "Membiarkan perselisihan terus meningkat"], "answer": 0, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi sosial budaya: mengklarifikasi maksud dengan tenang dan memfasilitasi dialog yang menghormati perbedaan. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [5, 4, 3, 2, 1]}, {"category": "TKP — Profesionalisme", "section": "TKP", "q": "Anda bertugas di forum diskusi warga. Pada periode pelaporan Tenggat pekerjaan mendekat sementara ditemukan kekeliruan pada data laporan. Apa tindakan Anda yang PALING tepat?", "options": ["Mengumpulkan laporan salah agar tampak tepat waktu", "Menyalahkan anggota lain tanpa bukti", "Memverifikasi kesalahan, mengomunikasikan risiko, dan memperbaiki dengan prioritas jelas", "Menyembunyikan kesalahan dan berharap tidak diperiksa", "Mengubah sumber data tanpa catatan"], "answer": 2, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi profesionalisme: memverifikasi kesalahan, mengomunikasikan risiko, dan memperbaiki dengan prioritas jelas. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [4, 1, 5, 3, 2]}, {"category": "TKP — Teknologi informasi", "section": "TKP", "q": "Anda bertugas di forum diskusi warga. Pada periode pelaporan Seorang rekan meminta kata sandi akun kerja agar dapat menyelesaikan tugas cepat. Apa tindakan Anda yang PALING tepat?", "options": ["Mengirim kata sandi lewat pesan pribadi", "Menolak berbagi kata sandi dan menawarkan akses resmi sesuai kewenangan", "Meminjamkan akun tanpa mencatat aktivitas", "Menempelkan kata sandi di meja bersama", "Meminta rekan memakai akun orang lain"], "answer": 1, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi teknologi informasi: menolak berbagi kata sandi dan menawarkan akses resmi sesuai kewenangan. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [4, 5, 2, 3, 1]}, {"category": "TKP — Sosial budaya", "section": "TKP", "q": "Anda bertugas di pusat layanan kesehatan. Pada awal jam kerja Warga dari kelompok berbeda mengajukan kebutuhan yang tampak bertentangan. Apa tindakan Anda yang PALING tepat?", "options": ["Memenuhi kelompok yang paling keras bersuara", "Memetakan kebutuhan secara objektif lalu mengajak wakil kelompok menyusun pilihan adil", "Meminta setiap kelompok berjalan sendiri tanpa koordinasi", "Membandingkan budaya mana yang lebih baik", "Meniadakan seluruh program agar tidak ada protes"], "answer": 1, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi sosial budaya: memetakan kebutuhan secara objektif lalu mengajak wakil kelompok menyusun pilihan adil. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [4, 5, 3, 2, 1]}, {"category": "TKP — Jejaring kerja", "section": "TKP", "q": "Anda bertugas di unit penanganan keluhan. Saat layanan dilakukan secara daring Informasi penting tidak sampai kepada salah satu anggota tim lintas unit. Apa tindakan Anda yang PALING tepat?", "options": ["Menyerahkan seluruh komunikasi kepada satu orang tanpa cadangan", "Menganggap anggota itu kurang aktif tanpa bertanya", "Mengevaluasi kanal komunikasi dan menetapkan pembaruan rutin yang dapat diakses semua anggota", "Mengeluarkan anggota tersebut dari tim", "Menyampaikan informasi hanya saat diminta"], "answer": 2, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi jejaring kerja: mengevaluasi kanal komunikasi dan menetapkan pembaruan rutin yang dapat diakses semua anggota. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [3, 2, 5, 1, 4]}, {"category": "TKP — Jejaring kerja", "section": "TKP", "q": "Anda bertugas di forum diskusi warga. Pada periode pelaporan Dua unit memiliki jadwal yang bertabrakan untuk proyek bersama. Apa tindakan Anda yang PALING tepat?", "options": ["Menghubungi kedua unit, menyepakati prioritas, dan mendokumentasikan jadwal bersama", "Menyalahkan unit lain dalam grup bersama", "Mengirim pengumuman sepihak setelah jadwal dipilih", "Melanjutkan jadwal sendiri tanpa koordinasi", "Menunggu salah satu unit membatalkan kegiatan"], "answer": 0, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi jejaring kerja: menghubungi kedua unit, menyepakati prioritas, dan mendokumentasikan jadwal bersama. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [5, 1, 4, 2, 3]}, {"category": "TKP — Sosial budaya", "section": "TKP", "q": "Anda bertugas di kantor pelayanan terpadu. Ketika jumlah pengunjung meningkat Warga dari kelompok berbeda mengajukan kebutuhan yang tampak bertentangan. Apa tindakan Anda yang PALING tepat?", "options": ["Memenuhi kelompok yang paling keras bersuara", "Membandingkan budaya mana yang lebih baik", "Meminta setiap kelompok berjalan sendiri tanpa koordinasi", "Memetakan kebutuhan secara objektif lalu mengajak wakil kelompok menyusun pilihan adil", "Meniadakan seluruh program agar tidak ada protes"], "answer": 3, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi sosial budaya: memetakan kebutuhan secara objektif lalu mengajak wakil kelompok menyusun pilihan adil. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [4, 2, 3, 5, 1]}, {"category": "TKP — Sosial budaya", "section": "TKP", "q": "Anda bertugas di unit penanganan keluhan. Saat layanan dilakukan secara daring Warga dari kelompok berbeda mengajukan kebutuhan yang tampak bertentangan. Apa tindakan Anda yang PALING tepat?", "options": ["Memetakan kebutuhan secara objektif lalu mengajak wakil kelompok menyusun pilihan adil", "Memenuhi kelompok yang paling keras bersuara", "Meminta setiap kelompok berjalan sendiri tanpa koordinasi", "Meniadakan seluruh program agar tidak ada protes", "Membandingkan budaya mana yang lebih baik"], "answer": 0, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi sosial budaya: memetakan kebutuhan secara objektif lalu mengajak wakil kelompok menyusun pilihan adil. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [5, 4, 3, 1, 2]}, {"category": "TKP — Profesionalisme", "section": "TKP", "q": "Anda bertugas di unit penanganan keluhan. Saat layanan dilakukan secara daring Seorang rekan meminta Anda menandatangani dokumen yang belum Anda periksa. Apa tindakan Anda yang PALING tepat?", "options": ["Meminta orang lain memalsukan tanda tangan", "Menandatangani karena percaya sepenuhnya pada rekan", "Memeriksa dasar dan kelengkapan dokumen sebelum menandatangani sesuai kewenangan", "Mengabaikan prosedur karena sedang terburu-buru", "Menandatangani lalu membaca dokumennya nanti"], "answer": 2, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi profesionalisme: memeriksa dasar dan kelengkapan dokumen sebelum menandatangani sesuai kewenangan. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [3, 4, 5, 1, 2]}, {"category": "TKP — Antiradikalisme", "section": "TKP", "q": "Anda bertugas di organisasi masyarakat. Setelah rapat koordinasi Diskusi kelompok memanas setelah muncul pendapat yang tidak toleran. Apa tindakan Anda yang PALING tepat?", "options": ["Mengancam peserta yang memicu perdebatan", "Mengeluarkan semua peserta yang berbeda pandangan tanpa dialog", "Mengarahkan diskusi pada fakta, penghormatan hak, dan penyelesaian damai", "Membiarkan ancaman verbal berlanjut", "Menertawakan identitas pihak yang diserang"], "answer": 2, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi antiradikalisme: mengarahkan diskusi pada fakta, penghormatan hak, dan penyelesaian damai. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [1, 2, 5, 4, 3]}, {"category": "TKP — Pelayanan publik", "section": "TKP", "q": "Anda bertugas di tim dokumentasi. Menjelang pergantian sif Pengunjung lanjut usia kesulitan memahami formulir layanan. Apa tindakan Anda yang PALING tepat?", "options": ["Membantu menjelaskan tiap bagian dengan sopan tanpa mengambil alih keputusan pribadi", "Mengisi jawaban asal agar cepat selesai", "Menolak karena formulir adalah tanggung jawab pengunjung", "Menunjukkan tempat duduk lalu meninggalkannya", "Memintanya kembali bersama keluarga tanpa mengecek bantuan yang tersedia"], "answer": 0, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi pelayanan publik: membantu menjelaskan tiap bagian dengan sopan tanpa mengambil alih keputusan pribadi. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [5, 2, 1, 4, 3]}, {"category": "TKP — Pelayanan publik", "section": "TKP", "q": "Anda bertugas di unit administrasi kampus. Menjelang pergantian sif Antrean bertambah karena salah satu sistem layanan melambat. Apa tindakan Anda yang PALING tepat?", "options": ["Menyalahkan pengguna di depan antrean", "Mendahulukan orang yang dikenal", "Memberi informasi waktu secara jujur, mengatur antrean adil, dan menghubungi petugas teknis", "Menyampaikan bahwa semua harus sabar tanpa langkah lain", "Menutup loket tanpa pemberitahuan"], "answer": 2, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi pelayanan publik: memberi informasi waktu secara jujur, mengatur antrean adil, dan menghubungi petugas teknis. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [1, 3, 5, 4, 2]}, {"category": "TKP — Sosial budaya", "section": "TKP", "q": "Anda bertugas di unit bantuan sosial. Ketika jumlah pengunjung meningkat Peserta kegiatan memiliki kebiasaan bahasa dan adat yang berbeda. Apa tindakan Anda yang PALING tepat?", "options": ["Menghindari interaksi dengan peserta yang berbeda", "Meminta kelompok minoritas tidak menunjukkan identitas budaya", "Menggunakan stereotip untuk mengatur pembagian peran", "Memilih kebiasaan kelompok mayoritas untuk semua", "Menyediakan komunikasi inklusif, mendengar kebutuhan peserta, dan menyepakati aturan saling menghormati"], "answer": 4, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi sosial budaya: menyediakan komunikasi inklusif, mendengar kebutuhan peserta, dan menyepakati aturan saling menghormati. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [2, 3, 1, 4, 5]}, {"category": "TKP — Profesionalisme", "section": "TKP", "q": "Anda bertugas di pusat pengaduan warga. Menjelang pergantian sif Tenggat pekerjaan mendekat sementara ditemukan kekeliruan pada data laporan. Apa tindakan Anda yang PALING tepat?", "options": ["Memverifikasi kesalahan, mengomunikasikan risiko, dan memperbaiki dengan prioritas jelas", "Mengubah sumber data tanpa catatan", "Menyalahkan anggota lain tanpa bukti", "Menyembunyikan kesalahan dan berharap tidak diperiksa", "Mengumpulkan laporan salah agar tampak tepat waktu"], "answer": 0, "explanation": "Pilihan bernilai 5 adalah tindakan yang paling menunjukkan kompetensi profesionalisme: memverifikasi kesalahan, mengomunikasikan risiko, dan memperbaiki dengan prioritas jelas. Pilihan bernilai 4 hanya menyelesaikan sebagian persoalan, sedangkan nilai 3, 2, dan 1 makin mengabaikan kebutuhan, koordinasi, atau prinsip pelayanan yang bertanggung jawab. Bobot ini merupakan simulasi pedagogis, bukan kunci resmi BKN.", "weights": [5, 2, 1, 3, 4]}];
+
+    // STATE UJIAN
+    let currentIdx = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let doubtFlags = new Array(questions.length).fill(false);
+    let totalSeconds = 110 * 60; // 110 menit
+    let timerInterval = null;
+    let examActive = false;
+    let examFinished = false;
+    let violations = 0;
+    const MAX_VIOLATIONS = 3;
+    let studentName = "";
+    let startTime = null;
+    let lastViolationTimestamp = 0;
+    let finalSummaryData = null;
+
+    function toggleStartButton() {
+      const val = document.getElementById("student-name").value.trim();
+      if (val) {
+        document.getElementById("name-warning").classList.add("hidden");
+      }
+    }
+
+    function requestFullScreenMode() {
+      const elem = document.documentElement;
+      if (!document.fullscreenElement) {
+        if (elem.requestFullscreen) {
+          elem.requestFullscreen().catch(() => {});
+        } else if (elem.webkitRequestFullscreen) {
+          elem.webkitRequestFullscreen();
+        }
+      }
+    }
+
+    function startExam() {
+      const nameInput = document.getElementById("student-name").value.trim();
+      if (!nameInput) {
+        document.getElementById("name-warning").classList.remove("hidden");
+        document.getElementById("student-name").focus();
+        return;
+      }
+
+      studentName = nameInput;
+      document.getElementById("display-student-name").textContent = studentName;
+
+      requestFullScreenMode();
+
+      document.getElementById("start-screen").classList.add("hidden");
+      document.getElementById("exam-screen").classList.remove("hidden");
+      const statusBar = document.getElementById("exam-status-bar");
+      statusBar.classList.remove("hidden");
+      statusBar.classList.add("flex");
+
+      examActive = true;
+      startTime = new Date();
+
+      renderQuestion();
+      renderNavGrid();
+      updateTimerUI();
+      startTimer();
+    }
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        if (!examActive) return;
+        totalSeconds = Math.max(0, Math.ceil((startTime.getTime()+110*60000-Date.now())/1000));
+        if (totalSeconds <= 0) {
+          totalSeconds = 0;
+          updateTimerUI();
+          finishExam(false);
+          return;
+        }
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const mins = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
+      const secs = String(totalSeconds % 60).padStart(2, "0");
+      document.getElementById("timer-display").textContent = `${mins}:${secs}`;
+    }
+
+    function renderQuestion() {
+      const item = questions[currentIdx];
+      document.getElementById("q-number-badge").textContent = `Soal No. ${currentIdx + 1} / ${questions.length}`;
+      document.getElementById("q-category-badge").textContent = item.category;
+      document.getElementById("question-text").textContent = item.q;
+
+      const letters = ["A", "B", "C", "D", "E"];
+      const container = document.getElementById("options-container");
+
+      container.innerHTML = item.options.map((opt, idx) => {
+        const isSelected = userAnswers[currentIdx] === idx;
+        return `
+          <button
+            type="button"
+            onclick="selectOption(${idx})"
+            class="w-full text-left p-4 rounded-2xl border-2 transition flex items-center gap-3.5 cursor-pointer ${
+              isSelected
+                ? "border-brandBlue bg-blue-50/70 text-brandBlue font-bold shadow-sm"
+                : "border-slate-200 hover:border-brandOrange/60 hover:bg-orange-50/30 text-slate-700 font-medium"
+            }"
+          >
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 ${
+              isSelected ? "bg-brandBlue text-white" : "bg-slate-100 text-slate-600"
+            }">
+              ${letters[idx]}
+            </span>
+            <span class="text-sm sm:text-base">${opt}</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("btn-prev").disabled = currentIdx === 0;
+      document.getElementById("btn-next").textContent =
+        currentIdx === questions.length - 1 ? "Selesai Ujian ✓" : "Selanjutnya →";
+    }
+
+    function selectOption(optIdx) {
+      userAnswers[currentIdx] = optIdx;
+      renderQuestion();
+      renderNavGrid();
+    }
+
+    function toggleDoubt() {
+      doubtFlags[currentIdx] = !doubtFlags[currentIdx];
+      renderNavGrid();
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+        renderNavGrid();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIdx < questions.length - 1) {
+        currentIdx++;
+        renderQuestion();
+        renderNavGrid();
+      } else {
+        confirmFinish();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      currentIdx = idx;
+      renderQuestion();
+      renderNavGrid();
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById("nav-grid");
+      const answeredTotal = userAnswers.filter(a => a !== null).length;
+      document.getElementById("answered-count").textContent = `${answeredTotal}/${questions.length} Terjawab`;
+
+      grid.innerHTML = questions.map((_, idx) => {
+        const isCurrent = idx === currentIdx;
+        const isDoubt = doubtFlags[idx];
+        const isAnswered = userAnswers[idx] !== null;
+
+        let colorClass = "bg-slate-100 text-slate-600 border-slate-200";
+        if (isDoubt) {
+          colorClass = "bg-brandOrange text-white border-brandOrange";
+        } else if (isAnswered) {
+          colorClass = "bg-brandBlue text-white border-brandBlue";
+        }
+
+        const ringClass = isCurrent ? "ring-2 ring-offset-2 ring-brandOrange" : "";
+
+        return `
+          <button
+            type="button"
+            onclick="jumpToQuestion(${idx})"
+            class="h-10 rounded-xl border text-xs font-extrabold transition cursor-pointer ${colorClass} ${ringClass}"
+          >
+            ${idx + 1}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function confirmFinish() {
+      const unanswered = userAnswers.filter(a => a === null).length;
+      const msg = unanswered > 0
+        ? `Masih ada ${unanswered} soal yang belum dijawab. Yakin ingin mengakhiri dan mengumpulkan ujian sekarang?`
+        : "Semua soal sudah terjawab. Kumpulkan jawaban sekarang?";
+      if (confirm(msg)) {
+        finishExam(false);
+      }
+    }
+
+    // DETEKSI KELUAR CHROME / PINDAH TAB / KELUAR FULLSCREEN
+    function triggerViolation(reasonText) {
+      if (!examActive || examFinished) return;
+
+      const now = Date.now();
+      if (!document.getElementById("violation-modal").classList.contains("hidden") || now - lastViolationTimestamp < 1200) return; // cegah double-trigger bersamaan
+      lastViolationTimestamp = now;
+
+      violations++;
+      document.getElementById("violation-badge").textContent = `${violations} / ${MAX_VIOLATIONS}`;
+
+      if (violations >= MAX_VIOLATIONS) {
+        // 3x keluar -> otomatis exit dan selesaikan ujian
+        document.getElementById("violation-modal").classList.add("hidden");
+        finishExam(true);
+      } else {
+        document.getElementById("modal-violation-count").textContent = violations;
+        document.getElementById("violation-message").textContent =
+          `${reasonText} Jika mencapai 3 kali pelanggaran, ujian akan otomatis dihentikan (exit).`;
+        const modal = document.getElementById("violation-modal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+    }
+
+    function acknowledgeViolation() {
+      const modal = document.getElementById("violation-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      requestFullScreenMode();
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && examActive && !examFinished) {
+        triggerViolation("Kamu terdeteksi berpindah tab atau meminimalkan browser Chrome.");
+      }
+    });
+
+    window.addEventListener("blur", () => {
+      if (examActive && !examFinished) {
+        triggerViolation("Jendela ujian kehilangan fokus (membuka jendela/aplikasi lain).");
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && examActive && !examFinished) {
+        triggerViolation("Kamu keluar dari mode Layar Penuh (Fullscreen).");
+      }
+    });
+
+    // SELESAI UJIAN & ANALISIS HASIL
+    function finishExam(forcedExit) {
+      if (examFinished) return;
+      examFinished = true;
+      examActive = false;
+      clearInterval(timerInterval);
+
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+
+      document.getElementById("exam-screen").classList.add("hidden");
+      document.getElementById("exam-status-bar").classList.add("hidden");
+      document.getElementById("violation-modal").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+
+      if (forcedExit) {
+        document.getElementById("terminated-banner").classList.remove("hidden");
+      }
+
+      // Hitung skor keseluruhan & per kategori
+      let correctCount = 0;
+      let wrongCount = 0;
+      let emptyCount = 0;
+
+      const stats = {};
+      let points = 0;
+      const sections = {TWK:0,TIU:0,TKP:0};
+
+      questions.forEach((item, idx) => {
+        const uAns = userAnswers[idx];
+        const s = stats[item.category] ||= {total:0,correct:0,wrongOrEmpty:0,points:0};
+        const p = uAns === null ? 0 : item.weights ? item.weights[uAns] : uAns === item.answer ? 5 : 0;
+        points += p; sections[item.section] += p; s.points += p; s.total++;
+
+        if (uAns === null) {
+          emptyCount++;
+          stats[item.category].wrongOrEmpty++;
+        } else if (uAns === item.answer) {
+          correctCount++;
+          stats[item.category].correct++;
+        } else {
+          wrongCount++;
+          stats[item.category].wrongOrEmpty++;
+        }
+      });
+
+      const finalScore = points;
+      const elapsedSec = Math.max(1, Math.floor((new Date() - startTime) / 1000));
+      const elapsedMin = Math.floor(elapsedSec / 60);
+      const elapsedRemSec = elapsedSec % 60;
+
+      document.getElementById("res-name").textContent = studentName;
+      document.getElementById("res-meta").textContent =
+        `Durasi Pengerjaan: ${elapsedMin} menit ${elapsedRemSec} detik • Pelanggaran Layar: ${violations}x`;
+      document.getElementById("res-score").textContent = finalScore;
+      document.getElementById("res-correct").textContent = correctCount;
+      document.getElementById("res-wrong").textContent = wrongCount;
+      document.getElementById("res-empty").textContent = emptyCount;
+
+      finalSummaryData = {
+        nama: studentName,
+        skor: finalScore,
+        benar: correctCount,
+        total: questions.length,
+        pelanggaran: violations,
+        sections
+      };
+
+      // Render Tabel Kemampuan
+      const tbody = document.getElementById("ability-table-body");
+      tbody.innerHTML = Object.keys(stats).map(cat => {
+        const s = stats[cat];
+        const acc = Math.round((s.points / (s.total * 5)) * 100);
+        let badge = "";
+        if (acc >= 85) {
+          badge = `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Sangat Menguasai</span>`;
+        } else if (acc >= 65) {
+          badge = `<span class="px-2.5 py-1 rounded-full bg-blue-100 text-brandBlue text-xs font-extrabold">Cukup Baik</span>`;
+        } else {
+          badge = `<span class="px-2.5 py-1 rounded-full bg-orange-100 text-brandOrange-dark text-xs font-extrabold">Perlu Latihan Lagi</span>`;
+        }
+
+        return `
+          <tr>
+            <td class="py-3.5 px-4 font-extrabold text-brandBlue">${cat}</td>
+            <td class="py-3.5 px-4 text-center font-semibold">${s.total}</td>
+            <td class="py-3.5 px-4 text-center font-extrabold text-emerald-600">${s.correct}</td>
+            <td class="py-3.5 px-4 text-center font-extrabold text-rose-600">${s.wrongOrEmpty}</td>
+            <td class="py-3.5 px-4 text-center font-extrabold text-slate-800">${acc}%</td>
+            <td class="py-3.5 px-4">${badge}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("res-meta").textContent += ` • TWK: ${sections.TWK} • TIU: ${sections.TIU} • TKP: ${sections.TKP}`;
+      renderReview("all");
+    }
+
+    function renderReview(mode) {
+      const btnAll = document.getElementById("filter-all");
+      const btnWrong = document.getElementById("filter-wrong");
+
+      if (mode === "all") {
+        btnAll.className = "px-3.5 py-2 rounded-xl bg-brandBlue text-white text-xs font-extrabold cursor-pointer";
+        btnWrong.className = "px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-700 text-xs font-extrabold cursor-pointer";
+      } else {
+        btnWrong.className = "px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold cursor-pointer";
+        btnAll.className = "px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-brandBlue text-xs font-extrabold cursor-pointer";
+      }
+
+      const letters = ["A", "B", "C", "D", "E"];
+      const reviewList = document.getElementById("review-list");
+
+      const itemsToRender = questions
+        .map((item, idx) => ({ item, idx, uAns: userAnswers[idx] }))
+        .filter(entry => mode === "all" || entry.uAns !== entry.item.answer);
+
+      if (itemsToRender.length === 0) {
+        reviewList.innerHTML = `<div class="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-bold text-center">Luar biasa! Semua jawaban optimal.</div>`;
+        return;
+      }
+
+      reviewList.innerHTML = itemsToRender.map(({ item, idx, uAns }) => {
+        const isCorrect = uAns === item.answer;
+        const isEmpty = uAns === null;
+
+        const statusBadge = isCorrect
+          ? `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">✓ Optimal</span>`
+          : isEmpty
+          ? `<span class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-extrabold">• Tidak Dijawab</span>`
+          : `<span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">Belum optimal</span>`;
+
+        const userText = isEmpty
+          ? `<span class="text-slate-500 italic">Tidak memilih jawaban</span>`
+          : `<span class="${isCorrect ? "text-emerald-700" : "text-rose-700"} font-bold">${letters[uAns]}. ${item.options[uAns]}</span>`;
+
+        const keyText = `<span class="text-brandBlue font-extrabold">${letters[item.answer]}. ${item.options[item.answer]}</span>`;
+
+        return `
+          <div class="p-5 sm:p-6 rounded-2xl border ${isCorrect ? "border-slate-200 bg-white" : "border-rose-200 bg-rose-50/120"} space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-brandBlue text-white text-xs font-extrabold">No. ${idx + 1}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-orange-100 text-brandOrange-dark text-xs font-bold">${item.category}</span>
+              </div>
+              ${statusBadge}
+            </div>
+
+            <p class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed">${item.q}</p>
+
+            <div class="grid sm:grid-cols-2 gap-2.5 text-xs sm:text-sm bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+              <div>Jawaban Kamu: ${userText}</div>
+              <div>Jawaban terbaik: ${keyText}</div>
+            </div>
+
+            <div class="text-xs sm:text-sm text-slate-700 bg-blue-50/60 border-l-4 border-brandOrange p-3.5 rounded-r-xl leading-relaxed">
+              <strong class="text-brandBlue">Pembahasan:</strong> ${item.explanation} ${item.weights ? `<br>Bobot opsi: ${item.weights.map((w,i)=>letters[i]+": "+w).join(" • ")} | Poin kamu: ${uAns===null?0:item.weights[uAns]}/5` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function sendResultToWA() {
+      if (!finalSummaryData) return;
+      const d = finalSummaryData;
+      const text = `Halo Kak, saya *${d.nama}* telah menyelesaikan Evaluasi 02 — TKD.\nSkor: ${d.skor}/${questions.length*5}\nTWK: ${d.sections.TWK}\nTIU: ${d.sections.TIU}\nTKP: ${d.sections.TKP}\nJawaban optimal: ${d.benar}/${d.total}\nPelanggaran: ${d.pelanggaran}x`;
+      window.open(`https://wa.me/6289525084045?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    }
+  </script>
+</body>
+</html>

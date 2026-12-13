@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Evaluasi 03 — TKD (TWK, TIU, TKP) | Utama Future Academy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+          colors: {
+            brandBlue: {
+              DEFAULT: '#0F3D7A',
+              light: '#1B56A3',
+              dark: '#09264E',
+            },
+            brandOrange: {
+              DEFAULT: '#F97316',
+              light: '#FB923C',
+              dark: '#C2410C',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brandOrange selection:text-white min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-brandBlue flex items-center justify-center text-white font-extrabold text-sm shadow-sm">
+          UFA
+        </div>
+        <div>
+          <span class="block text-sm font-extrabold text-brandBlue leading-none">UTAMA FUTURE ACADEMY</span>
+          <span class="block text-[11px] font-bold text-brandOrange mt-0.5">Simulasi CAT — Evaluasi 03 — TKD (TWK, TIU, TKP)</span>
+        </div>
+      </div>
+
+      <div id="exam-status-bar" class="hidden items-center gap-3 sm:gap-5">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-lg bg-orange-50 border border-orange-200 text-brandOrange-dark text-xs font-bold">
+          <span>Pelanggaran:</span>
+          <span id="violation-badge" class="font-extrabold">0 / 3</span>
+        </div>
+        <div class="px-3.5 py-1.5 rounded-xl bg-brandBlue text-white text-xs sm:text-sm font-extrabold tracking-wider flex items-center gap-2 shadow-sm">
+          <span>⏱</span>
+          <span id="timer-display">110:00</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HALAMAN AWAL (INPUT NAMA & INSTRUKSI) -->
+  <section id="start-screen" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="bg-white max-w-2xl w-full rounded-3xl border border-slate-200 shadow-lg overflow-hidden">
+      <div class="bg-brandBlue p-6 sm:p-8 text-white relative overflow-hidden">
+        <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-brandOrange/20 pointer-events-none"></div>
+        <span class="inline-block px-3 py-1 rounded-full bg-brandOrange text-white text-xs font-extrabold uppercase tracking-wider">
+          120 Soal • 110 Menit • Focus Lock
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold mt-3">
+          Tes Evaluasi 03 — TKD (TWK, TIU, TKP)
+        </h1>
+        <p class="text-blue-100 text-xs sm:text-sm mt-1.5 leading-relaxed">
+          35 soal TWK, 40 soal TIU, 45 soal TKP. TWK/TIU: benar 5, salah/kosong 0. TKP: bobot 1–5, kosong 0. Bobot simulasi pedagogis, bukan kunci resmi BKN.
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="bg-orange-50/80 border border-orange-200 rounded-2xl p-4 space-y-2 text-xs sm:text-sm text-slate-700">
+          <p class="font-extrabold text-brandOrange-dark flex items-center gap-1.5">
+            <span>⚠️ Aturan Pengawasan Layar (Wajib Dibaca):</span>
+          </p>
+          <ul class="list-disc pl-5 space-y-1 text-slate-600">
+            <li>Ujian akan otomatis masuk ke <strong>Mode Layar Penuh (Fullscreen)</strong>.</li>
+            <li>Dilarang pindah tab, membuka aplikasi lain, atau keluar dari jendela browser selama ujian berlangsung.</li>
+            <li>Jika terdeteksi keluar jendela/tab sebanyak <strong>3 kali</strong>, sesi ujian otomatis dihentikan (exit) dan jawaban langsung dikumpulkan.</li>
+          </ul>
+        </div>
+
+        <div>
+          <label for="student-name" class="block text-xs font-extrabold uppercase tracking-wider text-brandBlue mb-2">
+            Nama Lengkap Peserta <span class="text-brandOrange">*</span>
+          </label>
+          <input
+            type="text"
+            id="student-name"
+            placeholder="Ketik nama lengkap kamu di sini..."
+            oninput="toggleStartButton()"
+            onkeydown="if(event.key==='Enter' && this.value.trim()) startExam()"
+            class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-brandBlue focus:outline-none text-sm font-semibold text-slate-800 transition"
+          />
+          <p id="name-warning" class="hidden text-xs font-semibold text-rose-600 mt-1.5">
+            Silakan isi nama lengkap terlebih dahulu sebelum memulai ujian.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+          <a href="index.html" class="sm:w-1/3 py-3.5 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-50 text-sm font-bold text-center transition">
+            ← Kembali
+          </a>
+          <button
+            type="button"
+            id="btn-start"
+            onclick="startExam()"
+            class="sm:w-2/3 py-3.5 rounded-xl bg-brandOrange hover:bg-brandOrange-dark text-white text-sm font-extrabold shadow-md transition cursor-pointer"
+          >
+            Mulai Ujian (Fullscreen) →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. HALAMAN UJIAN AKTIF -->
+  <section id="exam-screen" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid lg:grid-cols-12 gap-6 items-start">
+      <!-- AREA SOAL -->
+      <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col justify-between min-h-[430px]">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span id="q-number-badge" class="px-3 py-1 rounded-lg bg-brandBlue text-white text-xs font-extrabold">
+                Soal No. 1 / 120
+              </span>
+              <span id="q-category-badge" class="px-3 py-1 rounded-lg bg-orange-100 text-brandOrange-dark text-xs font-bold">
+                Hitung Campuran
+              </span>
+            </div>
+            <span class="text-xs font-semibold text-slate-400">Peserta: <strong id="display-student-name" class="text-slate-700"></strong></span>
+          </div>
+
+          <div id="question-text" class="mt-6 text-base sm:text-lg font-bold text-slate-800 leading-relaxed">
+            <!-- Teks soal dirender via JS -->
+          </div>
+
+          <div id="options-container" class="mt-6 space-y-3">
+            <!-- Opsi A-E dirender via JS -->
+          </div>
+        </div>
+
+        <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            id="btn-prev"
+            onclick="prevQuestion()"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs sm:text-sm font-bold disabled:opacity-40 cursor-pointer"
+          >
+            ← Sebelumnya
+          </button>
+
+          <button
+            type="button"
+            id="btn-doubt"
+            onclick="toggleDoubt()"
+            class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs sm:text-sm font-bold cursor-pointer"
+          >
+            ⚑ Ragu-Ragu
+          </button>
+
+          <button
+            type="button"
+            id="btn-next"
+            onclick="nextQuestion()"
+            class="px-5 py-2.5 rounded-xl bg-brandBlue hover:bg-brandBlue-light text-white text-xs sm:text-sm font-extrabold cursor-pointer"
+          >
+            Selanjutnya →
+          </button>
+        </div>
+      </div>
+
+      <!-- NAVIGASI NOMOR SOAL -->
+      <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-sm font-extrabold text-brandBlue uppercase tracking-wider">Navigasi Nomor</h2>
+          <span id="answered-count" class="text-xs font-bold text-slate-500">0/120 Terjawab</span>
+        </div>
+
+        <div id="nav-grid" class="grid grid-cols-5 gap-2">
+          <!-- Tombol 1-20 dirender via JS -->
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-[11px] font-semibold text-slate-600">
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-brandBlue inline-block"></span> Terjawab
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-brandOrange inline-block"></span> Ragu
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300 inline-block"></span> Kosong
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="confirmFinish()"
+          class="mt-6 w-full py-3 rounded-xl bg-brandOrange hover:bg-brandOrange-dark text-white text-sm font-extrabold shadow transition cursor-pointer"
+        >
+          Selesai & Kumpulkan Jawaban
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. HALAMAN HASIL, TABEL KEMAMPUAN & REVIU SOAL -->
+  <section id="result-screen" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <!-- RINGKASAN SKOR -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+      <div id="terminated-banner" class="hidden bg-rose-600 text-white px-6 py-3 text-xs sm:text-sm font-extrabold text-center">
+        ⚠️ Sesi ujian dihentikan otomatis (EXIT) karena terdeteksi keluar dari jendela ujian sebanyak 3 kali!
+      </div>
+
+      <div class="bg-brandBlue text-white p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <span class="px-3 py-1 rounded-full bg-brandOrange text-white text-xs font-extrabold uppercase">Laporan Evaluasi Selesai</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold mt-3" id="res-name">Nama Peserta</h1>
+          <p class="text-blue-200 text-xs sm:text-sm mt-1" id="res-meta">Waktu Pengerjaan: - • Pelanggaran Tab: 0x</p>
+        </div>
+
+        <div class="flex items-center gap-4 bg-white/10 border border-white/15 rounded-2xl px-6 py-4">
+          <div class="text-center">
+            <span class="block text-[11px] uppercase tracking-wider text-blue-200 font-bold">Skor / 600</span>
+            <span id="res-score" class="text-4xl font-extrabold text-brandOrange-light">0</span>
+          </div>
+          <div class="h-10 w-px bg-white/20"></div>
+          <div class="text-xs space-y-1">
+            <div>Optimal: <strong id="res-correct" class="text-emerald-300">0</strong></div>
+            <div>Belum optimal: <strong id="res-wrong" class="text-rose-300">0</strong></div>
+            <div>Kosong: <strong id="res-empty" class="text-slate-300">0</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABEL ANALISIS KEMAMPUAN PER MATERI -->
+      <div class="p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-brandBlue">Tabel Analisis Kemampuan per Sub-Materi</h2>
+            <p class="text-xs text-slate-500">Pemetaan penguasaan setiap submateri berdasarkan poin yang diperoleh.</p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-brandBlue font-extrabold border-b border-slate-200">
+                <th class="py-3.5 px-4">Kategori Materi</th>
+                <th class="py-3.5 px-4 text-center">Jumlah Soal</th>
+                <th class="py-3.5 px-4 text-center">Optimal</th>
+                <th class="py-3.5 px-4 text-center">Belum optimal / Kosong</th>
+                <th class="py-3.5 px-4 text-center">Poin (%)</th>
+                <th class="py-3.5 px-4">Predikat Kemampuan</th>
+              </tr>
+            </thead>
+            <tbody id="ability-table-body" class="divide-y divide-slate-200 bg-white">
+              <!-- Diisi via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- TOMBOL AKSI -->
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button
+            type="button"
+            onclick="sendResultToWA()"
+            class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer"
+          >
+            📲 Kirim Hasil ke WhatsApp Mentor
+          </button>
+          <a href="index.html" class="px-5 py-3 rounded-xl bg-brandBlue hover:bg-brandBlue-light text-white text-xs sm:text-sm font-extrabold transition">
+            ← Kembali ke Portal Utama
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- REVIU JAWABAN & PEMBAHASAN -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-brandBlue">Reviu Jawaban & Pembahasan Trik Cepat</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Periksa kembali soal yang masih keliru beserta langkah penyelesaiannya.</p>
+        </div>
+
+        <div class="flex gap-2">
+          <button type="button" onclick="renderReview('all')" id="filter-all" class="px-3.5 py-2 rounded-xl bg-brandBlue text-white text-xs font-extrabold cursor-pointer">
+            Semua (120)
+          </button>
+          <button type="button" onclick="renderReview('wrong')" id="filter-wrong" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-700 text-xs font-extrabold cursor-pointer">
+            Belum optimal & kosong
+          </button>
+        </div>
+      </div>
+
+      <div id="review-list" class="mt-6 space-y-5">
+        <!-- Kartu reviu soal dirender via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL PERINGATAN KELUAR TAB / FULLSCREEN -->
+  <div id="violation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-t-4 border-brandOrange text-center space-y-4">
+      <div class="w-12 h-12 rounded-full bg-orange-100 text-brandOrange mx-auto flex items-center justify-center text-2xl font-extrabold">
+        !
+      </div>
+      <h3 class="text-lg font-extrabold text-brandBlue">Peringatan Pelanggaran Layar!</h3>
+      <p id="violation-message" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        Kamu terdeteksi keluar dari jendela ujian atau keluar dari mode layar penuh.
+      </p>
+      <div class="px-4 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-extrabold">
+        Pelanggaran ke-<span id="modal-violation-count">1</span> dari maksimal 3 kali
+      </div>
+      <button
+        type="button"
+        onclick="acknowledgeViolation()"
+        class="w-full py-3 rounded-xl bg-brandBlue hover:bg-brandBlue-light text-white text-sm font-extrabold cursor-pointer"
+      >
+        Kembali ke Layar Penuh & Lanjutkan Ujian
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // BANK SOAL: TKD PAKET 03
+    const questions = [{"category": "TWK — Pilar Negara", "section": "TWK", "q": "Pasal 1 ayat (2) UUD NRI 1945 menegaskan bahwa kedaulatan berada di tangan siapa?", "options": ["Mahkamah Agung", "Partai politik", "MPR tanpa batas", "Presiden sepenuhnya", "Rakyat dan dilaksanakan menurut Undang-Undang Dasar"], "answer": 4, "explanation": "Kedaulatan rakyat dilaksanakan menurut UUD, bukan kekuasaan mutlak lembaga tertentu.", "weights": null}, {"category": "TWK — Pilar Negara", "section": "TWK", "q": "Lembaga yang berwenang menguji undang-undang terhadap UUD NRI 1945 adalah ...", "options": ["BPK", "Mahkamah Agung", "DPR", "Komisi Yudisial", "Mahkamah Konstitusi"], "answer": 4, "explanation": "Pasal 24C memberikan kewenangan pengujian undang-undang kepada MK.", "weights": null}, {"category": "TWK — Pilar Negara", "section": "TWK", "q": "Siapa yang berwenang menguji peraturan di bawah undang-undang terhadap undang-undang?", "options": ["MPR", "Mahkamah Agung", "KPU", "DPD", "Mahkamah Konstitusi"], "answer": 1, "explanation": "Pasal 24A mengatur kewenangan tersebut pada MA.", "weights": null}, {"category": "TWK — Pilar Negara", "section": "TWK", "q": "Bentuk negara Indonesia menurut Pasal 1 ayat (1) UUD adalah ...", "options": ["Federasi berbentuk republik", "Monarki konstitusional", "Negara serikat berbentuk kerajaan", "Negara kesatuan berbentuk republik", "Konfederasi"], "answer": 3, "explanation": "Pasal 1 ayat (1) menetapkan negara kesatuan berbentuk republik.", "weights": null}, {"category": "TWK — Pilar Negara", "section": "TWK", "q": "Lembaga yang memeriksa pengelolaan dan tanggung jawab keuangan negara adalah ...", "options": ["BPK", "MK", "DPD", "KPU", "KY"], "answer": 0, "explanation": "Pasal 23E mengatur BPK yang bebas dan mandiri.", "weights": null}, {"category": "TWK — Pilar Negara", "section": "TWK", "q": "Hak warga negara memperoleh pendidikan tercantum dalam ...", "options": ["Pasal 22E ayat (1)", "Pasal 37 ayat (1)", "Pasal 1 ayat (1)", "Pasal 24 ayat (1)", "Pasal 31 ayat (1)"], "answer": 4, "explanation": "Pasal 31 ayat (1) menyatakan setiap warga negara berhak mendapat pendidikan.", "weights": null}, {"category": "TWK — Pilar Negara", "section": "TWK", "q": "Pemilu menurut Pasal 22E ayat (1) dilaksanakan setiap ...", "options": ["Empat tahun", "Lima tahun", "Enam tahun", "Sepuluh tahun", "Tiga tahun"], "answer": 1, "explanation": "Pemilu dilaksanakan secara langsung, umum, bebas, rahasia, jujur dan adil setiap lima tahun.", "weights": null}, {"category": "TWK — Pilar Negara", "section": "TWK", "q": "Bentuk NKRI dalam perubahan UUD memiliki kedudukan ...", "options": ["Tidak dapat diubah", "Dapat diubah oleh MA", "Dapat diubah dengan peraturan daerah", "Dapat diubah oleh gubernur", "Dapat diubah oleh presiden"], "answer": 0, "explanation": "Pasal 37 ayat (5) melarang perubahan bentuk NKRI.", "weights": null}, {"category": "TWK — Pilar Negara", "section": "TWK", "q": "Pancasila secara resmi dirumuskan dalam bagian UUD 1945 yaitu ...", "options": ["Pembukaan alinea pertama", "Pasal 33", "Pasal 1", "Aturan Peralihan", "Pembukaan alinea keempat"], "answer": 4, "explanation": "Rumusan lima sila terdapat dalam Pembukaan alinea keempat.", "weights": null}, {"category": "TWK — Pilar Negara", "section": "TWK", "q": "Kebebasan memeluk agama dan beribadat dijamin secara khusus dalam Pasal 29 ayat ...", "options": ["4", "2", "3", "1", "5"], "answer": 1, "explanation": "Pasal 29 ayat (2) menjamin kemerdekaan tiap penduduk memeluk agama dan beribadat.", "weights": null}, {"category": "TWK — Nasionalisme", "section": "TWK", "q": "Makna utama Sumpah Pemuda 1928 adalah ...", "options": ["Penghapusan seluruh budaya lokal", "Persatuan tanah air, bangsa, dan bahasa Indonesia", "Pemisahan organisasi pemuda menurut suku", "Penolakan bahasa Indonesia", "Pembentukan negara federal"], "answer": 1, "explanation": "Sumpah Pemuda memperkuat identitas kebangsaan bersama.", "weights": null}, {"category": "TWK — Nasionalisme", "section": "TWK", "q": "Semboyan Bhinneka Tunggal Ika berasal dari karya ...", "options": ["Serat Centhini", "Negarakertagama", "Hikayat Hang Tuah", "Kakawin Sutasoma", "Pararaton"], "answer": 3, "explanation": "Kakawin Sutasoma karya Mpu Tantular memuat semboyan tersebut.", "weights": null}, {"category": "TWK — Nasionalisme", "section": "TWK", "q": "Dalam pameran internasional, cara memperkenalkan budaya Indonesia yang tepat adalah ...", "options": ["Mengubah asal budaya agar populer", "Menampilkan keragaman budaya secara akurat dan menghormati budaya lain", "Merendahkan budaya asing", "Hanya menampilkan budaya mayoritas", "Mengklaim semua budaya negara lain"], "answer": 1, "explanation": "Nasionalisme menghargai identitas sendiri tanpa merendahkan bangsa lain.", "weights": null}, {"category": "TWK — Nasionalisme", "section": "TWK", "q": "Proklamasi kemerdekaan Indonesia dibacakan pada ...", "options": ["1 Juni 1945", "10 November 1945", "28 Oktober 1928", "18 Agustus 1945", "17 Agustus 1945"], "answer": 4, "explanation": "Proklamasi dibacakan pada 17 Agustus 1945.", "weights": null}, {"category": "TWK — Nasionalisme", "section": "TWK", "q": "Ketika produk lokal belum memenuhi standar keselamatan, sikap nasionalisme yang tepat adalah ...", "options": ["Melarang semua produk impor", "Mengabaikan produsen lokal selamanya", "Mendorong perbaikan mutu dan memilih produk yang aman", "Memalsukan sertifikat produk lokal", "Membeli tanpa mempertimbangkan keamanan"], "answer": 2, "explanation": "Dukungan terhadap produk nasional tetap harus memperhatikan mutu dan keselamatan.", "weights": null}, {"category": "TWK — Bela Negara", "section": "TWK", "q": "Hak dan kewajiban ikut serta dalam upaya pembelaan negara diatur dalam ...", "options": ["Pasal 31 ayat (1)", "Pasal 23 ayat (1)", "Pasal 27 ayat (3)", "Pasal 18 ayat (1)", "Pasal 37 ayat (5)"], "answer": 2, "explanation": "Pasal 27 ayat (3) mengatur hak dan kewajiban warga dalam pembelaan negara.", "weights": null}, {"category": "TWK — Bela Negara", "section": "TWK", "q": "Seorang ahli keamanan informasi menemukan celah pada layanan pemerintah. Tindakan tepat adalah ...", "options": ["Menjual akses kepada pihak lain", "Mempublikasikan data pengguna", "Mengabaikan risiko", "Melaporkan celah melalui kanal resmi secara bertanggung jawab", "Menghapus server tanpa izin"], "answer": 3, "explanation": "Pelaporan bertanggung jawab melindungi layanan publik dan keamanan nasional.", "weights": null}, {"category": "TWK — Bela Negara", "section": "TWK", "q": "Saat terjadi gempa, kontribusi warga tanpa pelatihan penyelamatan yang tepat adalah ...", "options": ["Menghalangi akses ambulans", "Mengikuti arahan petugas dan membantu sesuai kemampuan", "Menyebarkan lokasi korban tanpa izin", "Mengambil perlengkapan darurat untuk dijual", "Memasuki bangunan runtuh sendiri"], "answer": 1, "explanation": "Bela negara dapat diwujudkan melalui kontribusi aman dan terkoordinasi.", "weights": null}, {"category": "TWK — Bela Negara", "section": "TWK", "q": "Sikap terhadap kewajiban pajak yang sah sebagai warga negara adalah ...", "options": ["Membayar hanya jika diawasi", "Menghindari seluruh administrasi", "Memalsukan laporan pendapatan", "Meminjam identitas orang lain", "Memenuhi kewajiban sesuai ketentuan"], "answer": 4, "explanation": "Kepatuhan pajak mendukung pembiayaan kepentingan negara.", "weights": null}, {"category": "TWK — Bela Negara", "section": "TWK", "q": "Ketika menemukan benda diduga berbahaya di ruang publik, warga sebaiknya ...", "options": ["Membongkar benda tersebut", "Mengajak kerumunan mendekat", "Menyembunyikannya", "Membawanya pulang", "Menjauh dan melapor kepada petugas"], "answer": 4, "explanation": "Menjaga jarak dan melapor merupakan tindakan aman dan bertanggung jawab.", "weights": null}, {"category": "TWK — Integritas", "section": "TWK", "q": "Anda menerima hadiah dari peserta tender yang sedang dinilai. Sikap tepat adalah ...", "options": ["Membagi hadiah dengan tim", "Mengubah nilai tender", "Menerima karena belum ada pemenang", "Menolak dan melaporkan sesuai aturan gratifikasi", "Menerima melalui keluarga"], "answer": 3, "explanation": "Penolakan dan pelaporan menjaga independensi penilaian.", "weights": null}, {"category": "TWK — Integritas", "section": "TWK", "q": "Bendahara menemukan transfer ganda kepada pemasok. Langkah tepat adalah ...", "options": ["Menunggu audit tanpa tindakan", "Mencatat dan mengurus pengembalian sesuai prosedur", "Menghapus bukti transfer", "Mengambil kelebihan dana", "Mengubah rekening tujuan"], "answer": 1, "explanation": "Koreksi transaksi harus transparan dan terdokumentasi.", "weights": null}, {"category": "TWK — Integritas", "section": "TWK", "q": "Kerabat mengikuti seleksi yang Anda nilai. Tindakan tepat adalah ...", "options": ["Membocorkan soal", "Menggugurkan semua pesaing", "Memberi nilai tambahan", "Menyembunyikan hubungan", "Mengungkap konflik kepentingan dan mengundurkan diri dari penilaian terkait"], "answer": 4, "explanation": "Pengelolaan konflik kepentingan menjaga objektivitas.", "weights": null}, {"category": "TWK — Integritas", "section": "TWK", "q": "Atasan meminta Anda menandatangani daftar hadir kegiatan yang tidak Anda ikuti. Sikap tepat adalah ...", "options": ["Menolak pencatatan yang tidak benar", "Mengubah tanggal kegiatan", "Meminta imbalan", "Meminta rekan menandatangani", "Menandatangani demi loyalitas"], "answer": 0, "explanation": "Integritas mengutamakan kebenaran dokumen.", "weights": null}, {"category": "TWK — Integritas", "section": "TWK", "q": "Kesalahan Anda menyebabkan keterlambatan laporan. Tindakan tepat adalah ...", "options": ["Menghapus riwayat pekerjaan", "Mengakui kesalahan dan menyampaikan rencana perbaikan", "Menyalahkan sistem tanpa bukti", "Menyalahkan pegawai baru", "Memalsukan waktu pengiriman"], "answer": 1, "explanation": "Akuntabilitas menuntut pengakuan dan perbaikan kesalahan.", "weights": null}, {"category": "TWK — Bahasa Negara", "section": "TWK", "q": "Kalimat baku yang tepat adalah ...", "options": ["Peserta di persilakan memasuki ruangan.", "Peserta dipersilakan memasuki ruangan.", "Peserta dipersilahkan memasuki ruangan.", "Peserta di persilahkan masuk ruangan.", "Peserta dipersilakan masuk kedalam ruangan."], "answer": 1, "explanation": "Bentuk baku adalah dipersilakan; imbuhan di- ditulis serangkai.", "weights": null}, {"category": "TWK — Bahasa Negara", "section": "TWK", "q": "Penulisan kata depan yang tepat adalah ...", "options": ["Dokumen disimpan di lemari.", "Dokumen di simpan di lemari.", "Dokumen di simpan dilemari.", "Dokumen disimpan dilemari.", "Dokumen di-simpan di-lemari."], "answer": 0, "explanation": "Imbuhan di- dirangkai, kata depan di dipisah.", "weights": null}, {"category": "TWK — Bahasa Negara", "section": "TWK", "q": "Kalimat efektif untuk undangan resmi adalah ...", "options": ["Para peserta-peserta wajib hadir.", "Demi untuk rapat semua hadir.", "Rapat adalah merupakan kegiatan rutin.", "Rapat akan dilaksanakan pada hari Senin besok yang akan datang nanti.", "Rapat akan dilaksanakan pada Senin pukul 09.00."], "answer": 4, "explanation": "Kalimat efektif menghindari pengulangan dan pemborosan kata.", "weights": null}, {"category": "TWK — Bahasa Negara", "section": "TWK", "q": "Bentuk kata baku berikut adalah ...", "options": ["Resiko", "Risiko", "Resikko", "Riziko", "Riskio"], "answer": 1, "explanation": "Bentuk baku menurut kaidah bahasa Indonesia adalah risiko.", "weights": null}, {"category": "TWK — Bahasa Negara", "section": "TWK", "q": "Pasal 36 UUD NRI 1945 menetapkan bahwa ...", "options": ["Bahasa negara tidak ditentukan", "Bahasa negara ialah bahasa Inggris", "Bahasa negara ialah Bahasa Indonesia", "Bahasa negara ialah bahasa daerah", "Bahasa negara ditetapkan tiap provinsi"], "answer": 2, "explanation": "Pasal 36 menetapkan Bahasa Indonesia sebagai bahasa negara.", "weights": null}, {"category": "TWK — Pilar Negara", "section": "TWK", "q": "DPD merupakan lembaga perwakilan yang anggotanya dipilih dari ...", "options": ["Setiap kementerian", "Setiap provinsi melalui pemilu", "Setiap partai melalui penunjukan", "Setiap kecamatan melalui undian", "Setiap pengadilan"], "answer": 1, "explanation": "Pasal 22C mengatur pemilihan anggota DPD dari setiap provinsi.", "weights": null}, {"category": "TWK — Pilar Negara", "section": "TWK", "q": "Prinsip persamaan kedudukan warga dalam hukum dan pemerintahan diatur dalam ...", "options": ["Pasal 37 ayat (5)", "Pasal 27 ayat (1)", "Pasal 29 ayat (1)", "Pasal 36", "Pasal 33 ayat (3)"], "answer": 1, "explanation": "Pasal 27 ayat (1) menegaskan persamaan kedudukan tersebut.", "weights": null}, {"category": "TWK — Nasionalisme", "section": "TWK", "q": "Dalam pertandingan olahraga internasional, sikap yang mencerminkan nasionalisme adalah ...", "options": ["Menyerang pendukung lawan", "Menghina atlet lawan", "Mendukung tim Indonesia secara sportif", "Memalsukan hasil pertandingan", "Menolak aturan pertandingan"], "answer": 2, "explanation": "Nasionalisme sejalan dengan sportivitas dan penghormatan terhadap bangsa lain.", "weights": null}, {"category": "TWK — Integritas", "section": "TWK", "q": "Seorang pegawai diminta membocorkan data pribadi warga untuk promosi. Sikap tepat adalah ...", "options": ["Menolak akses yang tidak sah dan menjaga kerahasiaan", "Mengunggah data ke forum", "Memberi data kepada teman", "Mengirim data melalui akun pribadi", "Menjual data"], "answer": 0, "explanation": "Integritas mencakup perlindungan informasi dan kepatuhan terhadap kewenangan akses.", "weights": null}, {"category": "TWK — Bela Negara", "section": "TWK", "q": "Dalam latihan kesiapsiagaan bencana di kantor, tindakan yang tepat adalah ...", "options": ["Mengabaikan instruksi", "Mengikuti latihan dan memahami jalur evakuasi", "Mengganggu simulasi", "Menyembunyikan peta evakuasi", "Mengunci pintu darurat"], "answer": 1, "explanation": "Kesiapsiagaan membantu melindungi keselamatan bersama.", "weights": null}, {"category": "TIU — Numerik - Berhitung", "section": "TIU", "q": "Hitung hasil 12 × 4 − 7.", "options": ["36", "46", "34", "41", "48"], "answer": 3, "explanation": "Perkalian didahulukan: 12 × 4 = 48, kemudian dikurangi 7 menjadi 41.", "weights": null}, {"category": "TIU — Numerik - Berhitung", "section": "TIU", "q": "Hitung hasil 15 × 5 − 8.", "options": ["75", "67", "72", "62", "59"], "answer": 1, "explanation": "Perkalian didahulukan: 15 × 5 = 75, kemudian dikurangi 8 menjadi 67.", "weights": null}, {"category": "TIU — Numerik - Berhitung", "section": "TIU", "q": "Hitung hasil 18 × 6 − 9.", "options": ["108", "90", "99", "94", "104"], "answer": 2, "explanation": "Perkalian didahulukan: 18 × 6 = 108, kemudian dikurangi 9 menjadi 99.", "weights": null}, {"category": "TIU — Numerik - Berhitung", "section": "TIU", "q": "Hitung hasil 21 × 7 − 10.", "options": ["132", "137", "142", "147", "127"], "answer": 1, "explanation": "Perkalian didahulukan: 21 × 7 = 147, kemudian dikurangi 10 menjadi 137.", "weights": null}, {"category": "TIU — Numerik - Berhitung", "section": "TIU", "q": "Hitung hasil 24 × 8 − 11.", "options": ["192", "176", "181", "170", "186"], "answer": 2, "explanation": "Perkalian didahulukan: 24 × 8 = 192, kemudian dikurangi 11 menjadi 181.", "weights": null}, {"category": "TIU — Numerik - Soal Cerita", "section": "TIU", "q": "Harga jaket Rp120.000 mendapat diskon 10%. Berapa harga setelah diskon?", "options": ["108000", "120000", "98000", "12000", "118000"], "answer": 0, "explanation": "Harga akhir = 120000 × 90% = Rp108000.", "weights": null}, {"category": "TIU — Numerik - Soal Cerita", "section": "TIU", "q": "Harga jaket Rp160.000 mendapat diskon 15%. Berapa harga setelah diskon?", "options": ["24000", "136000", "126000", "146000", "160000"], "answer": 1, "explanation": "Harga akhir = 160000 × 85% = Rp136000.", "weights": null}, {"category": "TIU — Numerik - Soal Cerita", "section": "TIU", "q": "Harga jaket Rp200.000 mendapat diskon 20%. Berapa harga setelah diskon?", "options": ["200000", "40000", "160000", "170000", "150000"], "answer": 2, "explanation": "Harga akhir = 200000 × 80% = Rp160000.", "weights": null}, {"category": "TIU — Numerik - Soal Cerita", "section": "TIU", "q": "Harga jaket Rp240.000 mendapat diskon 25%. Berapa harga setelah diskon?", "options": ["170000", "60000", "190000", "240000", "180000"], "answer": 4, "explanation": "Harga akhir = 240000 × 75% = Rp180000.", "weights": null}, {"category": "TIU — Numerik - Soal Cerita", "section": "TIU", "q": "Harga jaket Rp280.000 mendapat diskon 30%. Berapa harga setelah diskon?", "options": ["84000", "196000", "186000", "280000", "206000"], "answer": 1, "explanation": "Harga akhir = 280000 × 70% = Rp196000.", "weights": null}, {"category": "TIU — Numerik - Deret", "section": "TIU", "q": "Lanjutkan deret: 3, 5, 8, 12, 17, ...", "options": ["20", "23", "22", "24", "26"], "answer": 1, "explanation": "Selisih berturut-turut 2, 3, 4, 5, lalu 6. Hasilnya 23.", "weights": null}, {"category": "TIU — Numerik - Deret", "section": "TIU", "q": "Lanjutkan deret: 4, 7, 11, 16, 22, ...", "options": ["30", "29", "28", "26", "32"], "answer": 1, "explanation": "Selisih berturut-turut 3, 4, 5, 6, lalu 7. Hasilnya 29.", "weights": null}, {"category": "TIU — Numerik - Deret", "section": "TIU", "q": "Lanjutkan deret: 5, 9, 14, 20, 27, ...", "options": ["38", "36", "35", "32", "34"], "answer": 2, "explanation": "Selisih berturut-turut 4, 5, 6, 7, lalu 8. Hasilnya 35.", "weights": null}, {"category": "TIU — Numerik - Deret", "section": "TIU", "q": "Lanjutkan deret: 6, 11, 17, 24, 32, ...", "options": ["38", "42", "41", "40", "44"], "answer": 2, "explanation": "Selisih berturut-turut 5, 6, 7, 8, lalu 9. Hasilnya 41.", "weights": null}, {"category": "TIU — Numerik - Deret", "section": "TIU", "q": "Lanjutkan deret: 7, 13, 20, 28, 37, ...", "options": ["47", "46", "44", "48", "50"], "answer": 0, "explanation": "Selisih berturut-turut 6, 7, 8, 9, lalu 10. Hasilnya 47.", "weights": null}, {"category": "TIU — Numerik - Berhitung", "section": "TIU", "q": "Nilai 6² − 3² adalah ...", "options": ["9", "45", "25", "27", "29"], "answer": 3, "explanation": "6² − 3² = 36 − 9 = 27.", "weights": null}, {"category": "TIU — Numerik - Berhitung", "section": "TIU", "q": "Nilai 7² − 4² adalah ...", "options": ["9", "65", "33", "31", "35"], "answer": 2, "explanation": "7² − 4² = 49 − 16 = 33.", "weights": null}, {"category": "TIU — Numerik - Berhitung", "section": "TIU", "q": "Nilai 8² − 5² adalah ...", "options": ["39", "9", "41", "89", "37"], "answer": 0, "explanation": "8² − 5² = 64 − 25 = 39.", "weights": null}, {"category": "TIU — Numerik - Berhitung", "section": "TIU", "q": "Nilai 9² − 6² adalah ...", "options": ["43", "9", "117", "47", "45"], "answer": 4, "explanation": "9² − 6² = 81 − 36 = 45.", "weights": null}, {"category": "TIU — Numerik - Berhitung", "section": "TIU", "q": "Nilai 10² − 7² adalah ...", "options": ["9", "51", "149", "53", "49"], "answer": 1, "explanation": "10² − 7² = 100 − 49 = 51.", "weights": null}, {"category": "TIU — Verbal - Analogi", "section": "TIU", "q": "KOMPAS : ARAH = ...", "options": ["Jam : jarak", "Peta : berat", "Neraca : waktu", "Termometer : suhu", "Penggaris : volume"], "answer": 3, "explanation": "Alat menunjukkan besaran atau informasi tertentu.", "weights": null}, {"category": "TIU — Verbal - Analogi", "section": "TIU", "q": "ARSITEK : BANGUNAN = ...", "options": ["Nelayan : laut", "Hakim : ruang", "Komposer : musik", "Dokter : obat", "Pilot : bandara"], "answer": 2, "explanation": "Hubungan pencipta dengan hasil karyanya.", "weights": null}, {"category": "TIU — Verbal - Analogi", "section": "TIU", "q": "BENIH : TANAMAN = ...", "options": ["Air : gelas", "Buku : rak", "Telur : ayam", "Daun : akar", "Pintu : rumah"], "answer": 2, "explanation": "Hubungan tahap awal dengan organisme yang berkembang darinya.", "weights": null}, {"category": "TIU — Verbal - Analogi", "section": "TIU", "q": "KULIT : TUBUH = ...", "options": ["Atap : hujan", "Tinta : kertas", "Akar : tanah", "Roda : jalan", "Kulit kayu : batang"], "answer": 4, "explanation": "Hubungan lapisan luar dengan bagian yang dilindungi.", "weights": null}, {"category": "TIU — Verbal - Analogi", "section": "TIU", "q": "EDITOR : NASKAH = ...", "options": ["Penonton : panggung", "Pembeli : toko", "Korektor : teks", "Petani : pasar", "Sopir : jalan"], "answer": 2, "explanation": "Keduanya memeriksa dan memperbaiki teks.", "weights": null}, {"category": "TIU — Verbal - Silogisme", "section": "TIU", "q": "Semua auditor teliti. Rina adalah auditor. Simpulan pasti adalah ...", "options": ["Rina satu-satunya auditor", "Rina teliti", "Semua orang teliti auditor", "Tidak ada auditor teliti", "Rina bukan auditor"], "answer": 1, "explanation": "Sifat seluruh anggota kelompok berlaku pada Rina.", "weights": null}, {"category": "TIU — Verbal - Silogisme", "section": "TIU", "q": "Tidak ada logam A yang larut dalam air. Semua benda B terbuat dari logam A. Simpulan ...", "options": ["Tidak ada benda B yang larut dalam air", "Sebagian benda B pasti larut", "Semua benda B larut", "B bukan logam A", "Semua benda tak larut adalah B"], "answer": 0, "explanation": "B merupakan bagian dari kelompok yang tidak larut.", "weights": null}, {"category": "TIU — Verbal - Silogisme", "section": "TIU", "q": "Sebagian pustakawan adalah penulis. Semua penulis membaca buku. Simpulan ...", "options": ["Sebagian pustakawan membaca buku", "Semua penulis pustakawan", "Semua pembaca pustakawan", "Tidak ada pustakawan membaca", "Semua pustakawan penulis"], "answer": 0, "explanation": "Anggota irisan pustakawan dan penulis pasti membaca buku.", "weights": null}, {"category": "TIU — Verbal - Silogisme", "section": "TIU", "q": "Jika hujan, lapangan basah. Lapangan tidak basah. Simpulan logis ...", "options": ["Pasti hujan", "Tidak dapat disimpulkan apa pun", "Tidak hujan", "Hujan dan panas", "Lapangan tertutup"], "answer": 2, "explanation": "Modus tollens: jika P maka Q, tidak Q berarti tidak P.", "weights": null}, {"category": "TIU — Verbal - Silogisme", "section": "TIU", "q": "Semua peserta lulus administrasi memiliki kartu ujian. Dedi tidak memiliki kartu ujian. Simpulan ...", "options": ["Dedi tidak lulus administrasi", "Dedi pasti lulus administrasi", "Dedi panitia", "Semua pemilik kartu adalah Dedi", "Dedi memiliki dua kartu"], "answer": 0, "explanation": "Kontraposisi dari premis pertama.", "weights": null}, {"category": "TIU — Verbal - Analitis", "section": "TIU", "q": "A lebih tinggi dari B, C lebih tinggi dari A, D lebih pendek dari B. Siapa tertinggi?", "options": ["Tidak dapat ditentukan", "A", "C", "B", "D"], "answer": 2, "explanation": "Urutan tinggi C > A > B > D.", "weights": null}, {"category": "TIU — Verbal - Analitis", "section": "TIU", "q": "Rapat X sebelum Y, Z setelah Y, W sebelum X. Urutan benar adalah ...", "options": ["X-W-Y-Z", "W-X-Y-Z", "Y-W-X-Z", "W-Y-X-Z", "Z-Y-X-W"], "answer": 1, "explanation": "W mendahului X, X mendahului Y, Y mendahului Z.", "weights": null}, {"category": "TIU — Verbal - Analitis", "section": "TIU", "q": "Buku merah di kiri buku biru. Buku hijau di kanan buku biru. Buku kuning di kiri buku merah. Buku kedua dari kiri adalah ...", "options": ["Hijau", "Biru", "Merah", "Kuning", "Tidak diketahui"], "answer": 2, "explanation": "Urutannya kuning, merah, biru, hijau.", "weights": null}, {"category": "TIU — Verbal - Analitis", "section": "TIU", "q": "Empat tugas P,Q,R,S. P sebelum R, Q setelah R, S sebelum P. Tugas terakhir adalah ...", "options": ["R", "S", "Q", "Tidak diketahui", "P"], "answer": 2, "explanation": "Urutan S-P-R-Q.", "weights": null}, {"category": "TIU — Verbal - Analitis", "section": "TIU", "q": "Nina lebih tua dari Rudi. Sari lebih muda dari Rudi. Tika lebih tua dari Nina. Siapa termuda?", "options": ["Tidak diketahui", "Rudi", "Nina", "Sari", "Tika"], "answer": 3, "explanation": "Urutan usia Tika, Nina, Rudi, Sari.", "weights": null}, {"category": "TIU — Figural - Pola Simbol", "section": "TIU", "q": "Lanjutkan pola: ↑ → ↓ ← ↑ ...", "options": ["↗", "←", "→", "↓", "↑"], "answer": 2, "explanation": "Arah berputar 90 derajat searah jarum jam.", "weights": null}, {"category": "TIU — Figural - Pola Simbol", "section": "TIU", "q": "Lanjutkan pola: ●, ○○, ●●●, ○○○○, ...", "options": ["●●●●", "●●", "○○○", "●●●●●", "○○○○○"], "answer": 3, "explanation": "Jumlah bertambah satu dan warna bergantian.", "weights": null}, {"category": "TIU — Figural - Pola Simbol", "section": "TIU", "q": "Lanjutkan pola: ▲, ▲■, ▲■■, ▲■■■, ...", "options": ["▲■■", "▲■■■■", "■■■", "▲▲■■", "■■■■▲"], "answer": 1, "explanation": "Satu segitiga tetap, persegi bertambah satu.", "weights": null}, {"category": "TIU — Figural - Pola Simbol", "section": "TIU", "q": "Lanjutkan pola: ↗, ↙, ↖, ↘, ↗, ...", "options": ["→", "↙", "↘", "↑", "↖"], "answer": 1, "explanation": "Empat arah berulang dalam urutan yang sama.", "weights": null}, {"category": "TIU — Figural - Pola Simbol", "section": "TIU", "q": "Lanjutkan pola: □○, ○□, □○○, ○○□, □○○○, ...", "options": ["○○○□", "□□○", "○○□", "□○○○○", "○□○"], "answer": 0, "explanation": "Setiap pasangan membalik posisi persegi, jumlah lingkaran naik satu pada pasangan berikutnya.", "weights": null}, {"category": "TKP — Pelayanan Publik", "section": "TKP", "q": "Warga tunanetra datang untuk mengisi formulir layanan.", "options": ["Menolak melayani karena formulir tertulis", "Meminta warga kembali bersama keluarga", "Menawarkan bantuan sesuai persetujuan warga dan menjaga kerahasiaan", "Menjelaskan prosedur secara lisan lalu menawarkan bantuan petugas lain", "Memberi formulir dan meminta pendampingnya mengisi"], "answer": 2, "explanation": "Bobot 5: Menawarkan bantuan sesuai persetujuan warga dan menjaga kerahasiaan. Bobot 4: Menjelaskan prosedur secara lisan lalu menawarkan bantuan petugas lain. Bobot 3: Memberi formulir dan meminta pendampingnya mengisi. Bobot 2: Meminta warga kembali bersama keluarga. Bobot 1: Menolak melayani karena formulir tertulis. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [1, 2, 5, 4, 3]}, {"category": "TKP — Pelayanan Publik", "section": "TKP", "q": "Antrean loket panjang karena satu komputer rusak.", "options": ["Mendahulukan kenalan agar antrean terlihat berkurang", "Tetap melayani dengan komputer tersisa tanpa penjelasan", "Meminta teknisi dan memberi informasi singkat kepada antrean", "Mengatur antrean, memberi informasi waktu tunggu dan membuka alternatif layanan yang tersedia", "Menutup antrean tanpa memberi alternatif"], "answer": 3, "explanation": "Bobot 5: Mengatur antrean, memberi informasi waktu tunggu dan membuka alternatif layanan yang tersedia. Bobot 4: Meminta teknisi dan memberi informasi singkat kepada antrean. Bobot 3: Tetap melayani dengan komputer tersisa tanpa penjelasan. Bobot 2: Menutup antrean tanpa memberi alternatif. Bobot 1: Mendahulukan kenalan agar antrean terlihat berkurang. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [1, 3, 4, 5, 2]}, {"category": "TKP — Pelayanan Publik", "section": "TKP", "q": "Warga salah membawa dokumen untuk pengajuan izin.", "options": ["Memproses izin tanpa dokumen wajib", "Menjelaskan kekurangan, memberi daftar persyaratan dan alternatif pengajuan yang sah", "Meminta warga mencari sendiri informasi", "Menjelaskan dokumen yang kurang dan meminta kembali", "Memberikan tautan persyaratan tanpa penjelasan"], "answer": 1, "explanation": "Bobot 5: Menjelaskan kekurangan, memberi daftar persyaratan dan alternatif pengajuan yang sah. Bobot 4: Menjelaskan dokumen yang kurang dan meminta kembali. Bobot 3: Memberikan tautan persyaratan tanpa penjelasan. Bobot 2: Meminta warga mencari sendiri informasi. Bobot 1: Memproses izin tanpa dokumen wajib. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [1, 5, 2, 4, 3]}, {"category": "TKP — Pelayanan Publik", "section": "TKP", "q": "Pengguna layanan marah karena hasil permohonan terlambat.", "options": ["Menghindari percakapan sampai warga tenang sendiri", "Meminta maaf dan mengarahkan ke petugas terkait", "Memberi penjelasan umum tentang keterlambatan", "Membalas kemarahan warga", "Mendengar keluhan, memeriksa status dan memberi tindak lanjut yang realistis"], "answer": 4, "explanation": "Bobot 5: Mendengar keluhan, memeriksa status dan memberi tindak lanjut yang realistis. Bobot 4: Meminta maaf dan mengarahkan ke petugas terkait. Bobot 3: Memberi penjelasan umum tentang keterlambatan. Bobot 2: Menghindari percakapan sampai warga tenang sendiri. Bobot 1: Membalas kemarahan warga. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [2, 4, 3, 1, 5]}, {"category": "TKP — Pelayanan Publik", "section": "TKP", "q": "Warga lanjut usia kesulitan menggunakan mesin antrean.", "options": ["Menyuruh warga pulang", "Meminta warga menunggu bantuan pengunjung lain", "Memanggil petugas bantuan yang tersedia", "Menunjukkan petunjuk tertulis pada mesin", "Membantu menggunakan mesin dan memastikan nomor antrean diperoleh"], "answer": 4, "explanation": "Bobot 5: Membantu menggunakan mesin dan memastikan nomor antrean diperoleh. Bobot 4: Memanggil petugas bantuan yang tersedia. Bobot 3: Menunjukkan petunjuk tertulis pada mesin. Bobot 2: Meminta warga menunggu bantuan pengunjung lain. Bobot 1: Menyuruh warga pulang. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [1, 2, 4, 3, 5]}, {"category": "TKP — Pelayanan Publik", "section": "TKP", "q": "Pemohon meminta jalur cepat karena mengenal pimpinan.", "options": ["Menolak permintaan dan tetap melayani sesuai antrean", "Menunda permohonan tanpa alasan", "Meminta pemohon bertanya kepada pimpinan", "Memberi jalur khusus karena hubungan pribadi", "Menjelaskan aturan antrean dan menawarkan jalur prioritas hanya jika memenuhi syarat"], "answer": 4, "explanation": "Bobot 5: Menjelaskan aturan antrean dan menawarkan jalur prioritas hanya jika memenuhi syarat. Bobot 4: Menolak permintaan dan tetap melayani sesuai antrean. Bobot 3: Meminta pemohon bertanya kepada pimpinan. Bobot 2: Menunda permohonan tanpa alasan. Bobot 1: Memberi jalur khusus karena hubungan pribadi. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [4, 2, 3, 1, 5]}, {"category": "TKP — Pelayanan Publik", "section": "TKP", "q": "Informasi biaya pada papan layanan berbeda dari ketentuan terbaru.", "options": ["Membiarkan warga menebak biaya", "Mengonfirmasi biaya kepada atasan dan memberi penjelasan sementara", "Mengikuti ketentuan terbaru tanpa memperbaiki papan", "Memungut biaya lebih tinggi", "Memverifikasi ketentuan, memperbaiki informasi dan menjelaskan biaya resmi kepada warga"], "answer": 4, "explanation": "Bobot 5: Memverifikasi ketentuan, memperbaiki informasi dan menjelaskan biaya resmi kepada warga. Bobot 4: Mengonfirmasi biaya kepada atasan dan memberi penjelasan sementara. Bobot 3: Mengikuti ketentuan terbaru tanpa memperbaiki papan. Bobot 2: Membiarkan warga menebak biaya. Bobot 1: Memungut biaya lebih tinggi. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [2, 4, 3, 1, 5]}, {"category": "TKP — Pelayanan Publik", "section": "TKP", "q": "Warga tidak memahami istilah teknis dalam surat keputusan.", "options": ["Memberi penjelasan singkat dan menawarkan konsultasi", "Meminta warga mencari arti sendiri", "Menjelaskan dengan bahasa sederhana dan memastikan pemahaman tanpa mengubah isi", "Mengubah isi keputusan agar mudah dipahami", "Memberikan salinan pedoman teknis"], "answer": 2, "explanation": "Bobot 5: Menjelaskan dengan bahasa sederhana dan memastikan pemahaman tanpa mengubah isi. Bobot 4: Memberi penjelasan singkat dan menawarkan konsultasi. Bobot 3: Memberikan salinan pedoman teknis. Bobot 2: Meminta warga mencari arti sendiri. Bobot 1: Mengubah isi keputusan agar mudah dipahami. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [4, 2, 5, 1, 3]}, {"category": "TKP — Jejaring Kerja", "section": "TKP", "q": "Dua unit membutuhkan data yang sama dengan tenggat berbeda.", "options": ["Memberikan data hanya kepada unit yang disukai", "Menyelesaikan permintaan pertama tanpa koordinasi", "Menunggu kedua unit menyelesaikan konflik sendiri", "Mengirim data kepada kedua unit setelah konfirmasi", "Menyepakati prioritas dan format bersama serta membagikan data melalui akses resmi"], "answer": 4, "explanation": "Bobot 5: Menyepakati prioritas dan format bersama serta membagikan data melalui akses resmi. Bobot 4: Mengirim data kepada kedua unit setelah konfirmasi. Bobot 3: Menyelesaikan permintaan pertama tanpa koordinasi. Bobot 2: Menunggu kedua unit menyelesaikan konflik sendiri. Bobot 1: Memberikan data hanya kepada unit yang disukai. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [1, 3, 2, 4, 5]}, {"category": "TKP — Jejaring Kerja", "section": "TKP", "q": "Mitra eksternal belum mengirim bahan rapat penting.", "options": ["Memalsukan bahan atas nama mitra", "Menghubungi mitra, menyepakati tenggat baru dan menyiapkan alternatif bahan", "Menunggu hingga menjelang rapat", "Membatalkan rapat tanpa koordinasi", "Mengingatkan mitra dan melapor kepada koordinator"], "answer": 1, "explanation": "Bobot 5: Menghubungi mitra, menyepakati tenggat baru dan menyiapkan alternatif bahan. Bobot 4: Mengingatkan mitra dan melapor kepada koordinator. Bobot 3: Menunggu hingga menjelang rapat. Bobot 2: Membatalkan rapat tanpa koordinasi. Bobot 1: Memalsukan bahan atas nama mitra. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [1, 5, 3, 2, 4]}, {"category": "TKP — Jejaring Kerja", "section": "TKP", "q": "Tim lintas unit berbeda pendapat tentang pembagian tugas.", "options": ["Mengambil seluruh keputusan sepihak", "Memfasilitasi kesepakatan berdasarkan kapasitas dan tujuan bersama", "Membiarkan perselisihan berlanjut", "Mengusulkan pembagian tugas kepada koordinator", "Mengerjakan bagian sendiri tanpa membahas konflik"], "answer": 1, "explanation": "Bobot 5: Memfasilitasi kesepakatan berdasarkan kapasitas dan tujuan bersama. Bobot 4: Mengusulkan pembagian tugas kepada koordinator. Bobot 3: Mengerjakan bagian sendiri tanpa membahas konflik. Bobot 2: Membiarkan perselisihan berlanjut. Bobot 1: Mengambil seluruh keputusan sepihak. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [1, 5, 2, 4, 3]}, {"category": "TKP — Jejaring Kerja", "section": "TKP", "q": "Rekan baru belum mengenal kontak penting untuk proyek.", "options": ["Memberikan daftar kontak resmi", "Memperkenalkan kontak relevan dan menjelaskan alur koordinasi", "Memberi kontak palsu", "Menunda bantuan tanpa alasan", "Menyarankan mencari kontak di direktori"], "answer": 1, "explanation": "Bobot 5: Memperkenalkan kontak relevan dan menjelaskan alur koordinasi. Bobot 4: Memberikan daftar kontak resmi. Bobot 3: Menyarankan mencari kontak di direktori. Bobot 2: Menunda bantuan tanpa alasan. Bobot 1: Memberi kontak palsu. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [4, 5, 1, 2, 3]}, {"category": "TKP — Jejaring Kerja", "section": "TKP", "q": "Sebuah kegiatan membutuhkan dukungan unit yang belum pernah bekerja sama.", "options": ["Menunggu unit lain menawarkan bantuan", "Meminta pimpinan memperkenalkan kedua unit", "Menghubungi unit tersebut dengan tujuan, kebutuhan dan pembagian peran yang jelas", "Mengatasnamakan persetujuan unit tanpa izin", "Mengirim permintaan umum tanpa rincian"], "answer": 2, "explanation": "Bobot 5: Menghubungi unit tersebut dengan tujuan, kebutuhan dan pembagian peran yang jelas. Bobot 4: Meminta pimpinan memperkenalkan kedua unit. Bobot 3: Mengirim permintaan umum tanpa rincian. Bobot 2: Menunggu unit lain menawarkan bantuan. Bobot 1: Mengatasnamakan persetujuan unit tanpa izin. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [2, 4, 5, 1, 3]}, {"category": "TKP — Jejaring Kerja", "section": "TKP", "q": "Mitra menyampaikan kritik atas koordinasi proyek.", "options": ["Menyalahkan mitra di depan publik", "Mendengarkan, memeriksa masalah dan menyepakati perbaikan bersama", "Menjawab secara umum tanpa tindak lanjut", "Menerima kritik dan meneruskan kepada koordinator", "Menghindari komunikasi berikutnya"], "answer": 1, "explanation": "Bobot 5: Mendengarkan, memeriksa masalah dan menyepakati perbaikan bersama. Bobot 4: Menerima kritik dan meneruskan kepada koordinator. Bobot 3: Menjawab secara umum tanpa tindak lanjut. Bobot 2: Menghindari komunikasi berikutnya. Bobot 1: Menyalahkan mitra di depan publik. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [1, 5, 3, 4, 2]}, {"category": "TKP — Jejaring Kerja", "section": "TKP", "q": "Dua anggota tim memiliki keahlian yang saling melengkapi.", "options": ["Mengajak keduanya menyusun pembagian kerja dan berbagi pengetahuan", "Mengabaikan keahlian mereka", "Mengusulkan agar keduanya bekerja berpasangan", "Mengklaim hasil kerja mereka sebagai milik sendiri", "Memberi tugas terpisah tanpa koordinasi"], "answer": 0, "explanation": "Bobot 5: Mengajak keduanya menyusun pembagian kerja dan berbagi pengetahuan. Bobot 4: Mengusulkan agar keduanya bekerja berpasangan. Bobot 3: Memberi tugas terpisah tanpa koordinasi. Bobot 2: Mengabaikan keahlian mereka. Bobot 1: Mengklaim hasil kerja mereka sebagai milik sendiri. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [5, 2, 4, 1, 3]}, {"category": "TKP — Sosial Budaya", "section": "TKP", "q": "Jadwal kegiatan bertepatan dengan hari ibadah sebagian anggota.", "options": ["Mengabaikan masukan anggota", "Mengejek kebutuhan ibadah mereka", "Menawarkan opsi kehadiran alternatif", "Mendiskusikan penyesuaian yang adil dan menjaga target kegiatan", "Mempertahankan jadwal dengan izin absen"], "answer": 3, "explanation": "Bobot 5: Mendiskusikan penyesuaian yang adil dan menjaga target kegiatan. Bobot 4: Menawarkan opsi kehadiran alternatif. Bobot 3: Mempertahankan jadwal dengan izin absen. Bobot 2: Mengabaikan masukan anggota. Bobot 1: Mengejek kebutuhan ibadah mereka. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [2, 1, 4, 5, 3]}, {"category": "TKP — Sosial Budaya", "section": "TKP", "q": "Rekan menggunakan aksen daerah yang berbeda saat presentasi.", "options": ["Memberi masukan pribadi tentang kejelasan presentasi", "Menghindari kerja sama dengan rekan tersebut", "Meminta rekan lain merangkum isi", "Menirukan aksennya untuk bahan ejekan", "Menyimak isi dan meminta klarifikasi dengan sopan jika diperlukan"], "answer": 4, "explanation": "Bobot 5: Menyimak isi dan meminta klarifikasi dengan sopan jika diperlukan. Bobot 4: Memberi masukan pribadi tentang kejelasan presentasi. Bobot 3: Meminta rekan lain merangkum isi. Bobot 2: Menghindari kerja sama dengan rekan tersebut. Bobot 1: Menirukan aksennya untuk bahan ejekan. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [4, 2, 3, 1, 5]}, {"category": "TKP — Sosial Budaya", "section": "TKP", "q": "Menu acara kantor tidak sesuai kebutuhan makanan sebagian peserta.", "options": ["Meminta penyedia menambah satu pilihan alternatif", "Mengidentifikasi kebutuhan dan menyediakan pilihan yang layak", "Mengabaikan kebutuhan karena jumlahnya sedikit", "Memberi informasi menu agar peserta bersiap", "Memaksa semua peserta makan menu yang sama"], "answer": 1, "explanation": "Bobot 5: Mengidentifikasi kebutuhan dan menyediakan pilihan yang layak. Bobot 4: Meminta penyedia menambah satu pilihan alternatif. Bobot 3: Memberi informasi menu agar peserta bersiap. Bobot 2: Mengabaikan kebutuhan karena jumlahnya sedikit. Bobot 1: Memaksa semua peserta makan menu yang sama. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [4, 5, 2, 3, 1]}, {"category": "TKP — Sosial Budaya", "section": "TKP", "q": "Warga adat memiliki cara berbeda dalam menyampaikan aspirasi.", "options": ["Mendengarkan dan menyesuaikan komunikasi tanpa melanggar prosedur", "Menolak dialog karena berbeda kebiasaan", "Meminta bantuan fasilitator yang memahami budaya setempat", "Menjelaskan prosedur standar saja", "Merendahkan adat warga"], "answer": 0, "explanation": "Bobot 5: Mendengarkan dan menyesuaikan komunikasi tanpa melanggar prosedur. Bobot 4: Meminta bantuan fasilitator yang memahami budaya setempat. Bobot 3: Menjelaskan prosedur standar saja. Bobot 2: Menolak dialog karena berbeda kebiasaan. Bobot 1: Merendahkan adat warga. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [5, 2, 4, 3, 1]}, {"category": "TKP — Sosial Budaya", "section": "TKP", "q": "Seorang anggota tim mengalami hambatan pendengaran dalam rapat.", "options": ["Menanyakan kebutuhan akses dan menyediakan dukungan yang sesuai", "Mengabaikan hambatan tersebut", "Meminta rekan duduk lebih dekat", "Mengeluarkan anggota dari rapat", "Memberikan catatan rapat lengkap setelah pertemuan"], "answer": 0, "explanation": "Bobot 5: Menanyakan kebutuhan akses dan menyediakan dukungan yang sesuai. Bobot 4: Memberikan catatan rapat lengkap setelah pertemuan. Bobot 3: Meminta rekan duduk lebih dekat. Bobot 2: Mengabaikan hambatan tersebut. Bobot 1: Mengeluarkan anggota dari rapat. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [5, 2, 3, 1, 4]}, {"category": "TKP — Sosial Budaya", "section": "TKP", "q": "Dalam diskusi, muncul stereotip terhadap kelompok tertentu.", "options": ["Mengalihkan topik tanpa menjelaskan masalah", "Menyampaikan keberatan secara pribadi setelah diskusi", "Mengoreksi stereotip secara santun dan mengarahkan diskusi pada fakta", "Diam meskipun stereotip terus diulang", "Ikut menyebarkan stereotip"], "answer": 2, "explanation": "Bobot 5: Mengoreksi stereotip secara santun dan mengarahkan diskusi pada fakta. Bobot 4: Menyampaikan keberatan secara pribadi setelah diskusi. Bobot 3: Mengalihkan topik tanpa menjelaskan masalah. Bobot 2: Diam meskipun stereotip terus diulang. Bobot 1: Ikut menyebarkan stereotip. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [3, 4, 5, 2, 1]}, {"category": "TKP — Sosial Budaya", "section": "TKP", "q": "Peserta dari daerah terpencil kesulitan mengikuti istilah lokal panitia.", "options": ["Tetap memakai istilah lokal tanpa bantuan", "Menggunakan bahasa Indonesia yang jelas dan memastikan pemahaman", "Menganggap peserta tidak layak ikut", "Menyediakan ringkasan istilah penting", "Meminta peserta bertanya jika bingung"], "answer": 1, "explanation": "Bobot 5: Menggunakan bahasa Indonesia yang jelas dan memastikan pemahaman. Bobot 4: Menyediakan ringkasan istilah penting. Bobot 3: Meminta peserta bertanya jika bingung. Bobot 2: Tetap memakai istilah lokal tanpa bantuan. Bobot 1: Menganggap peserta tidak layak ikut. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [2, 5, 1, 4, 3]}, {"category": "TKP — Teknologi Informasi dan Komunikasi", "section": "TKP", "q": "Anda menerima surel yang meminta kata sandi akun kantor.", "options": ["Membalas untuk menanyakan alasan permintaan", "Menghapus surel dan mengingatkan rekan", "Tidak memberikan sandi, memverifikasi pengirim dan melaporkan surel mencurigakan", "Mengirim kata sandi", "Mengabaikan surel tanpa pelaporan"], "answer": 2, "explanation": "Bobot 5: Tidak memberikan sandi, memverifikasi pengirim dan melaporkan surel mencurigakan. Bobot 4: Menghapus surel dan mengingatkan rekan. Bobot 3: Mengabaikan surel tanpa pelaporan. Bobot 2: Membalas untuk menanyakan alasan permintaan. Bobot 1: Mengirim kata sandi. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [2, 4, 5, 1, 3]}, {"category": "TKP — Teknologi Informasi dan Komunikasi", "section": "TKP", "q": "Aplikasi layanan baru belum dipahami sebagian pegawai.", "options": ["Meminta pegawai belajar sendiri tanpa dukungan", "Mengadakan demonstrasi singkat", "Menolak penggunaan aplikasi tanpa evaluasi", "Menyusun panduan praktis dan latihan dengan dukungan teknis", "Membagikan manual resmi"], "answer": 3, "explanation": "Bobot 5: Menyusun panduan praktis dan latihan dengan dukungan teknis. Bobot 4: Mengadakan demonstrasi singkat. Bobot 3: Membagikan manual resmi. Bobot 2: Meminta pegawai belajar sendiri tanpa dukungan. Bobot 1: Menolak penggunaan aplikasi tanpa evaluasi. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [2, 4, 1, 5, 3]}, {"category": "TKP — Teknologi Informasi dan Komunikasi", "section": "TKP", "q": "Laptop kantor hilang saat perjalanan dinas.", "options": ["Melapor kepada atasan dan mencari perangkat", "Mencari perangkat dahulu sebelum melapor", "Menyembunyikan kehilangan", "Menunda pelaporan sampai perjalanan selesai", "Segera melapor, meminta pengamanan akses dan mengikuti prosedur insiden"], "answer": 4, "explanation": "Bobot 5: Segera melapor, meminta pengamanan akses dan mengikuti prosedur insiden. Bobot 4: Melapor kepada atasan dan mencari perangkat. Bobot 3: Mencari perangkat dahulu sebelum melapor. Bobot 2: Menunda pelaporan sampai perjalanan selesai. Bobot 1: Menyembunyikan kehilangan. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [4, 3, 1, 2, 5]}, {"category": "TKP — Teknologi Informasi dan Komunikasi", "section": "TKP", "q": "Dokumen rahasia hendak dibagikan kepada tim melalui tautan.", "options": ["Menggunakan tautan publik sementara", "Mengunggah dokumen ke media sosial", "Mengatur akses terbatas bagi pihak berwenang dan memeriksa izin", "Mengirim melalui kanal resmi kepada penerima yang tepat", "Menggunakan tautan dengan kata sandi tanpa memeriksa penerima"], "answer": 2, "explanation": "Bobot 5: Mengatur akses terbatas bagi pihak berwenang dan memeriksa izin. Bobot 4: Mengirim melalui kanal resmi kepada penerima yang tepat. Bobot 3: Menggunakan tautan dengan kata sandi tanpa memeriksa penerima. Bobot 2: Menggunakan tautan publik sementara. Bobot 1: Mengunggah dokumen ke media sosial. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [2, 1, 5, 4, 3]}, {"category": "TKP — Teknologi Informasi dan Komunikasi", "section": "TKP", "q": "Data pada dashboard berbeda dari laporan sumber.", "options": ["Mengubah data sumber agar cocok", "Mengonfirmasi perbedaan kepada pengelola dashboard", "Menggunakan laporan sumber tanpa memberi tahu pengelola", "Memilih angka yang terlihat paling baik", "Memeriksa sumber, transformasi data dan mendokumentasikan koreksi"], "answer": 4, "explanation": "Bobot 5: Memeriksa sumber, transformasi data dan mendokumentasikan koreksi. Bobot 4: Mengonfirmasi perbedaan kepada pengelola dashboard. Bobot 3: Menggunakan laporan sumber tanpa memberi tahu pengelola. Bobot 2: Memilih angka yang terlihat paling baik. Bobot 1: Mengubah data sumber agar cocok. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [1, 4, 3, 2, 5]}, {"category": "TKP — Teknologi Informasi dan Komunikasi", "section": "TKP", "q": "Sistem pelayanan tidak dapat diakses sementara.", "options": ["Mengaktifkan prosedur cadangan resmi dan menginformasikan gangguan", "Menghapus data agar sistem lebih ringan", "Menggunakan aplikasi pribadi untuk data sensitif", "Menunggu sistem pulih tanpa alternatif", "Melaporkan gangguan dan memberi estimasi jika tersedia"], "answer": 0, "explanation": "Bobot 5: Mengaktifkan prosedur cadangan resmi dan menginformasikan gangguan. Bobot 4: Melaporkan gangguan dan memberi estimasi jika tersedia. Bobot 3: Menunggu sistem pulih tanpa alternatif. Bobot 2: Menggunakan aplikasi pribadi untuk data sensitif. Bobot 1: Menghapus data agar sistem lebih ringan. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [5, 1, 2, 3, 4]}, {"category": "TKP — Teknologi Informasi dan Komunikasi", "section": "TKP", "q": "Rekan meminta akun Anda untuk menyelesaikan tugas mendesak.", "options": ["Menunda bantuan tanpa memberi arahan", "Menolak berbagi akun dan membantu memperoleh akses resmi", "Memberikan akun dan kata sandi permanen", "Meminjamkan akun dengan pengawasan", "Mengarahkan rekan ke administrator"], "answer": 1, "explanation": "Bobot 5: Menolak berbagi akun dan membantu memperoleh akses resmi. Bobot 4: Mengarahkan rekan ke administrator. Bobot 3: Menunda bantuan tanpa memberi arahan. Bobot 2: Meminjamkan akun dengan pengawasan. Bobot 1: Memberikan akun dan kata sandi permanen. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [3, 5, 1, 2, 4]}, {"category": "TKP — Profesionalisme", "section": "TKP", "q": "Anda mendapat dua tugas mendesak dengan tenggat bersamaan.", "options": ["Menunggu salah satu tenggat terlewati", "Menilai prioritas dan berkoordinasi untuk menyepakati jadwal realistis", "Mengerjakan tugas paling mendesak dan memberi kabar", "Mengerjakan tugas yang paling mudah dahulu", "Mengaku kedua tugas selesai padahal belum"], "answer": 1, "explanation": "Bobot 5: Menilai prioritas dan berkoordinasi untuk menyepakati jadwal realistis. Bobot 4: Mengerjakan tugas paling mendesak dan memberi kabar. Bobot 3: Mengerjakan tugas yang paling mudah dahulu. Bobot 2: Menunggu salah satu tenggat terlewati. Bobot 1: Mengaku kedua tugas selesai padahal belum. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [2, 5, 4, 3, 1]}, {"category": "TKP — Profesionalisme", "section": "TKP", "q": "Anda menemukan kesalahan pada laporan yang sudah dikirim.", "options": ["Mengirim versi koreksi dengan penjelasan singkat", "Menghapus bukti kesalahan", "Memperbaiki salinan pribadi saja", "Menunggu penerima menemukan kesalahan", "Memberi tahu penerima, mengirim koreksi dan mencatat perubahan"], "answer": 4, "explanation": "Bobot 5: Memberi tahu penerima, mengirim koreksi dan mencatat perubahan. Bobot 4: Mengirim versi koreksi dengan penjelasan singkat. Bobot 3: Memperbaiki salinan pribadi saja. Bobot 2: Menunggu penerima menemukan kesalahan. Bobot 1: Menghapus bukti kesalahan. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [4, 1, 3, 2, 5]}, {"category": "TKP — Profesionalisme", "section": "TKP", "q": "Tugas baru memerlukan keterampilan yang belum Anda kuasai.", "options": ["Mencoba sendiri tanpa rencana", "Menolak tugas tanpa membahas solusi", "Mengaku ahli dan mengabaikan risiko", "Meminta pelatihan kepada atasan", "Mempelajari keterampilan dan meminta bimbingan sambil menyusun target"], "answer": 4, "explanation": "Bobot 5: Mempelajari keterampilan dan meminta bimbingan sambil menyusun target. Bobot 4: Meminta pelatihan kepada atasan. Bobot 3: Mencoba sendiri tanpa rencana. Bobot 2: Menolak tugas tanpa membahas solusi. Bobot 1: Mengaku ahli dan mengabaikan risiko. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [3, 2, 1, 4, 5]}, {"category": "TKP — Profesionalisme", "section": "TKP", "q": "Rekan sering terlambat menyerahkan bagian pekerjaan.", "options": ["Mengeluh kepada rekan lain", "Mengambil alih tugas tanpa membahas penyebab", "Mengingatkan tenggat secara sopan", "Mempermalukan rekan di depan umum", "Membahas hambatan secara pribadi dan menyepakati tindak lanjut"], "answer": 4, "explanation": "Bobot 5: Membahas hambatan secara pribadi dan menyepakati tindak lanjut. Bobot 4: Mengingatkan tenggat secara sopan. Bobot 3: Mengambil alih tugas tanpa membahas penyebab. Bobot 2: Mengeluh kepada rekan lain. Bobot 1: Mempermalukan rekan di depan umum. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [2, 3, 4, 1, 5]}, {"category": "TKP — Profesionalisme", "section": "TKP", "q": "Pimpinan memberi umpan balik bahwa laporan Anda terlalu panjang.", "options": ["Meminta kriteria, memperbaiki struktur dan mempertahankan informasi penting", "Menghapus bagian secara acak", "Meringkas laporan sesuai arahan", "Mengabaikan umpan balik", "Menyalahkan pimpinan"], "answer": 0, "explanation": "Bobot 5: Meminta kriteria, memperbaiki struktur dan mempertahankan informasi penting. Bobot 4: Meringkas laporan sesuai arahan. Bobot 3: Menghapus bagian secara acak. Bobot 2: Mengabaikan umpan balik. Bobot 1: Menyalahkan pimpinan. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [5, 3, 4, 2, 1]}, {"category": "TKP — Profesionalisme", "section": "TKP", "q": "Anda harus meninggalkan kantor sebelum tugas rutin selesai karena keadaan darurat.", "options": ["Menginformasikan kondisi dan mengatur serah terima sesuai prosedur", "Mengirim pesan kepada rekan tanpa rincian tugas", "Pergi tanpa pemberitahuan", "Memberi tahu atasan dan meminta izin", "Memalsukan catatan penyelesaian"], "answer": 0, "explanation": "Bobot 5: Menginformasikan kondisi dan mengatur serah terima sesuai prosedur. Bobot 4: Memberi tahu atasan dan meminta izin. Bobot 3: Mengirim pesan kepada rekan tanpa rincian tugas. Bobot 2: Pergi tanpa pemberitahuan. Bobot 1: Memalsukan catatan penyelesaian. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [5, 3, 2, 4, 1]}, {"category": "TKP — Profesionalisme", "section": "TKP", "q": "Target bulanan tidak tercapai meski tim sudah bekerja keras.", "options": ["Menyembunyikan hasil buruk", "Memalsukan capaian", "Melaporkan hasil dan meminta arahan", "Menambah jam kerja tanpa evaluasi", "Menganalisis penyebab, menyampaikan hasil jujur dan merancang perbaikan"], "answer": 4, "explanation": "Bobot 5: Menganalisis penyebab, menyampaikan hasil jujur dan merancang perbaikan. Bobot 4: Melaporkan hasil dan meminta arahan. Bobot 3: Menambah jam kerja tanpa evaluasi. Bobot 2: Menyembunyikan hasil buruk. Bobot 1: Memalsukan capaian. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [2, 1, 4, 3, 5]}, {"category": "TKP — Profesionalisme", "section": "TKP", "q": "Anda diminta menilai hasil kerja teman dekat.", "options": ["Menilai sesuai rubrik tanpa perlakuan khusus", "Meminta orang lain memeriksa tanpa alasan jelas", "Memberi kelonggaran karena pertemanan", "Menggunakan rubrik objektif dan mengungkap konflik kepentingan bila relevan", "Memberikan nilai maksimum tanpa pemeriksaan"], "answer": 3, "explanation": "Bobot 5: Menggunakan rubrik objektif dan mengungkap konflik kepentingan bila relevan. Bobot 4: Menilai sesuai rubrik tanpa perlakuan khusus. Bobot 3: Meminta orang lain memeriksa tanpa alasan jelas. Bobot 2: Memberi kelonggaran karena pertemanan. Bobot 1: Memberikan nilai maksimum tanpa pemeriksaan. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [4, 3, 2, 5, 1]}, {"category": "TKP — Profesionalisme", "section": "TKP", "q": "Peraturan kerja baru berbeda dari kebiasaan lama.", "options": ["Mengajak tim mengabaikan aturan", "Mempelajari aturan, meminta klarifikasi dan menyesuaikan proses", "Tetap memakai aturan lama tanpa konfirmasi", "Menunggu rekan lain menerapkan terlebih dahulu", "Mengikuti aturan baru setelah membaca panduan"], "answer": 1, "explanation": "Bobot 5: Mempelajari aturan, meminta klarifikasi dan menyesuaikan proses. Bobot 4: Mengikuti aturan baru setelah membaca panduan. Bobot 3: Menunggu rekan lain menerapkan terlebih dahulu. Bobot 2: Tetap memakai aturan lama tanpa konfirmasi. Bobot 1: Mengajak tim mengabaikan aturan. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [1, 5, 2, 3, 4]}, {"category": "TKP — Anti Radikalisme", "section": "TKP", "q": "Grup kerja menerima ajakan kekerasan terhadap kelompok berbeda.", "options": ["Mengabaikan ajakan yang berulang", "Tidak menyebarkan, melaporkan melalui kanal resmi dan menjaga keselamatan", "Mengingatkan anggota agar tidak meneruskan serta melapor", "Keluar dari grup tanpa melapor", "Mendukung ajakan kekerasan"], "answer": 1, "explanation": "Bobot 5: Tidak menyebarkan, melaporkan melalui kanal resmi dan menjaga keselamatan. Bobot 4: Mengingatkan anggota agar tidak meneruskan serta melapor. Bobot 3: Keluar dari grup tanpa melapor. Bobot 2: Mengabaikan ajakan yang berulang. Bobot 1: Mendukung ajakan kekerasan. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [2, 5, 4, 3, 1]}, {"category": "TKP — Anti Radikalisme", "section": "TKP", "q": "Rekan menyatakan semua orang yang berbeda keyakinan harus dikucilkan.", "options": ["Mengajak rekan berdialog secara pribadi", "Membiarkan diskriminasi terjadi", "Menolak diskriminasi dengan santun dan menguatkan prinsip kesetaraan", "Mengalihkan pembicaraan", "Ikut mengucilkan kelompok tersebut"], "answer": 2, "explanation": "Bobot 5: Menolak diskriminasi dengan santun dan menguatkan prinsip kesetaraan. Bobot 4: Mengajak rekan berdialog secara pribadi. Bobot 3: Mengalihkan pembicaraan. Bobot 2: Membiarkan diskriminasi terjadi. Bobot 1: Ikut mengucilkan kelompok tersebut. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [4, 2, 5, 3, 1]}, {"category": "TKP — Anti Radikalisme", "section": "TKP", "q": "Sebuah undangan kegiatan memuat seruan kebencian dan ancaman.", "options": ["Memverifikasi informasi secara aman dan melapor kepada pihak berwenang", "Mengajak orang menghadiri kegiatan tersebut", "Menghapus undangan tanpa tindak lanjut", "Meneruskan undangan tanpa konteks", "Menolak undangan dan memberi tahu pengelola"], "answer": 0, "explanation": "Bobot 5: Memverifikasi informasi secara aman dan melapor kepada pihak berwenang. Bobot 4: Menolak undangan dan memberi tahu pengelola. Bobot 3: Menghapus undangan tanpa tindak lanjut. Bobot 2: Meneruskan undangan tanpa konteks. Bobot 1: Mengajak orang menghadiri kegiatan tersebut. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [5, 1, 3, 2, 4]}, {"category": "TKP — Anti Radikalisme", "section": "TKP", "q": "Dalam forum, peserta berbeda pandangan politik secara damai.", "options": ["Membatasi pendapat yang tidak disukai", "Menjaga dialog berbasis fakta dan menghormati hak berpendapat", "Menghindari diskusi tanpa mengganggu peserta", "Mengingatkan aturan diskusi yang sopan", "Mengancam peserta berbeda pandangan"], "answer": 1, "explanation": "Bobot 5: Menjaga dialog berbasis fakta dan menghormati hak berpendapat. Bobot 4: Mengingatkan aturan diskusi yang sopan. Bobot 3: Menghindari diskusi tanpa mengganggu peserta. Bobot 2: Membatasi pendapat yang tidak disukai. Bobot 1: Mengancam peserta berbeda pandangan. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [2, 5, 3, 4, 1]}, {"category": "TKP — Anti Radikalisme", "section": "TKP", "q": "Anda melihat unggahan yang mengajak menyerang tempat ibadah.", "options": ["Tidak menyebarkan unggahan dan segera melapor melalui kanal yang tepat", "Mendukung serangan", "Mengomentari unggahan secara provokatif", "Melaporkan unggahan ke platform", "Memblokir akun tanpa pelaporan"], "answer": 0, "explanation": "Bobot 5: Tidak menyebarkan unggahan dan segera melapor melalui kanal yang tepat. Bobot 4: Melaporkan unggahan ke platform. Bobot 3: Memblokir akun tanpa pelaporan. Bobot 2: Mengomentari unggahan secara provokatif. Bobot 1: Mendukung serangan. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [5, 1, 2, 4, 3]}, {"category": "TKP — Anti Radikalisme", "section": "TKP", "q": "Seorang siswa mengajukan pertanyaan kritis tentang kebijakan negara secara damai.", "options": ["Menanggapi dengan fakta dan membuka ruang diskusi yang aman", "Menjawab singkat tanpa dialog", "Mengintimidasi siswa", "Menganggap kritik sebagai ancaman tanpa dasar", "Mengarahkan pada sumber resmi dan diskusi lanjutan"], "answer": 0, "explanation": "Bobot 5: Menanggapi dengan fakta dan membuka ruang diskusi yang aman. Bobot 4: Mengarahkan pada sumber resmi dan diskusi lanjutan. Bobot 3: Menjawab singkat tanpa dialog. Bobot 2: Menganggap kritik sebagai ancaman tanpa dasar. Bobot 1: Mengintimidasi siswa. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [5, 3, 1, 2, 4]}, {"category": "TKP — Anti Radikalisme", "section": "TKP", "q": "Kegiatan komunitas mengundang peserta lintas agama untuk kerja sosial.", "options": ["Hadir tanpa berinteraksi dengan kelompok lain", "Menghasut peserta untuk membenci kelompok lain", "Menolak kerja sama semata karena perbedaan agama", "Mendukung kerja sama setara dan menghormati keyakinan masing-masing", "Berpartisipasi sesuai peran yang disepakati"], "answer": 3, "explanation": "Bobot 5: Mendukung kerja sama setara dan menghormati keyakinan masing-masing. Bobot 4: Berpartisipasi sesuai peran yang disepakati. Bobot 3: Hadir tanpa berinteraksi dengan kelompok lain. Bobot 2: Menolak kerja sama semata karena perbedaan agama. Bobot 1: Menghasut peserta untuk membenci kelompok lain. Penilaian latihan didasarkan pada efektivitas, tanggung jawab, kepatuhan dan dampak tindakan; bukan kunci resmi BKN.", "weights": [3, 1, 2, 5, 4]}];
+
+    // STATE UJIAN
+    let currentIdx = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let doubtFlags = new Array(questions.length).fill(false);
+    let totalSeconds = 110 * 60; // 110 menit
+    let timerInterval = null;
+    let examActive = false;
+    let examFinished = false;
+    let violations = 0;
+    const MAX_VIOLATIONS = 3;
+    let studentName = "";
+    let startTime = null;
+    let lastViolationTimestamp = 0;
+    let finalSummaryData = null;
+
+    function toggleStartButton() {
+      const val = document.getElementById("student-name").value.trim();
+      if (val) {
+        document.getElementById("name-warning").classList.add("hidden");
+      }
+    }
+
+    function requestFullScreenMode() {
+      const elem = document.documentElement;
+      if (!document.fullscreenElement) {
+        if (elem.requestFullscreen) {
+          elem.requestFullscreen().catch(() => {});
+        } else if (elem.webkitRequestFullscreen) {
+          elem.webkitRequestFullscreen();
+        }
+      }
+    }
+
+    function startExam() {
+      const nameInput = document.getElementById("student-name").value.trim();
+      if (!nameInput) {
+        document.getElementById("name-warning").classList.remove("hidden");
+        document.getElementById("student-name").focus();
+        return;
+      }
+
+      studentName = nameInput;
+      document.getElementById("display-student-name").textContent = studentName;
+
+      requestFullScreenMode();
+
+      document.getElementById("start-screen").classList.add("hidden");
+      document.getElementById("exam-screen").classList.remove("hidden");
+      const statusBar = document.getElementById("exam-status-bar");
+      statusBar.classList.remove("hidden");
+      statusBar.classList.add("flex");
+
+      examActive = true;
+      startTime = new Date();
+
+      renderQuestion();
+      renderNavGrid();
+      updateTimerUI();
+      startTimer();
+    }
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        if (!examActive) return;
+        totalSeconds = Math.max(0, Math.ceil((startTime.getTime()+110*60000-Date.now())/1000));
+        if (totalSeconds <= 0) {
+          totalSeconds = 0;
+          updateTimerUI();
+          finishExam(false);
+          return;
+        }
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const mins = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
+      const secs = String(totalSeconds % 60).padStart(2, "0");
+      document.getElementById("timer-display").textContent = `${mins}:${secs}`;
+    }
+
+    function renderQuestion() {
+      const item = questions[currentIdx];
+      document.getElementById("q-number-badge").textContent = `Soal No. ${currentIdx + 1} / ${questions.length}`;
+      document.getElementById("q-category-badge").textContent = item.category;
+      document.getElementById("question-text").textContent = item.q;
+
+      const letters = ["A", "B", "C", "D", "E"];
+      const container = document.getElementById("options-container");
+
+      container.innerHTML = item.options.map((opt, idx) => {
+        const isSelected = userAnswers[currentIdx] === idx;
+        return `
+          <button
+            type="button"
+            onclick="selectOption(${idx})"
+            class="w-full text-left p-4 rounded-2xl border-2 transition flex items-center gap-3.5 cursor-pointer ${
+              isSelected
+                ? "border-brandBlue bg-blue-50/70 text-brandBlue font-bold shadow-sm"
+                : "border-slate-200 hover:border-brandOrange/60 hover:bg-orange-50/30 text-slate-700 font-medium"
+            }"
+          >
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 ${
+              isSelected ? "bg-brandBlue text-white" : "bg-slate-100 text-slate-600"
+            }">
+              ${letters[idx]}
+            </span>
+            <span class="text-sm sm:text-base">${opt}</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("btn-prev").disabled = currentIdx === 0;
+      document.getElementById("btn-next").textContent =
+        currentIdx === questions.length - 1 ? "Selesai Ujian ✓" : "Selanjutnya →";
+    }
+
+    function selectOption(optIdx) {
+      userAnswers[currentIdx] = optIdx;
+      renderQuestion();
+      renderNavGrid();
+    }
+
+    function toggleDoubt() {
+      doubtFlags[currentIdx] = !doubtFlags[currentIdx];
+      renderNavGrid();
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+        renderNavGrid();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIdx < questions.length - 1) {
+        currentIdx++;
+        renderQuestion();
+        renderNavGrid();
+      } else {
+        confirmFinish();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      currentIdx = idx;
+      renderQuestion();
+      renderNavGrid();
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById("nav-grid");
+      const answeredTotal = userAnswers.filter(a => a !== null).length;
+      document.getElementById("answered-count").textContent = `${answeredTotal}/${questions.length} Terjawab`;
+
+      grid.innerHTML = questions.map((_, idx) => {
+        const isCurrent = idx === currentIdx;
+        const isDoubt = doubtFlags[idx];
+        const isAnswered = userAnswers[idx] !== null;
+
+        let colorClass = "bg-slate-100 text-slate-600 border-slate-200";
+        if (isDoubt) {
+          colorClass = "bg-brandOrange text-white border-brandOrange";
+        } else if (isAnswered) {
+          colorClass = "bg-brandBlue text-white border-brandBlue";
+        }
+
+        const ringClass = isCurrent ? "ring-2 ring-offset-2 ring-brandOrange" : "";
+
+        return `
+          <button
+            type="button"
+            onclick="jumpToQuestion(${idx})"
+            class="h-10 rounded-xl border text-xs font-extrabold transition cursor-pointer ${colorClass} ${ringClass}"
+          >
+            ${idx + 1}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function confirmFinish() {
+      const unanswered = userAnswers.filter(a => a === null).length;
+      const msg = unanswered > 0
+        ? `Masih ada ${unanswered} soal yang belum dijawab. Yakin ingin mengakhiri dan mengumpulkan ujian sekarang?`
+        : "Semua soal sudah terjawab. Kumpulkan jawaban sekarang?";
+      if (confirm(msg)) {
+        finishExam(false);
+      }
+    }
+
+    // DETEKSI KELUAR CHROME / PINDAH TAB / KELUAR FULLSCREEN
+    function triggerViolation(reasonText) {
+      if (!examActive || examFinished) return;
+
+      const now = Date.now();
+      if (!document.getElementById("violation-modal").classList.contains("hidden") || now - lastViolationTimestamp < 1200) return; // cegah double-trigger bersamaan
+      lastViolationTimestamp = now;
+
+      violations++;
+      document.getElementById("violation-badge").textContent = `${violations} / ${MAX_VIOLATIONS}`;
+
+      if (violations >= MAX_VIOLATIONS) {
+        // 3x keluar -> otomatis exit dan selesaikan ujian
+        document.getElementById("violation-modal").classList.add("hidden");
+        finishExam(true);
+      } else {
+        document.getElementById("modal-violation-count").textContent = violations;
+        document.getElementById("violation-message").textContent =
+          `${reasonText} Jika mencapai 3 kali pelanggaran, ujian akan otomatis dihentikan (exit).`;
+        const modal = document.getElementById("violation-modal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+    }
+
+    function acknowledgeViolation() {
+      const modal = document.getElementById("violation-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      requestFullScreenMode();
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && examActive && !examFinished) {
+        triggerViolation("Kamu terdeteksi berpindah tab atau meminimalkan browser Chrome.");
+      }
+    });
+
+    window.addEventListener("blur", () => {
+      if (examActive && !examFinished) {
+        triggerViolation("Jendela ujian kehilangan fokus (membuka jendela/aplikasi lain).");
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && examActive && !examFinished) {
+        triggerViolation("Kamu keluar dari mode Layar Penuh (Fullscreen).");
+      }
+    });
+
+    // SELESAI UJIAN & ANALISIS HASIL
+    function finishExam(forcedExit) {
+      if (examFinished) return;
+      examFinished = true;
+      examActive = false;
+      clearInterval(timerInterval);
+
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+
+      document.getElementById("exam-screen").classList.add("hidden");
+      document.getElementById("exam-status-bar").classList.add("hidden");
+      document.getElementById("violation-modal").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+
+      if (forcedExit) {
+        document.getElementById("terminated-banner").classList.remove("hidden");
+      }
+
+      // Hitung skor keseluruhan & per kategori
+      let correctCount = 0;
+      let wrongCount = 0;
+      let emptyCount = 0;
+
+      const stats = {};
+      let points = 0;
+      const sections = {TWK:0,TIU:0,TKP:0};
+
+      questions.forEach((item, idx) => {
+        const uAns = userAnswers[idx];
+        const s = stats[item.category] ||= {total:0,correct:0,wrongOrEmpty:0,points:0};
+        const p = uAns === null ? 0 : item.weights ? item.weights[uAns] : uAns === item.answer ? 5 : 0;
+        points += p; sections[item.section] += p; s.points += p; s.total++;
+
+        if (uAns === null) {
+          emptyCount++;
+          stats[item.category].wrongOrEmpty++;
+        } else if (uAns === item.answer) {
+          correctCount++;
+          stats[item.category].correct++;
+        } else {
+          wrongCount++;
+          stats[item.category].wrongOrEmpty++;
+        }
+      });
+
+      const finalScore = points;
+      const elapsedSec = Math.max(1, Math.floor((new Date() - startTime) / 1000));
+      const elapsedMin = Math.floor(elapsedSec / 60);
+      const elapsedRemSec = elapsedSec % 60;
+
+      document.getElementById("res-name").textContent = studentName;
+      document.getElementById("res-meta").textContent =
+        `Durasi Pengerjaan: ${elapsedMin} menit ${elapsedRemSec} detik • Pelanggaran Layar: ${violations}x`;
+      document.getElementById("res-score").textContent = finalScore;
+      document.getElementById("res-correct").textContent = correctCount;
+      document.getElementById("res-wrong").textContent = wrongCount;
+      document.getElementById("res-empty").textContent = emptyCount;
+
+      finalSummaryData = {
+        nama: studentName,
+        skor: finalScore,
+        benar: correctCount,
+        total: questions.length,
+        pelanggaran: violations,
+        sections
+      };
+
+      // Render Tabel Kemampuan
+      const tbody = document.getElementById("ability-table-body");
+      tbody.innerHTML = Object.keys(stats).map(cat => {
+        const s = stats[cat];
+        const acc = Math.round((s.points / (s.total * 5)) * 100);
+        let badge = "";
+        if (acc >= 85) {
+          badge = `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Sangat Menguasai</span>`;
+        } else if (acc >= 65) {
+          badge = `<span class="px-2.5 py-1 rounded-full bg-blue-100 text-brandBlue text-xs font-extrabold">Cukup Baik</span>`;
+        } else {
+          badge = `<span class="px-2.5 py-1 rounded-full bg-orange-100 text-brandOrange-dark text-xs font-extrabold">Perlu Latihan Lagi</span>`;
+        }
+
+        return `
+          <tr>
+            <td class="py-3.5 px-4 font-extrabold text-brandBlue">${cat}</td>
+            <td class="py-3.5 px-4 text-center font-semibold">${s.total}</td>
+            <td class="py-3.5 px-4 text-center font-extrabold text-emerald-600">${s.correct}</td>
+            <td class="py-3.5 px-4 text-center font-extrabold text-rose-600">${s.wrongOrEmpty}</td>
+            <td class="py-3.5 px-4 text-center font-extrabold text-slate-800">${acc}%</td>
+            <td class="py-3.5 px-4">${badge}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("res-meta").textContent += ` • TWK: ${sections.TWK} • TIU: ${sections.TIU} • TKP: ${sections.TKP}`;
+      renderReview("all");
+    }
+
+    function renderReview(mode) {
+      const btnAll = document.getElementById("filter-all");
+      const btnWrong = document.getElementById("filter-wrong");
+
+      if (mode === "all") {
+        btnAll.className = "px-3.5 py-2 rounded-xl bg-brandBlue text-white text-xs font-extrabold cursor-pointer";
+        btnWrong.className = "px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-700 text-xs font-extrabold cursor-pointer";
+      } else {
+        btnWrong.className = "px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold cursor-pointer";
+        btnAll.className = "px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-brandBlue text-xs font-extrabold cursor-pointer";
+      }
+
+      const letters = ["A", "B", "C", "D", "E"];
+      const reviewList = document.getElementById("review-list");
+
+      const itemsToRender = questions
+        .map((item, idx) => ({ item, idx, uAns: userAnswers[idx] }))
+        .filter(entry => mode === "all" || entry.uAns !== entry.item.answer);
+
+      if (itemsToRender.length === 0) {
+        reviewList.innerHTML = `<div class="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-bold text-center">Luar biasa! Semua jawaban optimal.</div>`;
+        return;
+      }
+
+      reviewList.innerHTML = itemsToRender.map(({ item, idx, uAns }) => {
+        const isCorrect = uAns === item.answer;
+        const isEmpty = uAns === null;
+
+        const statusBadge = isCorrect
+          ? `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">✓ Optimal</span>`
+          : isEmpty
+          ? `<span class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-extrabold">• Tidak Dijawab</span>`
+          : `<span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">Belum optimal</span>`;
+
+        const userText = isEmpty
+          ? `<span class="text-slate-500 italic">Tidak memilih jawaban</span>`
+          : `<span class="${isCorrect ? "text-emerald-700" : "text-rose-700"} font-bold">${letters[uAns]}. ${item.options[uAns]}</span>`;
+
+        const keyText = `<span class="text-brandBlue font-extrabold">${letters[item.answer]}. ${item.options[item.answer]}</span>`;
+
+        return `
+          <div class="p-5 sm:p-6 rounded-2xl border ${isCorrect ? "border-slate-200 bg-white" : "border-rose-200 bg-rose-50/120"} space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-brandBlue text-white text-xs font-extrabold">No. ${idx + 1}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-orange-100 text-brandOrange-dark text-xs font-bold">${item.category}</span>
+              </div>
+              ${statusBadge}
+            </div>
+
+            <p class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed">${item.q}</p>
+
+            <div class="grid sm:grid-cols-2 gap-2.5 text-xs sm:text-sm bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+              <div>Jawaban Kamu: ${userText}</div>
+              <div>Jawaban terbaik: ${keyText}</div>
+            </div>
+
+            <div class="text-xs sm:text-sm text-slate-700 bg-blue-50/60 border-l-4 border-brandOrange p-3.5 rounded-r-xl leading-relaxed">
+              <strong class="text-brandBlue">Pembahasan:</strong> ${item.explanation} ${item.weights ? `<br>Bobot opsi: ${item.weights.map((w,i)=>letters[i]+": "+w).join(" • ")} | Poin kamu: ${uAns===null?0:item.weights[uAns]}/5` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function sendResultToWA() {
+      if (!finalSummaryData) return;
+      const d = finalSummaryData;
+      const text = `Halo Kak, saya *${d.nama}* telah menyelesaikan Evaluasi 03 — TKD.\nSkor: ${d.skor}/${questions.length*5}\nTWK: ${d.sections.TWK}\nTIU: ${d.sections.TIU}\nTKP: ${d.sections.TKP}\nJawaban optimal: ${d.benar}/${d.total}\nPelanggaran: ${d.pelanggaran}x`;
+      window.open(`https://wa.me/6289525084045?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    }
+  </script>
+</body>
+</html>

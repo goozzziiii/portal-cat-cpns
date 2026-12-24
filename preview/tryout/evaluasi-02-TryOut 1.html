@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
-<head><script src="../assets/js/result-engine.js"></script>
+<head><script src="../assets/js/result-engine.js?v=26"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title> Evaluasi 03 — TKD (TWK, TIU, TKP) | Utama Future Academy</title>
@@ -109,7 +109,7 @@
         </div>
 
         <div class="flex flex-col sm:flex-row gap-3 pt-1">
-          <a href="index.html" class="sm:w-1/3 py-3.5 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-50 text-sm font-bold text-center transition">
+          <a href="../index.html?v=26" class="sm:w-1/3 py-3.5 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-50 text-sm font-bold text-center transition">
             ← Kembali
           </a>
           <button
@@ -281,7 +281,7 @@
           >
             📲 Kirim Hasil ke WhatsApp Mentor
           </button>
-          <a href="index.html" class="px-5 py-3 rounded-xl bg-brandBlue hover:bg-brandBlue-light text-white text-xs sm:text-sm font-extrabold transition">
+          <a href="../index.html?v=26" class="px-5 py-3 rounded-xl bg-brandBlue hover:bg-brandBlue-light text-white text-xs sm:text-sm font-extrabold transition">
             ← Kembali ke Portal Utama
           </a>
         </div>
@@ -632,7 +632,7 @@
       const finalScore = points;
       const elapsedSec = Math.max(1, Math.floor((new Date() - startTime) / 1000));
       const elapsedMin = Math.floor(elapsedSec / 60);
-try{UFAResults.save({exam:'Tryout SKD 01',file:"evaluasi-02-TryOut 1.html",attemptId:String(+startTime),score:finalScore,max:questions.length*5,sections,duration:elapsedSec,forced:!!forcedExit});}catch(e){console.warn(e);alert('Nilai tidak dapat disimpan ke dashboard.');}
+try{UFAResults.save({exam:'Tryout SKD 01',file:"evaluasi-02-TryOut 1.html",attemptId:crypto.randomUUID(),score:finalScore,max:questions.length*5,sections,duration:elapsedSec,forced:!!forcedExit});document.getElementById('res-meta').textContent+='';}catch(e){console.warn(e);alert('Nilai tidak dapat disimpan ke dashboard.');}
       const elapsedRemSec = elapsedSec % 60;
 
       document.getElementById("res-name").textContent = studentName;
@@ -754,5 +754,5 @@ try{UFAResults.save({exam:'Tryout SKD 01',file:"evaluasi-02-TryOut 1.html",attem
       window.open(`https://wa.me/6289525084045?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     }
   </script>
-<a href="../index.html" style="position:fixed;bottom:8px;right:8px;background:#10243e;color:white;padding:8px;z-index:100">Dashboard preview</a></body>
+<a href="../index.html?v=26" style="position:fixed;bottom:8px;right:8px;background:#10243e;color:white;padding:8px;z-index:100">Dashboard preview</a></body>
 </html>

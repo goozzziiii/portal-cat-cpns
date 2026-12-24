@@ -1,5 +1,46 @@
 {
   "title": "Target belajar",
   "message": "Belum ada tugas baru dari tutor.",
-  "assignments": []
+  "assignments": [
+    {
+      "type": "tryout",
+      "file": "tryout-02.html",
+      "title": "Tryout 02",
+      "deadline": "2026-12-27",
+      "duration": 0,
+      "priority": "wajib",
+      "instruction": "",
+      "id": "11adfb1d-7969-4272-ac3a-7dba2db8c839"
+    },
+    {
+      "type": "evaluasi",
+      "file": "evaluasi-02-taksiran-hitung-cepat.html",
+      "title": "Evaluasi 02 Taksiran Hitung Cepat",
+      "deadline": "2026-12-25",
+      "duration": 0,
+      "priority": "wajib",
+      "instruction": "",
+      "id": "bf2e88df-5c16-40a5-ac36-91e2523ea800"
+    },
+    {
+      "type": "evaluasi",
+      "file": "evaluasi-03-taksiran-presisi.html",
+      "title": "Evaluasi 03 Taksiran Presisi",
+      "deadline": "2026-12-25",
+      "duration": 0,
+      "priority": "wajib",
+      "instruction": "",
+      "id": "9f2597e6-f9a3-4d17-9ea3-ab5954a1b63d"
+    },
+    {
+      "type": "posttest",
+      "file": "posttest-02-matriks.html",
+      "title": "Posttest 02 Matriks",
+      "deadline": "2026-12-27",
+      "duration": 0,
+      "priority": "wajib",
+      "instruction": "",
+      "id": "16d37336-2283-4f46-9c82-a37be432161d"
+    }
+  ]
 }

@@ -120,7 +120,7 @@
   </section>
 
   <!-- KONTEN UTAMA -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-1 w-full">
+  <section id="ufa-new" style="max-width:1200px;margin:24px auto;padding:20px;background:white;border:1px solid #ddd;border-radius:16px"><h2 style="font-size:24px;font-weight:bold;color:#10294b">Target belajar Kak Syauqi</h2><p id="assignment-message"></p><div id="assignments"></div><p><a href="admin/assignment-editor.html">Editor tugas tutor</a></p><hr><h2 style="font-size:24px;font-weight:bold;color:#10294b">Tryout Center</h2><div id="tryouts"></div><h3>Riwayat nilai lokal</h3><div id="scores"></div><canvas id="trend" width="600" height="180" style="max-width:100%"></canvas></section><script src="assets/js/result-engine.js"></script><script src="assets/js/dashboard.js" defer></script><main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-1 w-full">
 
     <!-- 1. MODUL EVALUASI UTAMA (PRETEST-* & POSTTEST-*) -->
     <div id="modul-aktif-wrapper" class="mb-14">
@@ -263,7 +263,7 @@
 
       try {
         const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/`);
-        const files = await res.json();
+        const root = await res.json(); if(!res.ok || !Array.isArray(root)) throw Error("Catalog unavailable"); const treeRes=await fetch("https://api.github.com/repos/goozzziiii/portal-cat-cpns/git/trees/ufa-portal-v2?recursive=1"); const tree=await treeRes.json(); const files=treeRes.ok&&!tree.truncated&&Array.isArray(tree.tree)?tree.tree.filter(x=>x.type==="blob").map(x=>({type:"file",name:x.path.split("/").pop(),path:x.path})):root.map(x=>({...x,path:x.name}));
 
         // 1. KELOMPOKKAN PRETEST-*.HTML & POSTTEST-*.HTML
         const babMap = {};
@@ -276,12 +276,12 @@
           if (lower.startsWith("pretest-") && lower.endsWith(".html")) {
             const slug = lower.slice(8, -5);
             if (!babMap[slug]) babMap[slug] = {};
-            babMap[slug].pretest = file.name;
+            babMap[slug].pretest = file.path;
           } else if (lower.startsWith("posttest-") && lower.endsWith(".html")) {
             const slug = lower.slice(9, -5);
             if (!babMap[slug]) babMap[slug] = {};
-            babMap[slug].posttest = file.name;
-          } else if ((lower.startsWith("evaluasi-") || lower.startsWith("kuis-")) && lower.endsWith(".html")) {
+            babMap[slug].posttest = file.path;
+          } else if ((lower.startsWith("evaluasi-") || lower.startsWith("kuis-") || lower.startsWith("tryout-") || file.path.startsWith("tryout/")) && lower.endsWith(".html")) {
             evaluasiHtmlFiles.push(file);
           }
         });
@@ -418,7 +418,7 @@
                 .replace(/\.html$/i, "")
             );
             return `
-              <a href="${file.name}" class="bg-white rounded-2xl border-2 border-navy/15 p-6 hover:border-gold hover:shadow-md transition flex flex-col justify-between group">
+              <a href="${encodeURI(file.path)}" class="bg-white rounded-2xl border-2 border-navy/15 p-6 hover:border-gold hover:shadow-md transition flex flex-col justify-between group">
                 <div>
                   <div class="flex items-center justify-between">
                     <span class="text-xs font-extrabold text-navy uppercase">Evaluasi ${String(idx + 1).padStart(2, '0')}</span>
@@ -442,7 +442,7 @@
           const lower = f.name.toLowerCase();
           if (!lower.endsWith(".pdf") && !lower.endsWith(".pptx")) return;
 
-          if (lower.startsWith("soal-") || lower.startsWith("latihan-")) {
+          if (lower.startsWith("soal-") || lower.startsWith("latihan-") || f.path.startsWith("bank-soal/")) {
             soalPdfFiles.push(f);
           } else {
             materiFiles.push(f);
@@ -456,7 +456,7 @@
             const ext = file.name.split('.').pop().toUpperCase();
             const cleanTitle = formatTitle(file.name.replace(/\.(pdf|pptx)$/i, ""));
             return `
-              <a href="${file.name}" target="_blank" class="bg-white rounded-2xl border border-slate-200 p-6 hover:border-navy hover:shadow-md transition flex flex-col justify-between group">
+              <a href="${encodeURI(file.path)}" target="_blank" class="bg-white rounded-2xl border border-slate-200 p-6 hover:border-navy hover:shadow-md transition flex flex-col justify-between group">
                 <div>
                   <div class="flex items-center justify-between">
                     <span class="text-xs font-extrabold text-gold-dark uppercase">Slide ${String(idx + 1).padStart(2, '0')}</span>
@@ -481,7 +481,7 @@
                 .replace(/\.pdf$/i, "")
             );
             return `
-              <a href="${file.name}" target="_blank" class="bg-white rounded-2xl border border-slate-200 p-6 hover:border-gold hover:shadow-md transition flex flex-col justify-between group">
+              <a href="${encodeURI(file.path)}" target="_blank" class="bg-white rounded-2xl border border-slate-200 p-6 hover:border-gold hover:shadow-md transition flex flex-col justify-between group">
                 <div>
                   <div class="flex items-center justify-between">
                     <span class="text-xs font-extrabold text-navy uppercase">Paket Soal ${String(idx + 1).padStart(2, '0')}</span>

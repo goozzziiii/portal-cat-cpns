@@ -1,4 +1,4 @@
-/* Numerical generators: five templates per difficulty. */
+/* Numerical generators: twenty templates per difficulty. */
 window.UFAPuzzles=(()=>{const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const make=(text,answer,explain,wrong)=>({text,answer,explain,wrong});const groups={
 800:[
 ()=>{let a=R(11,99),b=R(2,19),c=R(2,9);return make(a+' + '+b+' × '+c,a+b*c,'Perkalian dahulu: '+b*c+', lalu tambah '+a,[(a+b)*c,a+b+c,a*b+c])},
@@ -60,4 +60,39 @@ a=>[`Untung Rp${200*a} dari modal Rp${1000*a}. Persen untung?`,20,'Untung / moda
 a=>[`Skala 1:1000, jarak peta ${a} cm. Jarak nyata (m)?`,10*a,'Kalikan 1000 lalu bagi 100.'],
 a=>[`Debit ${a} L/menit selama 15 menit. Volume (L)?`,15*a,'Debit × waktu.']
 ].forEach(fn=>add(1200,fn));
+
+[
+(a,b)=>[`Jika ${b}(x − 2) = ${b*a}, x?`,a+2,'Bagi koefisien lalu tambah 2.'],
+(a,b)=>[`Jika x/${b} + 3 = ${a+3}, x?`,a*b,'Kurangi 3 lalu kalikan penyebut.'],
+a=>[`Jumlah 5 bilangan bulat berurutan mulai ${a}?`,5*a+10,'Lima kali bilangan tengah.'],
+a=>[`Jumlah 6 bilangan genap berurutan mulai ${2*a}?`,12*a+30,'Jumlah deret beda 2.'],
+(a,b)=>[`Suku ke-12 deret aritmetika a=${a}, beda=${b}?`,a+11*b,'Un = a + (n−1)b.'],
+a=>[`Jumlah 10 suku deret ${a}, ${a+2}, ${a+4}, ...?`,10*a+90,'Sn = n(a+Un)/2.'],
+a=>[`Suku ke-6 deret ${a}, ${2*a}, ${4*a}, ...?`,32*a,'Kalikan suku awal dengan 2 pangkat 5.'],
+a=>[`Rata-rata 5 angka ${a}. Ditambah angka ${a+6}. Rata-rata baru?`,a+1,'Total baru dibagi 6.'],
+a=>[`Rata-rata 8 nilai ${a}. Nilai ${a+7} dihapus. Rata-rata baru?`,a-1,'Kurangi nilai dari total lalu bagi 7.'],
+(a,b)=>[`Dua kendaraan saling mendekat, laju ${a} dan ${2*a} km/jam, jarak ${3*a*b} km. Bertemu setelah ... jam.`,b,'Jarak dibagi jumlah laju.'],
+(a,b)=>[`A ${3*a} km/jam mengejar B ${2*a} km/jam. Selisih awal ${a*b} km. Waktu (jam)?`,b,'Jarak awal dibagi selisih laju.'],
+a=>[`Modal Rp${1000*a} rugi 15%. Harga jual?`,850*a,'Harga jual = 85% modal.'],
+(a,b)=>[`Rp${1000*a} bunga tunggal 10% per tahun selama ${b} tahun. Saldo?`,1000*a+100*a*b,'Modal + bunga per tahun × waktu.'],
+(a,b)=>[`Persegi panjang luas ${a*b} cm², lebar ${a} cm. Keliling?`,2*(a+b),'Panjang = luas / lebar.'],
+a=>[`Peluang mengambil merah dari ${a} merah dan ${3*a} biru (dalam %)?`,25,'Merah dibagi total × 100%.']
+].forEach(fn=>add(1600,fn));
+[
+a=>[`Harga Rp${1000*a} diskon 10% lalu 20%. Harga akhir?`,720*a,'Kalikan 0,9 × 0,8.'],
+a=>[`Modal Rp${10000*a} bunga majemuk 10% selama 2 tahun. Saldo?`,12100*a,'Modal × 1,1².'],
+a=>[`A dan B masing-masing selesai dalam ${2*a} hari. Bersama (hari)?`,a,'Jumlahkan laju kerja.'],
+a=>[`A selesai dalam ${3*a} hari, B ${6*a} hari. Bersama (hari)?`,2*a,'1/T = 1/(3a) + 1/(6a).'],
+(a,b)=>[`Pipa mengisi ${3*a} L/menit, bocor ${a} L/menit. Isi ${2*a*b} L butuh ... menit.`,b,'Volume dibagi debit bersih.'],
+(a,b)=>[`Campur ${a} L larutan ${2*b}% dengan ${a} L larutan ${6*b}%. Konsentrasi (%)?`,4*b,'Rata-rata dengan volume sama.'],
+a=>[`Rata-rata ${a} siswa 70 dan ${2*a} siswa 85. Rata-rata gabungan?`,80,'Jumlah nilai dibagi jumlah siswa.'],
+a=>[`Deret ${[1,2,3,4,5].map(i=>a*i*i).join(', ')}, ...`,36*a,'Pola a × n².'],
+a=>[`Deret ${[1,2,3,4].map(i=>a*i**3).join(', ')}, ...`,125*a,'Pola a × n³.'],
+(a,b)=>[`Deret ${[a,b,a+b,a+2*b,2*a+3*b].join(', ')}, ...`,3*a+5*b,'Jumlah dua suku sebelumnya.'],
+a=>[`Ada ${a} peserta. Setiap pasangan berjabat tangan sekali. Total?`,a*(a-1)/2,'Kombinasi n pilih 2.'],
+a=>[`Dari ${a} orang dipilih ketua dan wakil. Banyak susunan?`,a*(a-1),'Urutan jabatan berbeda.'],
+a=>[`Pergi ${2*a} km/jam, pulang ${6*a} km/jam, jarak sama. Laju rata-rata?`,3*a,'Rata-rata harmonik = 2ab/(a+b).'],
+(a,b)=>[`Usia A tiga kali B. Selisih ${2*a} tahun. Jumlah usia ${b} tahun lagi?`,4*a+2*b,'B=a, A=3a; tambah usia keduanya.'],
+a=>[`Harga setelah kenaikan 25% Rp${1250*a}. Jika harga awal turun 10%, menjadi?`,900*a,'Bagi 1,25 lalu kali 0,9.']
+].forEach(fn=>add(2000,fn));
 function gcd(a,b){while(b)[a,b]=[b,a%b];return a}function generate(d){const list=groups[d];const q=list[R(0,list.length-1)]();const opts=new Set([q.answer]);for(const v of q.wrong)if(Number.isSafeInteger(v))opts.add(v);for(let k=1;opts.size<4;k++)opts.add(q.answer+k);const choices=[...opts].slice(0,4);for(let i=3;i>0;i--){const j=R(0,i);[choices[i],choices[j]]=[choices[j],choices[i]]}return {...q,choices,d}}return {generate,groups}})();

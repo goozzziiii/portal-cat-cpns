@@ -41,6 +41,16 @@
       "priority": "wajib",
       "instruction": "",
       "id": "16d37336-2283-4f46-9c82-a37be432161d"
+    },
+    {
+      "type": "posttest",
+      "file": "posttest-03-taksiran.html",
+      "title": "Posttest 03 Taksiran",
+      "deadline": "2027-01-07",
+      "duration": 0,
+      "priority": "wajib",
+      "instruction": "Kerjakan nanti aja setelah tahun baru",
+      "id": "e57be104-afcf-42c4-ad77-3d7763d9f8ff"
     }
   ]
 }

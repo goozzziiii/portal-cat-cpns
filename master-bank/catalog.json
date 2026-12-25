@@ -1,0 +1,1316 @@
+[
+  {
+    "original": "34. SOAL TIU.pdf",
+    "status": "classified",
+    "id": "TIU-001",
+    "path": "CPNS-SKD/TIU/TIU-001 - SOAL TIU.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 10,
+    "sha256": "0556a75000bf74a5601c8a409176bf9243f82a1cd2699aa2c5fa6ec143b94d16"
+  },
+  {
+    "original": "CPNS_TKP_40_Soal.pdf",
+    "status": "classified",
+    "id": "TKP-001",
+    "path": "CPNS-SKD/TKP/TKP-001 - CPNS TKP 40 Soal.pdf",
+    "category": "CPNS-SKD/TKP",
+    "pages": 14,
+    "sha256": "b457672569444f74f3c725ce2c128e82d53e7245a640e55e7d7c7d2fceab2c17"
+  },
+  {
+    "original": "Simulasi_SKD_2026.pdf",
+    "status": "classified",
+    "id": "SKD-001",
+    "path": "CPNS-SKD/SKD/SKD-001 - Simulasi SKD 2026.pdf",
+    "category": "CPNS-SKD/SKD",
+    "pages": 42,
+    "sha256": "388475d3e6c37546cefe9aebf11f9b584a8a275f928547c44d8be343c2f6218e"
+  },
+  {
+    "original": "02. TWK INTEGRITAS.pdf",
+    "status": "classified",
+    "id": "TWK-001",
+    "path": "CPNS-SKD/TWK/TWK-001 - TWK INTEGRITAS.pdf",
+    "category": "CPNS-SKD/TWK",
+    "pages": 8,
+    "sha256": "58734aac7196d6e9ee843517ff30f345d86835b3d31788c5a27db14a0c2735ee"
+  },
+  {
+    "original": "03. TWK BELA NEGARA.pdf",
+    "status": "classified",
+    "id": "TWK-002",
+    "path": "CPNS-SKD/TWK/TWK-002 - TWK BELA NEGARA.pdf",
+    "category": "CPNS-SKD/TWK",
+    "pages": 7,
+    "sha256": "33a81eabc563d62ad7f675bb93d7423b311458a56e423bb2a96c65cab1ecf60e"
+  },
+  {
+    "original": "49. TIU MODEL TERBARU.pdf",
+    "status": "classified",
+    "id": "TIU-002",
+    "path": "CPNS-SKD/TIU/TIU-002 - TIU MODEL TERBARU.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 8,
+    "sha256": "2ef78940028d510ab8e6278b170b631be4424b2653f7f5dcdee8c5353f5fd7e2"
+  },
+  {
+    "original": "Kunci_Pretest_Figural.pdf",
+    "status": "classified",
+    "id": "TIU-003",
+    "path": "CPNS-SKD/TIU/TIU-003 - Kunci Pretest Figural.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 1,
+    "sha256": "e7ed2ba6b2601ad423dd8db1d0a4e0f38e9a3ac42163be3e312fa672acdc0593"
+  },
+  {
+    "original": "TWK_HOTS_Paket1_30Soal.pdf",
+    "status": "classified",
+    "id": "TWK-003",
+    "path": "CPNS-SKD/TWK/TWK-003 - TWK HOTS Paket1 30Soal.pdf",
+    "category": "CPNS-SKD/TWK",
+    "pages": 11,
+    "sha256": "755a1b9b352a01fa1005f4b789b4608d0638b2867ba53de78a65a071358d05a2"
+  },
+  {
+    "original": "TWK_HOTS_Paket2_30Soal.pdf",
+    "status": "classified",
+    "id": "TWK-004",
+    "path": "CPNS-SKD/TWK/TWK-004 - TWK HOTS Paket2 30Soal.pdf",
+    "category": "CPNS-SKD/TWK",
+    "pages": 11,
+    "sha256": "370e0b4f2161890480caba57788cef28c8eb2b0932e1d70a95963fe7a61d7928"
+  },
+  {
+    "original": "TWK_HOTS_Paket3_30Soal.pdf",
+    "status": "classified",
+    "id": "TWK-005",
+    "path": "CPNS-SKD/TWK/TWK-005 - TWK HOTS Paket3 30Soal.pdf",
+    "category": "CPNS-SKD/TWK",
+    "pages": 11,
+    "sha256": "2740e055a32ed18d2f630a9fe20ddaf71d685e49772fd4f218a7dc2fffe8acae"
+  },
+  {
+    "original": "TWK_HOTS_Paket4_30Soal.pdf",
+    "status": "classified",
+    "id": "TWK-006",
+    "path": "CPNS-SKD/TWK/TWK-006 - TWK HOTS Paket4 30Soal.pdf",
+    "category": "CPNS-SKD/TWK",
+    "pages": 11,
+    "sha256": "55634a40dccd33d39f456c21e10e4ba573e048cc3a34e36254d8c970deed12df"
+  },
+  {
+    "original": "34. PEMBAHASAN SOAL TIU.pdf",
+    "status": "classified",
+    "id": "TIU-004",
+    "path": "CPNS-SKD/TIU/TIU-004 - PEMBAHASAN SOAL TIU.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 10,
+    "sha256": "c807a3ff62963d0c1b7bc5015b96ac56ef2bd2aa9265d5b8027440f9dd325f1a"
+  },
+  {
+    "original": "Kecukupan dan Silogisme.pdf",
+    "status": "classified",
+    "id": "TIU-005",
+    "path": "CPNS-SKD/TIU/TIU-005 - Kecukupan dan Silogisme.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 13,
+    "sha256": "a9dee8f51acf8d62f4747d6d3f6410f6ff0ef417a40dd72b990baa1c6aa95b7f"
+  },
+  {
+    "original": "05. TWK BAHASA INDONESIA.pdf",
+    "status": "classified",
+    "id": "TWK-007",
+    "path": "CPNS-SKD/TWK/TWK-007 - TWK BAHASA INDONESIA.pdf",
+    "category": "CPNS-SKD/TWK",
+    "pages": 8,
+    "sha256": "ffa5f978f87dda628dc68f1efdd0047e111b0c21448430d2ec055aa2b2730f88"
+  },
+  {
+    "original": "Latihan_Soal_TKP_50_Soal.pdf",
+    "status": "classified",
+    "id": "TKP-002",
+    "path": "CPNS-SKD/TKP/TKP-002 - Latihan Soal TKP 50 Soal.pdf",
+    "category": "CPNS-SKD/TKP",
+    "pages": 16,
+    "sha256": "4661d4b2c0dd03c836f5adb35b45adf3719669e82009ada52fe0cb50f5783ec4"
+  },
+  {
+    "original": "Latihan_Soal_TKP_Paket_2.pdf",
+    "status": "classified",
+    "id": "TKP-003",
+    "path": "CPNS-SKD/TKP/TKP-003 - Latihan Soal TKP Paket 2.pdf",
+    "category": "CPNS-SKD/TKP",
+    "pages": 13,
+    "sha256": "752ca97696dbe8b6f3d07fa873dee04d6d20ad8616e4936970c8024835a109e0"
+  },
+  {
+    "original": "Latihan_Soal_TWK_50_Soal.pdf",
+    "status": "classified",
+    "id": "TWK-008",
+    "path": "CPNS-SKD/TWK/TWK-008 - Latihan Soal TWK 50 Soal.pdf",
+    "category": "CPNS-SKD/TWK",
+    "pages": 11,
+    "sha256": "f5147c14f8c8d0f4018fe4afa7d3caff02660f900278d1242ba0cea43b3fa3a9"
+  },
+  {
+    "original": "Latihan_Soal_TWK_Paket_2.pdf",
+    "status": "classified",
+    "id": "TWK-009",
+    "path": "CPNS-SKD/TWK/TWK-009 - Latihan Soal TWK Paket 2.pdf",
+    "category": "CPNS-SKD/TWK",
+    "pages": 9,
+    "sha256": "db65de8601a27862ab7bfb143b3fd6f952b1abb13a7503b680b9cac39da73bd9"
+  },
+  {
+    "original": "psikotes_soal_pembahasan.pdf",
+    "status": "classified",
+    "id": "UNH-PSI-001",
+    "path": "UNHAN/Psikotes-IQ/UNH-PSI-001 - psikotes soal pembahasan.pdf",
+    "category": "UNHAN/Psikotes-IQ",
+    "pages": 12,
+    "sha256": "a2e0592dd48afa2918b470f2a8b9342313cb0b6a4a9de0434e506ac3a34fcd4b"
+  },
+  {
+    "original": "Soal Hitung Cepat 40 soal.pdf",
+    "status": "classified",
+    "id": "TIU-006",
+    "path": "CPNS-SKD/TIU/TIU-006 - Soal Hitung Cepat 40 soal.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 13,
+    "sha256": "b77ad92a7c98fdc679089d8ffe0c7af3c2cfc51126d78e56c0ff69c7af92b9a7"
+  },
+  {
+    "original": "psikotes_soal_pembahasan-1.pdf",
+    "status": "classified",
+    "id": "UNH-PSI-002",
+    "path": "UNHAN/Psikotes-IQ/UNH-PSI-002 - psikotes soal pembahasan-1.pdf",
+    "category": "UNHAN/Psikotes-IQ",
+    "pages": 17,
+    "sha256": "80a5921b0df6289b0c5656de7609b9847bd13fe685cdfc8586c9b0c3fc4b84dc"
+  },
+  {
+    "original": "Soal_Gambar_dan_Pembahasan.pdf",
+    "status": "classified",
+    "id": "TIU-007",
+    "path": "CPNS-SKD/TIU/TIU-007 - Soal Gambar dan Pembahasan.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 3,
+    "sha256": "6ee220aa7583cc02ed7976504dac4f9ed5dbbb99b181947bb882b0f63d5b48e6"
+  },
+  {
+    "original": "Kunci_TWK_Penalaran_30_Soal.pdf",
+    "status": "classified",
+    "id": "TWK-010",
+    "path": "CPNS-SKD/TWK/TWK-010 - Kunci TWK Penalaran 30 Soal.pdf",
+    "category": "CPNS-SKD/TWK",
+    "pages": 2,
+    "sha256": "8ede2f4c8cd3491df3979abb200b397ce418ab01d137d4628276ed9d7c91fb7f"
+  },
+  {
+    "original": "Post_Test_Perbandingan_HOTS.pdf",
+    "status": "classified",
+    "id": "TIU-008",
+    "path": "CPNS-SKD/TIU/TIU-008 - Post Test Perbandingan HOTS.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 2,
+    "sha256": "e0ed27fa3b09bb6f0e56b2b931014b6a825b13e87624538d31587ed50f0ac8df"
+  },
+  {
+    "original": "Kunci_Post_Test_Perbandingan.pdf",
+    "status": "classified",
+    "id": "TIU-009",
+    "path": "CPNS-SKD/TIU/TIU-009 - Kunci Post Test Perbandingan.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 1,
+    "sha256": "b9a155161b0a5de5321f9f167df54e31376805d280ffc95ee7ec04b948f68dda"
+  },
+  {
+    "original": "IQ_Mensa_Kunci_dan_Pembahasan.pdf",
+    "status": "classified",
+    "id": "UNH-PSI-003",
+    "path": "UNHAN/Psikotes-IQ/UNH-PSI-003 - IQ Mensa Kunci dan Pembahasan.pdf",
+    "category": "UNHAN/Psikotes-IQ",
+    "pages": 36,
+    "sha256": "ff34238fb946c83f932e91a4024f5e282ec295e8396f66cf4794f302b5e729f8"
+  },
+  {
+    "original": "Rumus_Deret_Angka_Model_Tabel.pdf",
+    "status": "classified",
+    "id": "TIU-010",
+    "path": "CPNS-SKD/TIU/TIU-010 - Rumus Deret Angka Model Tabel.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 5,
+    "sha256": "d8532f0ee1949347cec648f323938392f0ece9e81dc33a05abc09bd1edcb355c"
+  },
+  {
+    "original": "Soal_Gambar_1-15_dan_Pembahasan.pdf",
+    "status": "classified",
+    "id": "TIU-011",
+    "path": "CPNS-SKD/TIU/TIU-011 - Soal Gambar 1-15 dan Pembahasan.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 7,
+    "sha256": "1527da93383f0a82459facb71f80cd664be0eff86590b25b013dd842fc76e6f2"
+  },
+  {
+    "original": "Soal_SKD_Pembahasan_dan_Latihan.pdf",
+    "status": "classified",
+    "id": "SKD-002",
+    "path": "CPNS-SKD/SKD/SKD-002 - Soal SKD Pembahasan dan Latihan.pdf",
+    "category": "CPNS-SKD/SKD",
+    "pages": 38,
+    "sha256": "af3eb8c407abbbc9042fc57bc30c77cebc11e9f676293a7d8f016d6ba5d94239"
+  },
+  {
+    "original": "49. PEMBAHASAN TIU MODEL TERBARU.pdf",
+    "status": "classified",
+    "id": "TIU-012",
+    "path": "CPNS-SKD/TIU/TIU-012 - PEMBAHASAN TIU MODEL TERBARU.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 8,
+    "sha256": "57402eb3cfe7ab9de22e9b1d1d3597878b295076c006e3186b7a8f16b6830644"
+  },
+  {
+    "original": "Kumpulan_Soal_FR_SKD_Sekdin_2026.pdf",
+    "status": "classified",
+    "id": "KED-FR-001",
+    "path": "Kedinasan/FR-2026/KED-FR-001 - Kumpulan Soal FR SKD Sekdin 2026.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 32,
+    "sha256": "1030dadbf806ff32d8604f53fa6c9dedfe8ee2d8e8bdd0759642e02c786b6e0d"
+  },
+  {
+    "original": "Revisi_TIU_SKD_CPNS_2026_35_Soal.pdf",
+    "status": "classified",
+    "id": "TIU-013",
+    "path": "CPNS-SKD/TIU/TIU-013 - Revisi TIU SKD CPNS 2026 35 Soal.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 12,
+    "sha256": "e77c4b2bb0faaae32545dd10fdb498d97d3aa18f5bf36c877638273c8a6db027"
+  },
+  {
+    "original": "Silogisme_50_Soal_dan_Pembahasan.pdf",
+    "status": "classified",
+    "id": "TIU-014",
+    "path": "CPNS-SKD/TIU/TIU-014 - Silogisme 50 Soal dan Pembahasan.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 11,
+    "sha256": "29a859afff4db32a13b111c028dcdd3a1614bd20c15ad18f63f822b13016c93f"
+  },
+  {
+    "original": "04. TWK EMPAT KONSENSUS KEBANGSAAN.pdf",
+    "status": "classified",
+    "id": "TWK-011",
+    "path": "CPNS-SKD/TWK/TWK-011 - TWK EMPAT KONSENSUS KEBANGSAAN.pdf",
+    "category": "CPNS-SKD/TWK",
+    "pages": 7,
+    "sha256": "130bc0ebb74a50ae36dfee7015e29775450984bf9c3125fa393f7aa7124e8889"
+  },
+  {
+    "original": "Latihan_Soal_TWK_Penalaran_30_Soal.pdf",
+    "status": "classified",
+    "id": "TWK-012",
+    "path": "CPNS-SKD/TWK/TWK-012 - Latihan Soal TWK Penalaran 30 Soal.pdf",
+    "category": "CPNS-SKD/TWK",
+    "pages": 8,
+    "sha256": "823e78ffe0b0aa6e03df0f83420f53d52c61dd5598f230aa64d6de2228b6d29d"
+  },
+  {
+    "original": "Pembahasan_Pretest_Figural_Matriks.pdf",
+    "status": "classified",
+    "id": "TIU-015",
+    "path": "CPNS-SKD/TIU/TIU-015 - Pembahasan Pretest Figural Matriks.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 8,
+    "sha256": "bb2b0bb9578e311182d40c1067a5d17e91418540d8b19a05e3aab98ce0b7b81d"
+  },
+  {
+    "original": "Soal_dan_Pembahasan_Verbal_Numerik.pdf",
+    "status": "classified",
+    "id": "TIU-016",
+    "path": "CPNS-SKD/TIU/TIU-016 - Soal dan Pembahasan Verbal Numerik.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 13,
+    "sha256": "1a8c6a5d05967fa43ebf650d317d4ebe00eed2317ce2fbcde8ca6be7b8e57613"
+  },
+  {
+    "original": "Latihan_Soal_TIU_SKD_Kedinasan_2026.pdf",
+    "status": "classified",
+    "id": "TIU-017",
+    "path": "CPNS-SKD/TIU/TIU-017 - Latihan Soal TIU SKD Kedinasan 2026.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 19,
+    "sha256": "353b1ee659f629a602191c507acc0e1f98ab7afb07c43dd64961205935516a6f"
+  },
+  {
+    "original": "Latihan_Soal_TIU_20_Soal_Akademi_UFA.pdf",
+    "status": "classified",
+    "id": "TIU-018",
+    "path": "CPNS-SKD/TIU/TIU-018 - Latihan Soal TIU 20 Soal Akademi UFA.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 12,
+    "sha256": "3a6cef9bc8a920f0288134323f752add080cf9071e555cb1cbc384c69061599e"
+  },
+  {
+    "original": "Soal Numerik Berhitung - 260921104629.pdf",
+    "status": "classified",
+    "id": "TIU-019",
+    "path": "CPNS-SKD/TIU/TIU-019 - Soal Numerik Berhitung - 260921104629.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 9,
+    "sha256": "38e1038a2c0e125add1c11ebf321dbca0f15a0ba20ba2e6d24c966105357a85b"
+  },
+  {
+    "original": "Kunci_Jawaban_dan_Skor_TWK_TKP_50_Soal.pdf",
+    "status": "classified",
+    "id": "SKD-003",
+    "path": "CPNS-SKD/SKD/SKD-003 - Kunci Jawaban dan Skor TWK TKP 50 Soal.pdf",
+    "category": "CPNS-SKD/SKD",
+    "pages": 2,
+    "sha256": "2cb9d9b799f713b06477b3fcd0353e5df223ecdf1d792036e3a0d0b8321a191d"
+  },
+  {
+    "original": "Latihan_Soal_TIU_Pola_Numerik_SKD_2026.pdf",
+    "status": "classified",
+    "id": "TIU-020",
+    "path": "CPNS-SKD/TIU/TIU-020 - Latihan Soal TIU Pola Numerik SKD 2026.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 21,
+    "sha256": "b95fca1c81dbbba59d7e4e097002cef84151093b4761903e3bada4022c17c897"
+  },
+  {
+    "original": "Modul_Perbandingan_Kuantitatif_CPNS_2026.pdf",
+    "status": "classified",
+    "id": "TIU-021",
+    "path": "CPNS-SKD/TIU/TIU-021 - Modul Perbandingan Kuantitatif CPNS 2026.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 29,
+    "sha256": "6ba58a4adc998d88566feea5b1bb2e5d2a28d407cca730fd0557dad15e6d05ac"
+  },
+  {
+    "original": "Pretest_Perbandingan_Kuantitatif_10_Soal.pdf",
+    "status": "classified",
+    "id": "TIU-022",
+    "path": "CPNS-SKD/TIU/TIU-022 - Pretest Perbandingan Kuantitatif 10 Soal.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 4,
+    "sha256": "c2abc21ebf432f2ed004ad3fe92209c2d4cece0fa7e09a6fd61ed58e7b424bee"
+  },
+  {
+    "original": "Soal_TIU_Tipe_35_36_Hitung_Cepat_20_Soal.pdf",
+    "status": "classified",
+    "id": "TIU-023",
+    "path": "CPNS-SKD/TIU/TIU-023 - Soal TIU Tipe 35 36 Hitung Cepat 20 Soal.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 7,
+    "sha256": "4b45760791c808c3d22c1a9267a990cef6db13af40d57f7494c8b189e2636f32"
+  },
+  {
+    "original": "Kumpulan_Soal_FR_SKD_Sekdin_2026_Gabungan.pdf",
+    "status": "classified",
+    "id": "KED-FR-002",
+    "path": "Kedinasan/FR-2026/KED-FR-002 - Kumpulan Soal FR SKD Sekdin 2026 Gabungan.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 27,
+    "sha256": "0cabe6e2cff674377b4ee1c9ce311074d5029469ff1c5a90d7ec323228460a1d"
+  },
+  {
+    "original": "Soal_Perbandingan_Kuantitatif_2_dan_3_Data.pdf",
+    "status": "classified",
+    "id": "TIU-024",
+    "path": "CPNS-SKD/TIU/TIU-024 - Soal Perbandingan Kuantitatif 2 dan 3 Data.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 11,
+    "sha256": "341e524c32a8bef62148c70a6bcb5417667e6360d9f5f561e6ecf07819fbc64f"
+  },
+  {
+    "original": "Kumpulan_Soal_dan_Pembahasan_SKD_Sekdin_2026.pdf",
+    "status": "classified",
+    "id": "SKD-004",
+    "path": "CPNS-SKD/SKD/SKD-004 - Kumpulan Soal dan Pembahasan SKD Sekdin 2026.pdf",
+    "category": "CPNS-SKD/SKD",
+    "pages": 25,
+    "sha256": "d2a1f1a6c30e503d35eaccb92c598bd2bcf855bbd1926f4b76d81c72bab6c34d"
+  },
+  {
+    "original": "Latihan_TIU_TKD_UNHAN_Deret_Angka_Model_Tabel.pdf",
+    "status": "classified",
+    "id": "UNH-TKD-001",
+    "path": "UNHAN/TKD/UNH-TKD-001 - Latihan TIU TKD UNHAN Deret Angka Model Tabel.pdf",
+    "category": "UNHAN/TKD",
+    "pages": 4,
+    "sha256": "0ea44babd36b6e035976d4f44833302d878dc760f13d2ba36187420c1cf65c04"
+  },
+  {
+    "original": "Kumpulan_Soal_dan_Pembahasan_SKD_Sekdin_2026-1.pdf",
+    "status": "classified",
+    "id": "SKD-005",
+    "path": "CPNS-SKD/SKD/SKD-005 - Kumpulan Soal dan Pembahasan SKD Sekdin 2026-1.pdf",
+    "category": "CPNS-SKD/SKD",
+    "pages": 25,
+    "sha256": "34c0623990060362ecd62735ceb51982d072d83c12c03c860c2af439b170b603"
+  },
+  {
+    "original": "Soal_Psikotes_Matrik_Gambar_dan_Jawaban_20_Soal.pdf",
+    "status": "classified",
+    "id": "UNH-PSI-004",
+    "path": "UNHAN/Psikotes-IQ/UNH-PSI-004 - Soal Psikotes Matrik Gambar dan Jawaban 20 Soal.pdf",
+    "category": "UNHAN/Psikotes-IQ",
+    "pages": 10,
+    "sha256": "97cd7e1737ba314f432bf4a40cda5ff6853fbcc364edb14b88fe35b28541bda6"
+  },
+  {
+    "original": "Pretest_Perbandingan_Kuantitatif_3_Variabel_SOAL.pdf",
+    "status": "classified",
+    "id": "TIU-025",
+    "path": "CPNS-SKD/TIU/TIU-025 - Pretest Perbandingan Kuantitatif 3 Variabel SOAL.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 3,
+    "sha256": "a777354143ecc51d94942f5e5ec999c231db9c2918ab9d1bddb8483704cca3af"
+  },
+  {
+    "original": "Soal_Numerik_Berhitung_tanpa_Cover_dan_Watermark-1.pdf",
+    "status": "classified",
+    "id": "TIU-026",
+    "path": "CPNS-SKD/TIU/TIU-026 - Soal Numerik Berhitung tanpa Cover dan Watermark-1.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 6,
+    "sha256": "508312c4935543f503853c59993f2458f5a7041a86b97b6961bc7cfdf1160d75"
+  },
+  {
+    "original": "Soal Perbandingan Kuantitatif 2 &4 Variabel 20 soal.pdf",
+    "status": "classified",
+    "id": "TIU-027",
+    "path": "CPNS-SKD/TIU/TIU-027 - Soal Perbandingan Kuantitatif 2 &4 Variabel 20 soal.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 7,
+    "sha256": "0c0f2d4778f72d235d4c6c6980ac8537ad9f8c7a161eb30fd89e71dabf2a57ed"
+  },
+  {
+    "original": "Soal Numerik Perbandingan Kuantitatif - 260921104807.pdf",
+    "status": "classified",
+    "id": "TIU-028",
+    "path": "CPNS-SKD/TIU/TIU-028 - Soal Numerik Perbandingan Kuantitatif - 260921104807.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 15,
+    "sha256": "355d3da3776f58dbde79df9063958f1096831e33e6937b35842fee6d885561e5"
+  },
+  {
+    "original": "Pembahasan_Latihan_Perbandingan_Kuantitatif_CPNS_2026.pdf",
+    "status": "classified",
+    "id": "TIU-029",
+    "path": "CPNS-SKD/TIU/TIU-029 - Pembahasan Latihan Perbandingan Kuantitatif CPNS 2026.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 3,
+    "sha256": "95e049202a5db3ba5fa4f63ce56d01b3db674ca7e111c2a1a4de01d8ac73a7bb"
+  },
+  {
+    "original": "1. Bahas FR SKD Sekolah Kedinasan 2026_22 September_Batch 1.pdf",
+    "status": "classified",
+    "id": "KED-FR-003",
+    "path": "Kedinasan/FR-2026/KED-FR-003 - Bahas FR SKD Sekolah Kedinasan 2026 22 September Batch 1.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "f7ef23c21671b69156faced381b0ec9de8f281595554a31733bc7444565276c3"
+  },
+  {
+    "original": "2. Bahas FR SKD Sekolah Kedinasan 2026_22 September_Batch 2.pdf",
+    "status": "classified",
+    "id": "KED-FR-004",
+    "path": "Kedinasan/FR-2026/KED-FR-004 - Bahas FR SKD Sekolah Kedinasan 2026 22 September Batch 2.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "957cb9207fac3eefbfe0bc2c93d1bfc68cdb815d7ef170f71c849651dd1e0ea2"
+  },
+  {
+    "original": "3. Bahas FR SKD Sekolah Kedinasan 2026_22 September_Batch 3.pdf",
+    "status": "classified",
+    "id": "KED-FR-005",
+    "path": "Kedinasan/FR-2026/KED-FR-005 - Bahas FR SKD Sekolah Kedinasan 2026 22 September Batch 3.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "9abbc4574914d56ec49eae9eafa48e4aca0d6a5576710ad06515426438ee0b8e"
+  },
+  {
+    "original": "4. Bahas FR SKD Sekolah Kedinasan 2026_22 September_Batch 4.pdf",
+    "status": "classified",
+    "id": "KED-FR-006",
+    "path": "Kedinasan/FR-2026/KED-FR-006 - Bahas FR SKD Sekolah Kedinasan 2026 22 September Batch 4.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "9c36ff6777e5d8beea2be3e8719be29092ebd20d6589d20de37976feb827f374"
+  },
+  {
+    "original": "5. Bahas FR SKD Sekolah Kedinasan 2026_22 September_Batch 5.pdf",
+    "status": "classified",
+    "id": "KED-FR-007",
+    "path": "Kedinasan/FR-2026/KED-FR-007 - Bahas FR SKD Sekolah Kedinasan 2026 22 September Batch 5.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 4,
+    "sha256": "30d1c75c66b8df3a4a5370afd26c106d3750dd7ddf1c56f65d0b4c76208872c4"
+  },
+  {
+    "original": "21_Bahas_FR_SKD_Sekolah_Kedinasan_2026_23_September_Batch_21.pdf",
+    "status": "classified",
+    "id": "KED-FR-008",
+    "path": "Kedinasan/FR-2026/KED-FR-008 - Bahas FR SKD Sekolah Kedinasan 2026 23 September Batch 21.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "73b6cac82a1f4adbdd0347be36200366ef1c27839f04f13483cb92381a10622d"
+  },
+  {
+    "original": "Soal_Numerik_Perbandingan_Kuantitatif_REVISI_tanpa_Watermark.pdf",
+    "status": "classified",
+    "id": "TIU-030",
+    "path": "CPNS-SKD/TIU/TIU-030 - Soal Numerik Perbandingan Kuantitatif REVISI tanpa Watermark.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 14,
+    "sha256": "9db2dd3970b24ba3183344f6b14cd8b90268198687cb32b95459dd07d69d3703"
+  },
+  {
+    "original": "100_Sesi_4_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_27_September.pdf",
+    "status": "classified",
+    "id": "KED-FR-009",
+    "path": "Kedinasan/FR-2026/KED-FR-009 - Sesi 4 TIU Bahas FR SKD Sekolah Kedinasan 2026 27 September.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "63418f0e56de3328ba5be9b86bebc61b1f485352eb6a630c196174915ad126f7"
+  },
+  {
+    "original": "86_TWK_TIU_TKP_Bahas_FR_SKD_Sekolah_Kedinasan_2026_26_September.pdf",
+    "status": "classified",
+    "id": "KED-FR-010",
+    "path": "Kedinasan/FR-2026/KED-FR-010 - TWK TIU TKP Bahas FR SKD Sekolah Kedinasan 2026 26 September.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "6626e79d9069b594072466b9fcddba43e181cd510370506906fda19fdf866107"
+  },
+  {
+    "original": "Soal_Numerik_Perbandingan_Kuantitatif_tanpa_Cover_dan_Watermark.pdf",
+    "status": "classified",
+    "id": "TIU-031",
+    "path": "CPNS-SKD/TIU/TIU-031 - Soal Numerik Perbandingan Kuantitatif tanpa Cover dan Watermark.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 14,
+    "sha256": "180287b3ba02971bca6a8a32188d5b69400c090a3c9709f6318d53002dfcf5ef"
+  },
+  {
+    "original": "16_Sesi_4_Bahas_FR_SKD_Sekolah_Kedinasan_2026_22_September_Batch.pdf",
+    "status": "classified",
+    "id": "KED-FR-011",
+    "path": "Kedinasan/FR-2026/KED-FR-011 - Sesi 4 Bahas FR SKD Sekolah Kedinasan 2026 22 September Batch.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "803cbea3183f0f0c7457b9c727ae9b5324e345d30a99a9b3b600f9b1965d2318"
+  },
+  {
+    "original": "24_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_23_September_Batch_24.pdf",
+    "status": "classified",
+    "id": "KED-FR-012",
+    "path": "Kedinasan/FR-2026/KED-FR-012 - TIU Bahas FR SKD Sekolah Kedinasan 2026 23 September Batch 24.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 4,
+    "sha256": "57cb832ba4b34c78dfbeda84750a9880b987b33ab64fa94ee31942cb37bff10f"
+  },
+  {
+    "original": "25_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_23_September_Batch_25.pdf",
+    "status": "classified",
+    "id": "KED-FR-013",
+    "path": "Kedinasan/FR-2026/KED-FR-013 - TIU Bahas FR SKD Sekolah Kedinasan 2026 23 September Batch 25.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "7619d5bd29e99dfaadc4c384603a158f87278cf3c7a4c9e6a713614ecf45b6a0"
+  },
+  {
+    "original": "26_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_23_September_Batch_26.pdf",
+    "status": "classified",
+    "id": "KED-FR-014",
+    "path": "Kedinasan/FR-2026/KED-FR-014 - TIU Bahas FR SKD Sekolah Kedinasan 2026 23 September Batch 26.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 4,
+    "sha256": "60a928a3ddeb9c8abf91bf42db1f337a8a17001922c792e1415dc5abad8881dd"
+  },
+  {
+    "original": "30_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_23_September_Batch_30.pdf",
+    "status": "classified",
+    "id": "KED-FR-015",
+    "path": "Kedinasan/FR-2026/KED-FR-015 - TIU Bahas FR SKD Sekolah Kedinasan 2026 23 September Batch 30.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "84b6ea605333b1694ae3ecd562b5bf0cbd799a575e8139c6377ae94f19874900"
+  },
+  {
+    "original": "33_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_23_September_Batch_33.pdf",
+    "status": "classified",
+    "id": "KED-FR-016",
+    "path": "Kedinasan/FR-2026/KED-FR-016 - TIU Bahas FR SKD Sekolah Kedinasan 2026 23 September Batch 33.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "e479e1ffaa7cd967f53933e0ff705ff68f4f2611c29193ae741bfa6fae1a3e87"
+  },
+  {
+    "original": "34_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_23_September_Batch_34.pdf",
+    "status": "classified",
+    "id": "KED-FR-017",
+    "path": "Kedinasan/FR-2026/KED-FR-017 - TIU Bahas FR SKD Sekolah Kedinasan 2026 23 September Batch 34.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 4,
+    "sha256": "9a2bfedbc489d209bedbc924e07b730cc6d741ace1e4b1070583162bcb61a9c3"
+  },
+  {
+    "original": "36_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_23_September_Batch_36.pdf",
+    "status": "classified",
+    "id": "KED-FR-018",
+    "path": "Kedinasan/FR-2026/KED-FR-018 - TIU Bahas FR SKD Sekolah Kedinasan 2026 23 September Batch 36.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 4,
+    "sha256": "4c5585fe6ce8564c9d25f3e379c0ff4c4c6559c9323d232c324e39d35a82300e"
+  },
+  {
+    "original": "38_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_23_September_Batch_38.pdf",
+    "status": "classified",
+    "id": "KED-FR-019",
+    "path": "Kedinasan/FR-2026/KED-FR-019 - TIU Bahas FR SKD Sekolah Kedinasan 2026 23 September Batch 38.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "aa9a523e84ab5ea31c2b5f714a4616023b0805cddf76b69b636f4c1e642883c0"
+  },
+  {
+    "original": "39_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_23_September_Batch_39.pdf",
+    "status": "classified",
+    "id": "KED-FR-020",
+    "path": "Kedinasan/FR-2026/KED-FR-020 - TIU Bahas FR SKD Sekolah Kedinasan 2026 23 September Batch 39.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "80cd3135882c794d092c5d90c1fe01979e539ac733eb23cd65f1d101219625c4"
+  },
+  {
+    "original": "40_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_23_September_Batch_40.pdf",
+    "status": "classified",
+    "id": "KED-FR-021",
+    "path": "Kedinasan/FR-2026/KED-FR-021 - TIU Bahas FR SKD Sekolah Kedinasan 2026 23 September Batch 40.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 4,
+    "sha256": "36f3dc1ffa5e520a652d814acd3000461159027741905893f6cdc1a425a774bc"
+  },
+  {
+    "original": "41_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_24_September_Batch_41.pdf",
+    "status": "classified",
+    "id": "KED-FR-022",
+    "path": "Kedinasan/FR-2026/KED-FR-022 - TIU Bahas FR SKD Sekolah Kedinasan 2026 24 September Batch 41.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 4,
+    "sha256": "5426fc1f1444513bbc1574a994a76c6e218e64be37b7a0fd6370d498d2ca4b14"
+  },
+  {
+    "original": "42_TKP_Bahas_FR_SKD_Sekolah_Kedinasan_2026_24_September_Batch_42.pdf",
+    "status": "classified",
+    "id": "KED-FR-023",
+    "path": "Kedinasan/FR-2026/KED-FR-023 - TKP Bahas FR SKD Sekolah Kedinasan 2026 24 September Batch 42.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 4,
+    "sha256": "c34d780f1d7bb2d64fa0a6e5bee404604181e81828a9b245e491c64e74ccf5ef"
+  },
+  {
+    "original": "43_TWK_Bahas_FR_SKD_Sekolah_Kedinasan_2026_24_September_Batch_43.pdf",
+    "status": "classified",
+    "id": "KED-FR-024",
+    "path": "Kedinasan/FR-2026/KED-FR-024 - TWK Bahas FR SKD Sekolah Kedinasan 2026 24 September Batch 43.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "620f07319689bb650e1dadf049751f641899e3476c4f7656ba9d6a2925b696b1"
+  },
+  {
+    "original": "44_TWK_Bahas_FR_SKD_Sekolah_Kedinasan_2026_24_September_Batch_44.pdf",
+    "status": "classified",
+    "id": "KED-FR-025",
+    "path": "Kedinasan/FR-2026/KED-FR-025 - TWK Bahas FR SKD Sekolah Kedinasan 2026 24 September Batch 44.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 4,
+    "sha256": "ea49a0c966e559b695ed4e7de4ddcce3a552e1f80e72a7046a169393a9057e49"
+  },
+  {
+    "original": "45_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_24_September_Batch_45.pdf",
+    "status": "classified",
+    "id": "KED-FR-026",
+    "path": "Kedinasan/FR-2026/KED-FR-026 - TIU Bahas FR SKD Sekolah Kedinasan 2026 24 September Batch 45.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "feb2563d8584043657abbdc649e7cc6d0296a1083ae0340b323d981f3566f0bf"
+  },
+  {
+    "original": "48_TKP_Bahas_FR_SKD_Sekolah_Kedinasan_2026_24_September_Batch_48.pdf",
+    "status": "classified",
+    "id": "KED-FR-027",
+    "path": "Kedinasan/FR-2026/KED-FR-027 - TKP Bahas FR SKD Sekolah Kedinasan 2026 24 September Batch 48.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "a5658c2fce5e44e33425b3370a6f5d0f034ffc83bda9f0ffc681eeeae571441d"
+  },
+  {
+    "original": "53_TWK_Bahas_FR_SKD_Sekolah_Kedinasan_2026_24_September_Batch_53.pdf",
+    "status": "classified",
+    "id": "KED-FR-028",
+    "path": "Kedinasan/FR-2026/KED-FR-028 - TWK Bahas FR SKD Sekolah Kedinasan 2026 24 September Batch 53.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "ee3e4ce499891be0eba12695a92c79905817ee8577e9b9a03b7fb109ddc15ede"
+  },
+  {
+    "original": "58_TKP_Bahas_FR_SKD_Sekolah_Kedinasan_2026_24_September_Batch_58.pdf",
+    "status": "classified",
+    "id": "KED-FR-029",
+    "path": "Kedinasan/FR-2026/KED-FR-029 - TKP Bahas FR SKD Sekolah Kedinasan 2026 24 September Batch 58.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "be56dc0fa2d247d6efe047f2ef2d3bd85d3cdfc75cfa087e0894358a6d600381"
+  },
+  {
+    "original": "66_TKP_Bahas_FR_SKD_Sekolah_Kedinasan_2026_25_September_Batch_66.pdf",
+    "status": "classified",
+    "id": "KED-FR-030",
+    "path": "Kedinasan/FR-2026/KED-FR-030 - TKP Bahas FR SKD Sekolah Kedinasan 2026 25 September Batch 66.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "a7e07859dfabb0a3e43263639e279473ef19dfa28013b6b5eb28e7c4aa0a3528"
+  },
+  {
+    "original": "67_TWK_Bahas_FR_SKD_Sekolah_Kedinasan_2026_25_September_Batch_67.pdf",
+    "status": "classified",
+    "id": "KED-FR-031",
+    "path": "Kedinasan/FR-2026/KED-FR-031 - TWK Bahas FR SKD Sekolah Kedinasan 2026 25 September Batch 67.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "bc89720644f4723314d346cd3f131ade113ebeb84c3aa1b1aba2eabb4ca6acd5"
+  },
+  {
+    "original": "70_TWK_Bahas_FR_SKD_Sekolah_Kedinasan_2026_25_September_Batch_70.pdf",
+    "status": "classified",
+    "id": "KED-FR-032",
+    "path": "Kedinasan/FR-2026/KED-FR-032 - TWK Bahas FR SKD Sekolah Kedinasan 2026 25 September Batch 70.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "39ab6ceb81eb0b9356c48b8eb2701565dd5a9e35ad86b678af5052620bdd3fe6"
+  },
+  {
+    "original": "71_TWK_Bahas_FR_SKD_Sekolah_Kedinasan_2026_25_September_Batch_71.pdf",
+    "status": "classified",
+    "id": "KED-FR-033",
+    "path": "Kedinasan/FR-2026/KED-FR-033 - TWK Bahas FR SKD Sekolah Kedinasan 2026 25 September Batch 71.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "4594f8c9744c16df4b4cdc54e719aff5f8288866750abcdbcbc9900d6db53f5e"
+  },
+  {
+    "original": "72_TWK_Bahas_FR_SKD_Sekolah_Kedinasan_2026_25_September_Batch_72.pdf",
+    "status": "classified",
+    "id": "KED-FR-034",
+    "path": "Kedinasan/FR-2026/KED-FR-034 - TWK Bahas FR SKD Sekolah Kedinasan 2026 25 September Batch 72.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "6b778e1961b82743f39b7522814c7ef4362478d00c0145485f62ba0166ed1114"
+  },
+  {
+    "original": "74_TKP_Bahas_FR_SKD_Sekolah_Kedinasan_2026_25_September_Batch_74.pdf",
+    "status": "classified",
+    "id": "KED-FR-035",
+    "path": "Kedinasan/FR-2026/KED-FR-035 - TKP Bahas FR SKD Sekolah Kedinasan 2026 25 September Batch 74.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "674c5062817f5fe8ac0884a0d9c20c83670821738373edb45af46838e3449bce"
+  },
+  {
+    "original": "76_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_26_September_Batch_76.pdf",
+    "status": "classified",
+    "id": "KED-FR-036",
+    "path": "Kedinasan/FR-2026/KED-FR-036 - TIU Bahas FR SKD Sekolah Kedinasan 2026 26 September Batch 76.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "da9cd838f683b929170733841f126f642289176a5bfd3ada5706e47d5bda7644"
+  },
+  {
+    "original": "77_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_26_September_Batch_77.pdf",
+    "status": "classified",
+    "id": "KED-FR-037",
+    "path": "Kedinasan/FR-2026/KED-FR-037 - TIU Bahas FR SKD Sekolah Kedinasan 2026 26 September Batch 77.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "bbe12e4b872ecb7e2f6e17ab82e9dd5597699af923a2bca909875a0f802544e4"
+  },
+  {
+    "original": "79_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_26_September_Batch_79.pdf",
+    "status": "classified",
+    "id": "KED-FR-038",
+    "path": "Kedinasan/FR-2026/KED-FR-038 - TIU Bahas FR SKD Sekolah Kedinasan 2026 26 September Batch 79.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 4,
+    "sha256": "c3b951dd14df98fc0d3241dc4b36dad920c2dd0936e59f9d3c72625341712c27"
+  },
+  {
+    "original": "82_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_26_September_Batch_82.pdf",
+    "status": "classified",
+    "id": "KED-FR-039",
+    "path": "Kedinasan/FR-2026/KED-FR-039 - TIU Bahas FR SKD Sekolah Kedinasan 2026 26 September Batch 82.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "566c442cfe4ab5e8512ddfbbcec39b20dcfa6d91c029153c2fdbdd49ba8824f9"
+  },
+  {
+    "original": "83_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_26_September_Batch_83.pdf",
+    "status": "classified",
+    "id": "KED-FR-040",
+    "path": "Kedinasan/FR-2026/KED-FR-040 - TIU Bahas FR SKD Sekolah Kedinasan 2026 26 September Batch 83.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 4,
+    "sha256": "171288b35853993e177712b5d53df2d47ed1c86215f2afe2e172e8f70c42386f"
+  },
+  {
+    "original": "87_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_26_September_Batch_87.pdf",
+    "status": "classified",
+    "id": "KED-FR-041",
+    "path": "Kedinasan/FR-2026/KED-FR-041 - TIU Bahas FR SKD Sekolah Kedinasan 2026 26 September Batch 87.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "7bb68f8d74ea9347352ba3205d87c1674efb0b87c62879f36e6564947a397dfc"
+  },
+  {
+    "original": "88_TKP_Bahas_FR_SKD_Sekolah_Kedinasan_2026_26_September_Batch_88.pdf",
+    "status": "classified",
+    "id": "KED-FR-042",
+    "path": "Kedinasan/FR-2026/KED-FR-042 - TKP Bahas FR SKD Sekolah Kedinasan 2026 26 September Batch 88.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "9d5c25fd44c5eb7a270854f3a565c35a273fafa2e2b2b440cb849d144b208a02"
+  },
+  {
+    "original": "89_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_26_September_Batch_89.pdf",
+    "status": "classified",
+    "id": "KED-FR-043",
+    "path": "Kedinasan/FR-2026/KED-FR-043 - TIU Bahas FR SKD Sekolah Kedinasan 2026 26 September Batch 89.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "5e873a48759debc970940fb5414b84feda6336efcc3748a052b48e49eda5c793"
+  },
+  {
+    "original": "90_TKP_Bahas_FR_SKD_Sekolah_Kedinasan_2026_26_September_Batch_90.pdf",
+    "status": "classified",
+    "id": "KED-FR-044",
+    "path": "Kedinasan/FR-2026/KED-FR-044 - TKP Bahas FR SKD Sekolah Kedinasan 2026 26 September Batch 90.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "e4709797a9f65491d3c3454412a9fdaea7a29a71d7c19ebc0c3f0b3df6667046"
+  },
+  {
+    "original": "91_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_27_September_Batch_91.pdf",
+    "status": "classified",
+    "id": "KED-FR-045",
+    "path": "Kedinasan/FR-2026/KED-FR-045 - TIU Bahas FR SKD Sekolah Kedinasan 2026 27 September Batch 91.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 6,
+    "sha256": "3b60b291a05b7191114fbd26efaa84f710aeedfa941577d3fcacc6f1a6b2c552"
+  },
+  {
+    "original": "92_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_27_September_Batch_92.pdf",
+    "status": "classified",
+    "id": "KED-FR-046",
+    "path": "Kedinasan/FR-2026/KED-FR-046 - TIU Bahas FR SKD Sekolah Kedinasan 2026 27 September Batch 92.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "676a49242e75960f705e7dcd00206491e42cdef945e3a7c318e59d0b3e4838e1"
+  },
+  {
+    "original": "93_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_27_September_Batch_93.pdf",
+    "status": "classified",
+    "id": "KED-FR-047",
+    "path": "Kedinasan/FR-2026/KED-FR-047 - TIU Bahas FR SKD Sekolah Kedinasan 2026 27 September Batch 93.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "0b97542154c7ac1e29372d23372f68a9dab458a7d6b7855859a0e795be2caf73"
+  },
+  {
+    "original": "94_TWK_Bahas_FR_SKD_Sekolah_Kedinasan_2026_27_September_Batch_94.pdf",
+    "status": "classified",
+    "id": "KED-FR-048",
+    "path": "Kedinasan/FR-2026/KED-FR-048 - TWK Bahas FR SKD Sekolah Kedinasan 2026 27 September Batch 94.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "e05ade575e983e4445d1f25185715a9c68b1cb39d41fdb7fc5b84e85f5918fdb"
+  },
+  {
+    "original": "95_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_27_September_Batch_95.pdf",
+    "status": "classified",
+    "id": "KED-FR-049",
+    "path": "Kedinasan/FR-2026/KED-FR-049 - TIU Bahas FR SKD Sekolah Kedinasan 2026 27 September Batch 95.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "1d8c1e07917f6230548ddddb9236b78bfbdd0e1c1321207e1c664a1733aef488"
+  },
+  {
+    "original": "96_TKP_Bahas_FR_SKD_Sekolah_Kedinasan_2026_27_September_Batch_96.pdf",
+    "status": "classified",
+    "id": "KED-FR-050",
+    "path": "Kedinasan/FR-2026/KED-FR-050 - TKP Bahas FR SKD Sekolah Kedinasan 2026 27 September Batch 96.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "9a3e712e7cdaa06f65d99d769ba934e46de85aeea498e51eacfe3d6d09d6b41b"
+  },
+  {
+    "original": "97_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_27_September_Batch_97.pdf",
+    "status": "classified",
+    "id": "KED-FR-051",
+    "path": "Kedinasan/FR-2026/KED-FR-051 - TIU Bahas FR SKD Sekolah Kedinasan 2026 27 September Batch 97.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 4,
+    "sha256": "6f692037ebca3ecb67f24d824dcf37cb84d10ebfe9ccf2e3c1760b90cadfb0a0"
+  },
+  {
+    "original": "46_TWK_TKP_Bahas_FR_SKD_Sekolah_Kedinasan_2026_24_September_Batch.pdf",
+    "status": "classified",
+    "id": "KED-FR-052",
+    "path": "Kedinasan/FR-2026/KED-FR-052 - TWK TKP Bahas FR SKD Sekolah Kedinasan 2026 24 September Batch.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "7dd9f12fd66dd1859b8394a9dafb4efc059c8d116b102da90a8b7db7bd81c442"
+  },
+  {
+    "original": "101_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_28_September_Batch_101.pdf",
+    "status": "classified",
+    "id": "KED-FR-053",
+    "path": "Kedinasan/FR-2026/KED-FR-053 - TIU Bahas FR SKD Sekolah Kedinasan 2026 28 September Batch 101.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "ee124f1e15082f797de6fccde89153176e636ea162fd0fc6be8e87c1293b158e"
+  },
+  {
+    "original": "102_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_28_September_Batch_102.pdf",
+    "status": "classified",
+    "id": "KED-FR-054",
+    "path": "Kedinasan/FR-2026/KED-FR-054 - TIU Bahas FR SKD Sekolah Kedinasan 2026 28 September Batch 102.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "97a321cfb2870a650d122ede3c78c53de00c0a1d3fc913d001b42734081f0cfb"
+  },
+  {
+    "original": "103_TWK_Bahas_FR_SKD_Sekolah_Kedinasan_2026_28_September_Batch_103.pdf",
+    "status": "classified",
+    "id": "KED-FR-055",
+    "path": "Kedinasan/FR-2026/KED-FR-055 - TWK Bahas FR SKD Sekolah Kedinasan 2026 28 September Batch 103.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "29aad8d466e8ad90353575656df7f1cf5ed51a12c5f3004eda460114394bb215"
+  },
+  {
+    "original": "104_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_28_September_Batch_104.pdf",
+    "status": "classified",
+    "id": "KED-FR-056",
+    "path": "Kedinasan/FR-2026/KED-FR-056 - TIU Bahas FR SKD Sekolah Kedinasan 2026 28 September Batch 104.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "ec378068983b91200c274202756f1cf7fa836f6e48b74e7eb974c5271eac0386"
+  },
+  {
+    "original": "105_TWK_Bahas_FR_SKD_Sekolah_Kedinasan_2026_28_September_Batch_105.pdf",
+    "status": "classified",
+    "id": "KED-FR-057",
+    "path": "Kedinasan/FR-2026/KED-FR-057 - TWK Bahas FR SKD Sekolah Kedinasan 2026 28 September Batch 105.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "804b73e493469addbe8c8606d435bd85a2ec00ca17f5dfe222ac64e0e2a8d24e"
+  },
+  {
+    "original": "106_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_28_September_Batch_106.pdf",
+    "status": "classified",
+    "id": "KED-FR-058",
+    "path": "Kedinasan/FR-2026/KED-FR-058 - TIU Bahas FR SKD Sekolah Kedinasan 2026 28 September Batch 106.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "8b85beb8c748895ea28268e04dc7ee72a4927abf3e13ec406e49e0a7d802b51a"
+  },
+  {
+    "original": "107_TWK_Bahas_FR_SKD_Sekolah_Kedinasan_2026_28_September_Batch_107.pdf",
+    "status": "classified",
+    "id": "KED-FR-059",
+    "path": "Kedinasan/FR-2026/KED-FR-059 - TWK Bahas FR SKD Sekolah Kedinasan 2026 28 September Batch 107.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "fb588d7d60ba5562ef9a421e1b1d9f2886452494018e19a5d52ee2663ed45707"
+  },
+  {
+    "original": "108_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_28_September_Batch_108.pdf",
+    "status": "classified",
+    "id": "KED-FR-060",
+    "path": "Kedinasan/FR-2026/KED-FR-060 - TIU Bahas FR SKD Sekolah Kedinasan 2026 28 September Batch 108.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 4,
+    "sha256": "996ac911fe0f8aec57449e8b6d4a5445dc7d0876ced0df6e1c2275eb81b1d685"
+  },
+  {
+    "original": "109_TKP_Bahas_FR_SKD_Sekolah_Kedinasan_2026_28_September_Batch_109.pdf",
+    "status": "classified",
+    "id": "KED-FR-061",
+    "path": "Kedinasan/FR-2026/KED-FR-061 - TKP Bahas FR SKD Sekolah Kedinasan 2026 28 September Batch 109.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "dcb0e28f2835e7d407826c16f310e76ab4291a613b573e96f112f9c1c5d6e42d"
+  },
+  {
+    "original": "110_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_28_September_Batch_110.pdf",
+    "status": "classified",
+    "id": "KED-FR-062",
+    "path": "Kedinasan/FR-2026/KED-FR-062 - TIU Bahas FR SKD Sekolah Kedinasan 2026 28 September Batch 110.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 4,
+    "sha256": "3b188183e344cb8ce629ac3bb5ec04493cea93d4b9afa2d21a44e9dd57148965"
+  },
+  {
+    "original": "113_TWK_Bahas_FR_SKD_Sekolah_Kedinasan_2026_29_September_Batch_113.pdf",
+    "status": "classified",
+    "id": "KED-FR-063",
+    "path": "Kedinasan/FR-2026/KED-FR-063 - TWK Bahas FR SKD Sekolah Kedinasan 2026 29 September Batch 113.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "745dc57845c83d0f0f9f3e5f19279703fc2bb0385ec9787f9fc9f6c191be7e49"
+  },
+  {
+    "original": "115_TKP_Bahas_FR_SKD_Sekolah_Kedinasan_2026_29_September_Batch_115.pdf",
+    "status": "classified",
+    "id": "KED-FR-064",
+    "path": "Kedinasan/FR-2026/KED-FR-064 - TKP Bahas FR SKD Sekolah Kedinasan 2026 29 September Batch 115.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "eed0126d203e8f91f85dc427bef3af5dc588024bd89d4b979a11ce1b3a74f798"
+  },
+  {
+    "original": "117_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_29_September_Batch_117.pdf",
+    "status": "classified",
+    "id": "KED-FR-065",
+    "path": "Kedinasan/FR-2026/KED-FR-065 - TIU Bahas FR SKD Sekolah Kedinasan 2026 29 September Batch 117.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "b6ab010dbc3f63a87bcdf38a4d5bf9c5029774d69e4a056f901a3c23f3dcebc8"
+  },
+  {
+    "original": "120_TKP_Bahas_FR_SKD_Sekolah_Kedinasan_2026_29_September_Batch_120.pdf",
+    "status": "classified",
+    "id": "KED-FR-066",
+    "path": "Kedinasan/FR-2026/KED-FR-066 - TKP Bahas FR SKD Sekolah Kedinasan 2026 29 September Batch 120.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "f6fb5514e51b99cda6c9d0a00fdad723158699d18bb7f3d81b88c09ed708be47"
+  },
+  {
+    "original": "98_TWK,_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_27_September_Batch.pdf",
+    "status": "classified",
+    "id": "KED-FR-067",
+    "path": "Kedinasan/FR-2026/KED-FR-067 - TWK TIU Bahas FR SKD Sekolah Kedinasan 2026 27 September Batch.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 5,
+    "sha256": "13c7aae7f2a9973c1059d019e445b6a22007f8ff487a181927a9dd1e324e0220"
+  },
+  {
+    "original": "99_Sesi_4_TIU_Bahas_FR_SKD_Sekolah_Kedinasan_2026_27_September_Batch.pdf",
+    "status": "classified",
+    "id": "KED-FR-068",
+    "path": "Kedinasan/FR-2026/KED-FR-068 - Sesi 4 TIU Bahas FR SKD Sekolah Kedinasan 2026 27 September Batch.pdf",
+    "category": "Kedinasan/FR-2026",
+    "pages": 6,
+    "sha256": "6c90ec3aa11b555cc94db97f2214aa29dabb9fd890098b6edaa69a1e981db022"
+  },
+  {
+    "original": "Soal_Numerik_Perbandingan_Kuantitatif_FINAL_tanpa_Cover_dan_Watermark.pdf",
+    "status": "classified",
+    "id": "TIU-032",
+    "path": "CPNS-SKD/TIU/TIU-032 - Soal Numerik Perbandingan Kuantitatif FINAL tanpa Cover dan Watermark.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 14,
+    "sha256": "ccdacefe6b9e9cc08ac75793971b5753fd430879bd2dc4face66ead46ddb11b8"
+  },
+  {
+    "original": "figural (1).pdf",
+    "status": "classified",
+    "id": "TIU-033",
+    "path": "CPNS-SKD/TIU/TIU-033 - figural.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 8,
+    "sha256": "2496398bbcf9ab85f66f2b8a8af3db2613ad6edf58db41f74bc005255d39be35"
+  },
+  {
+    "original": "Pretest_Figural (1).pdf",
+    "status": "classified",
+    "id": "TIU-034",
+    "path": "CPNS-SKD/TIU/TIU-034 - Pretest Figural.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 3,
+    "sha256": "f3c22541f2d2be4ef76a59fc029d8c85453591faf5f1a5a6ee3f6cc9cd2434c1"
+  },
+  {
+    "original": "01. TWK NASIONALISME (1).pdf",
+    "status": "classified",
+    "id": "TWK-013",
+    "path": "CPNS-SKD/TWK/TWK-013 - TWK NASIONALISME.pdf",
+    "category": "CPNS-SKD/TWK",
+    "pages": 7,
+    "sha256": "953b6f52c64032d08bae5f2fd43f0a155699804b037151053ab857cff72b2aa3"
+  },
+  {
+    "original": "11. LATIHAN TWK (PAKET 1).pdf",
+    "status": "classified",
+    "id": "TWK-014",
+    "path": "CPNS-SKD/TWK/TWK-014 - LATIHAN TWK (PAKET 1).pdf",
+    "category": "CPNS-SKD/TWK",
+    "pages": 9,
+    "sha256": "7e4889b986a1b752cd73d912882c2c66440f0dcf246909f5ea3e5361e9a9f879"
+  },
+  {
+    "original": "13. LATIHAN TKP (PAKET 1).pdf",
+    "status": "classified",
+    "id": "TKP-004",
+    "path": "CPNS-SKD/TKP/TKP-004 - LATIHAN TKP (PAKET 1).pdf",
+    "category": "CPNS-SKD/TKP",
+    "pages": 11,
+    "sha256": "baa5e0ac7a7c2f25bc9873c75c6113a3306f2c87991c8c05aa99d4c95ea277d3"
+  },
+  {
+    "original": "20. LATIHAN TKP (PAKET 2).pdf",
+    "status": "classified",
+    "id": "TKP-005",
+    "path": "CPNS-SKD/TKP/TKP-005 - LATIHAN TKP (PAKET 2).pdf",
+    "category": "CPNS-SKD/TKP",
+    "pages": 21,
+    "sha256": "90ad100e785b6bb99ea133f94b7b560c694cab33ae26141baf5ae0ad93c42f61"
+  },
+  {
+    "original": "Pretest_Figural_Matriks (1).pdf",
+    "status": "classified",
+    "id": "TIU-035",
+    "path": "CPNS-SKD/TIU/TIU-035 - Pretest Figural Matriks.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 4,
+    "sha256": "ac412edb0109eeb6d4940b9682f965876431b44ac83f2c295e7f0b6423d72d14"
+  },
+  {
+    "original": "07. TWK INTEGRITAS (PAKET 2).pdf",
+    "status": "classified",
+    "id": "TWK-015",
+    "path": "CPNS-SKD/TWK/TWK-015 - TWK INTEGRITAS (PAKET 2).pdf",
+    "category": "CPNS-SKD/TWK",
+    "pages": 6,
+    "sha256": "51af26d003cb85359bb92f0b1db62a6fed40d88a25125b3c98fb89a113240d5b"
+  },
+  {
+    "original": "08. TWK BELA NEGARA (PAKET 2).pdf",
+    "status": "classified",
+    "id": "TWK-016",
+    "path": "CPNS-SKD/TWK/TWK-016 - TWK BELA NEGARA (PAKET 2).pdf",
+    "category": "CPNS-SKD/TWK",
+    "pages": 6,
+    "sha256": "21c1ad24d4d0e3c817ee11d43d7d74ce3e0236a39dea6d2b75b62c621b91319e"
+  },
+  {
+    "original": "06. TWK NASIONALISME (PAKET 2).pdf",
+    "status": "classified",
+    "id": "TWK-017",
+    "path": "CPNS-SKD/TWK/TWK-017 - TWK NASIONALISME (PAKET 2).pdf",
+    "category": "CPNS-SKD/TWK",
+    "pages": 6,
+    "sha256": "4613751a0adf8693109b2eaabcb9b67cfa5f01259b9598d34334eb40bebde427"
+  },
+  {
+    "original": "12. TWK NASIONALISME (PAKET 3).pdf",
+    "status": "classified",
+    "id": "TWK-018",
+    "path": "CPNS-SKD/TWK/TWK-018 - TWK NASIONALISME (PAKET 3).pdf",
+    "category": "CPNS-SKD/TWK",
+    "pages": 6,
+    "sha256": "38378ca616a50f2eb521e53cdb1cf3222684c28267fb94030239eb7f425f8c20"
+  },
+  {
+    "original": "16. TKP SOSIAL BUDAYA (PAKET 3).pdf",
+    "status": "classified",
+    "id": "TKP-006",
+    "path": "CPNS-SKD/TKP/TKP-006 - TKP SOSIAL BUDAYA (PAKET 3).pdf",
+    "category": "CPNS-SKD/TKP",
+    "pages": 11,
+    "sha256": "46383d505224395fac36767c38b5cc5add1fecfb6dd79a1f996190846dfc4297"
+  },
+  {
+    "original": "17. TKP JEJARING KERJA (PAKET 3).pdf",
+    "status": "classified",
+    "id": "TKP-007",
+    "path": "CPNS-SKD/TKP/TKP-007 - TKP JEJARING KERJA (PAKET 3).pdf",
+    "category": "CPNS-SKD/TKP",
+    "pages": 11,
+    "sha256": "d46c8f6174967df59791cdccac309910d7cf067a7da66e7d6d6e66fc7b652963"
+  },
+  {
+    "original": "Modul_Perbandingan_Umur_Dasar (1).pdf",
+    "status": "classified",
+    "id": "TIU-036",
+    "path": "CPNS-SKD/TIU/TIU-036 - Modul Perbandingan Umur Dasar.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 9,
+    "sha256": "94f3e9dfc116409d9e484ad8ff631bba48b03b27262c096f4909d409516a28e2"
+  },
+  {
+    "original": "10. TWK BAHASA INDONESIA (PAKET 2).pdf",
+    "status": "classified",
+    "id": "TWK-019",
+    "path": "CPNS-SKD/TWK/TWK-019 - TWK BAHASA INDONESIA (PAKET 2).pdf",
+    "category": "CPNS-SKD/TWK",
+    "pages": 7,
+    "sha256": "07dcf890afa2597ea3456bbca18001f1accb27b2b9039148eee7978d6cc8ec8e"
+  },
+  {
+    "original": "14. TKP PROFESSIONALISME (PAKET 3).pdf",
+    "status": "classified",
+    "id": "TKP-008",
+    "path": "CPNS-SKD/TKP/TKP-008 - TKP PROFESSIONALISME (PAKET 3).pdf",
+    "category": "CPNS-SKD/TKP",
+    "pages": 11,
+    "sha256": "191785a092103c489b759d0aba5488e89c8d01d6d87510ba312a639b35ce2cff"
+  },
+  {
+    "original": "15. TKP PELAYANAN PUBLIK (PAKET 3).pdf",
+    "status": "classified",
+    "id": "TKP-009",
+    "path": "CPNS-SKD/TKP/TKP-009 - TKP PELAYANAN PUBLIK (PAKET 3).pdf",
+    "category": "CPNS-SKD/TKP",
+    "pages": 10,
+    "sha256": "101434986313f25daf299c8bfbc14640b29a9b4aaa9dd5b5b28dd8ca55684321"
+  },
+  {
+    "original": "19. TKP ANTI RADIKALISME (PAKET 3).pdf",
+    "status": "classified",
+    "id": "TKP-010",
+    "path": "CPNS-SKD/TKP/TKP-010 - TKP ANTI RADIKALISME (PAKET 3).pdf",
+    "category": "CPNS-SKD/TKP",
+    "pages": 11,
+    "sha256": "469ca9e47d225cb79955ef24a9db56dd6ee34e82b9cfa3d486fb714240d2ccae"
+  },
+  {
+    "original": "18. TKP TEKNOLOGI INFORMASI (PAKET 3).pdf",
+    "status": "classified",
+    "id": "TKP-011",
+    "path": "CPNS-SKD/TKP/TKP-011 - TKP TEKNOLOGI INFORMASI (PAKET 3).pdf",
+    "category": "CPNS-SKD/TKP",
+    "pages": 10,
+    "sha256": "54fade536bd5e8a498c00486609d0ffb3d30c292badd1adcdcb0d86ec4ba1b54"
+  },
+  {
+    "original": "Matriks_Tabel_Angka_Hilang_60_Soal (1).pdf",
+    "status": "classified",
+    "id": "TIU-037",
+    "path": "CPNS-SKD/TIU/TIU-037 - Matriks Tabel Angka Hilang 60 Soal.pdf",
+    "category": "CPNS-SKD/TIU",
+    "pages": 17,
+    "sha256": "0bab01e56867731624baf1f5e1d3565ad29d54ecb7324a6ba89a2e9d51543ca3"
+  },
+  {
+    "original": "09. TWK EMPAT KONSENSUS KEBANGSAAN (PAKET 2).pdf",
+    "status": "classified",
+    "id": "TWK-020",
+    "path": "CPNS-SKD/TWK/TWK-020 - TWK EMPAT KONSENSUS KEBANGSAAN (PAKET 2).pdf",
+    "category": "CPNS-SKD/TWK",
+    "pages": 6,
+    "sha256": "5ca478a858ef0a0121ac1e711999a0b012103707fb9d54afa1666cff5f77762e"
+  }
+]

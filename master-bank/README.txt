@@ -1,0 +1,1 @@
+Klasifikasi awal berdasarkan nama file. Psikotes/IQ khusus UNHAN. Review scan dan hak distribusi sebelum publish. Kunci/pembahasan perlu ditinjau sebelum akses siswa. PDF tidak diubah. Invoice dikecualikan.
